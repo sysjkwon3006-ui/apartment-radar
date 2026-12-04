@@ -1,7 +1,8 @@
 {
   "schema_version": "1.0",
-  "generated_at_utc": "2026-11-20T23:39:08+00:00",
+  "generated_at_utc": "2026-12-04T23:51:16+00:00",
   "months": [
+    "202612",
     "202611",
     "202610",
     "202609",
@@ -24,14 +25,13 @@
     "202504",
     "202503",
     "202502",
-    "202501",
-    "202412"
+    "202501"
   ],
   "data_scope": "24-month MOLIT first-source historical filings for currently registered candidate complexes and listed unit subtypes",
   "verification_status": "primary_only",
   "independent_source_verified": false,
-  "api_calls": 322,
-  "matched_records": 2592,
+  "api_calls": 318,
+  "matched_records": 2520,
   "pending_name_conflicts_excluded": 0,
   "units": [
     {
@@ -1280,6 +1280,32 @@
       ],
       "new_jeonse": [
         {
+          "date": "2026-11-21",
+          "month": "2026-11",
+          "floor": 21,
+          "area_m2": 84.923,
+          "source": "MOLIT_OPEN_API_ONLY",
+          "verified_independently": false,
+          "deposit_100m": 9.5,
+          "monthly_rent_10k_krw": 0,
+          "lease_type": "new",
+          "rent_category": "jeonse",
+          "record_kind": "rent"
+        },
+        {
+          "date": "2026-11-21",
+          "month": "2026-11",
+          "floor": 16,
+          "area_m2": 84.923,
+          "source": "MOLIT_OPEN_API_ONLY",
+          "verified_independently": false,
+          "deposit_100m": 9.0,
+          "monthly_rent_10k_krw": 0,
+          "lease_type": "new",
+          "rent_category": "jeonse",
+          "record_kind": "rent"
+        },
+        {
           "date": "2026-10-01",
           "month": "2026-10",
           "floor": 20,
@@ -2019,126 +2045,35 @@
           "lease_type": "new",
           "rent_category": "jeonse",
           "record_kind": "rent"
-        },
+        }
+      ],
+      "other_rent": [
         {
-          "date": "2024-12-28",
-          "month": "2024-12",
-          "floor": 10,
-          "area_m2": 84.923,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 7.0,
-          "monthly_rent_10k_krw": 0,
-          "lease_type": "new",
-          "rent_category": "jeonse",
-          "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-26",
-          "month": "2024-12",
-          "floor": 27,
-          "area_m2": 84.923,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 7.1,
-          "monthly_rent_10k_krw": 0,
-          "lease_type": "new",
-          "rent_category": "jeonse",
-          "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-26",
-          "month": "2024-12",
-          "floor": 9,
-          "area_m2": 84.923,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 6.9,
-          "monthly_rent_10k_krw": 0,
-          "lease_type": "new",
-          "rent_category": "jeonse",
-          "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-21",
-          "month": "2024-12",
-          "floor": 3,
-          "area_m2": 84.923,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 7.0,
-          "monthly_rent_10k_krw": 0,
-          "lease_type": "new",
-          "rent_category": "jeonse",
-          "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-17",
-          "month": "2024-12",
+          "date": "2026-11-28",
+          "month": "2026-11",
           "floor": 11,
           "area_m2": 84.923,
           "source": "MOLIT_OPEN_API_ONLY",
           "verified_independently": false,
-          "deposit_100m": 7.0,
+          "deposit_100m": 7.35,
           "monthly_rent_10k_krw": 0,
-          "lease_type": "new",
+          "lease_type": "renewal",
           "rent_category": "jeonse",
           "record_kind": "rent"
         },
         {
-          "date": "2024-12-16",
-          "month": "2024-12",
-          "floor": 12,
+          "date": "2026-11-21",
+          "month": "2026-11",
+          "floor": 27,
           "area_m2": 84.923,
           "source": "MOLIT_OPEN_API_ONLY",
           "verified_independently": false,
-          "deposit_100m": 6.85,
+          "deposit_100m": 7.45,
           "monthly_rent_10k_krw": 0,
-          "lease_type": "new",
+          "lease_type": "renewal",
           "rent_category": "jeonse",
           "record_kind": "rent"
         },
-        {
-          "date": "2024-12-11",
-          "month": "2024-12",
-          "floor": 10,
-          "area_m2": 84.923,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 7.0,
-          "monthly_rent_10k_krw": 0,
-          "lease_type": "new",
-          "rent_category": "jeonse",
-          "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-04",
-          "month": "2024-12",
-          "floor": 9,
-          "area_m2": 84.923,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 7.2,
-          "monthly_rent_10k_krw": 0,
-          "lease_type": "new",
-          "rent_category": "jeonse",
-          "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-03",
-          "month": "2024-12",
-          "floor": 24,
-          "area_m2": 84.923,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 7.0,
-          "monthly_rent_10k_krw": 0,
-          "lease_type": "new",
-          "rent_category": "jeonse",
-          "record_kind": "rent"
-        }
-      ],
-      "other_rent": [
         {
           "date": "2026-11-06",
           "month": "2026-11",
@@ -2150,6 +2085,19 @@
           "monthly_rent_10k_krw": 300,
           "lease_type": "new",
           "rent_category": "monthly_or_unknown",
+          "record_kind": "rent"
+        },
+        {
+          "date": "2026-11-03",
+          "month": "2026-11",
+          "floor": 1,
+          "area_m2": 84.923,
+          "source": "MOLIT_OPEN_API_ONLY",
+          "verified_independently": false,
+          "deposit_100m": 7.35,
+          "monthly_rent_10k_krw": 0,
+          "lease_type": "renewal",
+          "rent_category": "jeonse",
           "record_kind": "rent"
         },
         {
@@ -4322,97 +4270,6 @@
           "lease_type": "new",
           "rent_category": "monthly_or_unknown",
           "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-28",
-          "month": "2024-12",
-          "floor": 3,
-          "area_m2": 84.923,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 5.9,
-          "monthly_rent_10k_krw": 0,
-          "lease_type": "renewal",
-          "rent_category": "jeonse",
-          "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-26",
-          "month": "2024-12",
-          "floor": 27,
-          "area_m2": 84.923,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 7.1,
-          "monthly_rent_10k_krw": 0,
-          "lease_type": "unknown",
-          "rent_category": "jeonse",
-          "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-20",
-          "month": "2024-12",
-          "floor": 16,
-          "area_m2": 84.923,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 6.3,
-          "monthly_rent_10k_krw": 0,
-          "lease_type": "renewal",
-          "rent_category": "jeonse",
-          "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-14",
-          "month": "2024-12",
-          "floor": 1,
-          "area_m2": 84.923,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 5.5,
-          "monthly_rent_10k_krw": 12,
-          "lease_type": "renewal",
-          "rent_category": "monthly_or_unknown",
-          "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-03",
-          "month": "2024-12",
-          "floor": 16,
-          "area_m2": 84.923,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 2.0,
-          "monthly_rent_10k_krw": 170,
-          "lease_type": "renewal",
-          "rent_category": "monthly_or_unknown",
-          "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-01",
-          "month": "2024-12",
-          "floor": 9,
-          "area_m2": 84.923,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 1.0,
-          "monthly_rent_10k_krw": 230,
-          "lease_type": "unknown",
-          "rent_category": "monthly_or_unknown",
-          "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-01",
-          "month": "2024-12",
-          "floor": 6,
-          "area_m2": 84.923,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 5.3,
-          "monthly_rent_10k_krw": 0,
-          "lease_type": "renewal",
-          "rent_category": "jeonse",
-          "record_kind": "rent"
         }
       ],
       "trend": [
@@ -4514,9 +4371,9 @@
       ],
       "counts": {
         "brokered_sales": 93,
-        "new_jeonse": 66,
+        "new_jeonse": 59,
         "all_sales": 103,
-        "other_rent": 175
+        "other_rent": 171
       }
     },
     {
@@ -4526,6 +4383,30 @@
       "neighborhood": "부림동",
       "registered_area_m2": 84.99,
       "sales": [
+        {
+          "date": "2026-11-14",
+          "month": "2026-11",
+          "floor": 3,
+          "area_m2": 84.99,
+          "source": "MOLIT_OPEN_API_ONLY",
+          "verified_independently": false,
+          "price_100m": 24.55,
+          "method": "brokered",
+          "cancelled": false,
+          "record_kind": "sale"
+        },
+        {
+          "date": "2026-11-11",
+          "month": "2026-11",
+          "floor": 4,
+          "area_m2": 84.99,
+          "source": "MOLIT_OPEN_API_ONLY",
+          "verified_independently": false,
+          "price_100m": 24.65,
+          "method": "brokered",
+          "cancelled": false,
+          "record_kind": "sale"
+        },
         {
           "date": "2026-11-01",
           "month": "2026-11",
@@ -5137,33 +5018,48 @@
           "method": "brokered",
           "cancelled": false,
           "record_kind": "sale"
-        },
+        }
+      ],
+      "new_jeonse": [
         {
-          "date": "2024-12-19",
-          "month": "2024-12",
-          "floor": 14,
+          "date": "2026-11-28",
+          "month": "2026-11",
+          "floor": 13,
           "area_m2": 84.99,
           "source": "MOLIT_OPEN_API_ONLY",
           "verified_independently": false,
-          "price_100m": 18.88,
-          "method": "brokered",
-          "cancelled": false,
-          "record_kind": "sale"
+          "deposit_100m": 12.7,
+          "monthly_rent_10k_krw": 0,
+          "lease_type": "new",
+          "rent_category": "jeonse",
+          "record_kind": "rent"
         },
         {
-          "date": "2024-12-17",
-          "month": "2024-12",
+          "date": "2026-11-25",
+          "month": "2026-11",
+          "floor": 20,
+          "area_m2": 84.99,
+          "source": "MOLIT_OPEN_API_ONLY",
+          "verified_independently": false,
+          "deposit_100m": 9.0,
+          "monthly_rent_10k_krw": 0,
+          "lease_type": "new",
+          "rent_category": "jeonse",
+          "record_kind": "rent"
+        },
+        {
+          "date": "2026-11-21",
+          "month": "2026-11",
           "floor": 7,
           "area_m2": 84.99,
           "source": "MOLIT_OPEN_API_ONLY",
           "verified_independently": false,
-          "price_100m": 16.0,
-          "method": "brokered",
-          "cancelled": false,
-          "record_kind": "sale"
-        }
-      ],
-      "new_jeonse": [
+          "deposit_100m": 12.3,
+          "monthly_rent_10k_krw": 0,
+          "lease_type": "new",
+          "rent_category": "jeonse",
+          "record_kind": "rent"
+        },
         {
           "date": "2026-11-07",
           "month": "2026-11",
@@ -5185,6 +5081,19 @@
           "source": "MOLIT_OPEN_API_ONLY",
           "verified_independently": false,
           "deposit_100m": 11.8,
+          "monthly_rent_10k_krw": 0,
+          "lease_type": "new",
+          "rent_category": "jeonse",
+          "record_kind": "rent"
+        },
+        {
+          "date": "2026-10-24",
+          "month": "2026-10",
+          "floor": 15,
+          "area_m2": 84.99,
+          "source": "MOLIT_OPEN_API_ONLY",
+          "verified_independently": false,
+          "deposit_100m": 12.0,
           "monthly_rent_10k_krw": 0,
           "lease_type": "new",
           "rent_category": "jeonse",
@@ -5774,87 +5683,35 @@
           "lease_type": "new",
           "rent_category": "jeonse",
           "record_kind": "rent"
-        },
+        }
+      ],
+      "other_rent": [
         {
-          "date": "2024-12-31",
-          "month": "2024-12",
-          "floor": 8,
+          "date": "2026-11-28",
+          "month": "2026-11",
+          "floor": 11,
           "area_m2": 84.99,
           "source": "MOLIT_OPEN_API_ONLY",
           "verified_independently": false,
-          "deposit_100m": 10.5,
-          "monthly_rent_10k_krw": 0,
+          "deposit_100m": 3.0,
+          "monthly_rent_10k_krw": 320,
           "lease_type": "new",
-          "rent_category": "jeonse",
+          "rent_category": "monthly_or_unknown",
           "record_kind": "rent"
         },
         {
-          "date": "2024-12-26",
-          "month": "2024-12",
-          "floor": 18,
-          "area_m2": 84.99,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 11.4,
-          "monthly_rent_10k_krw": 0,
-          "lease_type": "new",
-          "rent_category": "jeonse",
-          "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-24",
-          "month": "2024-12",
-          "floor": 2,
-          "area_m2": 84.99,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 10.4,
-          "monthly_rent_10k_krw": 0,
-          "lease_type": "new",
-          "rent_category": "jeonse",
-          "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-21",
-          "month": "2024-12",
-          "floor": 28,
+          "date": "2026-11-26",
+          "month": "2026-11",
+          "floor": 11,
           "area_m2": 84.99,
           "source": "MOLIT_OPEN_API_ONLY",
           "verified_independently": false,
           "deposit_100m": 11.5,
           "monthly_rent_10k_krw": 0,
-          "lease_type": "new",
+          "lease_type": "renewal",
           "rent_category": "jeonse",
           "record_kind": "rent"
         },
-        {
-          "date": "2024-12-21",
-          "month": "2024-12",
-          "floor": 10,
-          "area_m2": 84.99,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 10.2,
-          "monthly_rent_10k_krw": 0,
-          "lease_type": "new",
-          "rent_category": "jeonse",
-          "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-17",
-          "month": "2024-12",
-          "floor": 16,
-          "area_m2": 84.99,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 10.8,
-          "monthly_rent_10k_krw": 0,
-          "lease_type": "new",
-          "rent_category": "jeonse",
-          "record_kind": "rent"
-        }
-      ],
-      "other_rent": [
         {
           "date": "2026-11-14",
           "month": "2026-11",
@@ -7037,92 +6894,9 @@
           "lease_type": "renewal",
           "rent_category": "jeonse",
           "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-27",
-          "month": "2024-12",
-          "floor": 10,
-          "area_m2": 84.99,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 3.0,
-          "monthly_rent_10k_krw": 300,
-          "lease_type": "new",
-          "rent_category": "monthly_or_unknown",
-          "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-21",
-          "month": "2024-12",
-          "floor": 14,
-          "area_m2": 84.99,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 4.0,
-          "monthly_rent_10k_krw": 220,
-          "lease_type": "renewal",
-          "rent_category": "monthly_or_unknown",
-          "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-21",
-          "month": "2024-12",
-          "floor": 5,
-          "area_m2": 84.99,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 5.0,
-          "monthly_rent_10k_krw": 200,
-          "lease_type": "renewal",
-          "rent_category": "monthly_or_unknown",
-          "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-18",
-          "month": "2024-12",
-          "floor": 7,
-          "area_m2": 84.99,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 8.4,
-          "monthly_rent_10k_krw": 0,
-          "lease_type": "renewal",
-          "rent_category": "jeonse",
-          "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-13",
-          "month": "2024-12",
-          "floor": 17,
-          "area_m2": 84.99,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 8.0,
-          "monthly_rent_10k_krw": 0,
-          "lease_type": "renewal",
-          "rent_category": "jeonse",
-          "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-12",
-          "month": "2024-12",
-          "floor": 17,
-          "area_m2": 84.99,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 9.6,
-          "monthly_rent_10k_krw": 0,
-          "lease_type": "renewal",
-          "rent_category": "jeonse",
-          "record_kind": "rent"
         }
       ],
       "trend": [
-        {
-          "month": "2024-12",
-          "median_price_100m": 17.44,
-          "count": 2
-        },
         {
           "month": "2025-01",
           "median_price_100m": 19.45,
@@ -7210,15 +6984,15 @@
         },
         {
           "month": "2026-11",
-          "median_price_100m": 24.9,
-          "count": 1
+          "median_price_100m": 24.65,
+          "count": 3
         }
       ],
       "counts": {
         "brokered_sales": 52,
-        "new_jeonse": 53,
+        "new_jeonse": 51,
         "all_sales": 53,
-        "other_rent": 97
+        "other_rent": 93
       }
     },
     {
@@ -7429,45 +7203,6 @@
           "lease_type": "new",
           "rent_category": "jeonse",
           "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-17",
-          "month": "2024-12",
-          "floor": 21,
-          "area_m2": 101.93,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 12.8,
-          "monthly_rent_10k_krw": 0,
-          "lease_type": "new",
-          "rent_category": "jeonse",
-          "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-16",
-          "month": "2024-12",
-          "floor": 3,
-          "area_m2": 101.93,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 12.0,
-          "monthly_rent_10k_krw": 0,
-          "lease_type": "new",
-          "rent_category": "jeonse",
-          "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-15",
-          "month": "2024-12",
-          "floor": 19,
-          "area_m2": 101.93,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 12.0,
-          "monthly_rent_10k_krw": 0,
-          "lease_type": "new",
-          "rent_category": "jeonse",
-          "record_kind": "rent"
         }
       ],
       "other_rent": [
@@ -7639,32 +7374,6 @@
           "lease_type": "renewal",
           "rent_category": "jeonse",
           "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-14",
-          "month": "2024-12",
-          "floor": 17,
-          "area_m2": 101.93,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 7.0,
-          "monthly_rent_10k_krw": 140,
-          "lease_type": "new",
-          "rent_category": "monthly_or_unknown",
-          "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-07",
-          "month": "2024-12",
-          "floor": 8,
-          "area_m2": 101.93,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 8.5,
-          "monthly_rent_10k_krw": 160,
-          "lease_type": "renewal",
-          "rent_category": "monthly_or_unknown",
-          "record_kind": "rent"
         }
       ],
       "trend": [
@@ -7706,9 +7415,9 @@
       ],
       "counts": {
         "brokered_sales": 8,
-        "new_jeonse": 11,
+        "new_jeonse": 8,
         "all_sales": 8,
-        "other_rent": 15
+        "other_rent": 13
       }
     },
     {
@@ -7864,6 +7573,19 @@
         }
       ],
       "new_jeonse": [
+        {
+          "date": "2026-11-22",
+          "month": "2026-11",
+          "floor": 15,
+          "area_m2": 84.9763,
+          "source": "MOLIT_OPEN_API_ONLY",
+          "verified_independently": false,
+          "deposit_100m": 9.8,
+          "monthly_rent_10k_krw": 0,
+          "lease_type": "new",
+          "rent_category": "jeonse",
+          "record_kind": "rent"
+        },
         {
           "date": "2026-11-10",
           "month": "2026-11",
@@ -8266,22 +7988,48 @@
           "lease_type": "new",
           "rent_category": "jeonse",
           "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-06",
-          "month": "2024-12",
-          "floor": 24,
-          "area_m2": 84.9763,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 4.8,
-          "monthly_rent_10k_krw": 0,
-          "lease_type": "new",
-          "rent_category": "jeonse",
-          "record_kind": "rent"
         }
       ],
       "other_rent": [
+        {
+          "date": "2026-11-24",
+          "month": "2026-11",
+          "floor": 7,
+          "area_m2": 84.9763,
+          "source": "MOLIT_OPEN_API_ONLY",
+          "verified_independently": false,
+          "deposit_100m": 9.0,
+          "monthly_rent_10k_krw": 0,
+          "lease_type": "renewal",
+          "rent_category": "jeonse",
+          "record_kind": "rent"
+        },
+        {
+          "date": "2026-11-24",
+          "month": "2026-11",
+          "floor": 7,
+          "area_m2": 84.9763,
+          "source": "MOLIT_OPEN_API_ONLY",
+          "verified_independently": false,
+          "deposit_100m": 9.0,
+          "monthly_rent_10k_krw": 0,
+          "lease_type": "renewal",
+          "rent_category": "jeonse",
+          "record_kind": "rent"
+        },
+        {
+          "date": "2026-11-21",
+          "month": "2026-11",
+          "floor": 14,
+          "area_m2": 84.9763,
+          "source": "MOLIT_OPEN_API_ONLY",
+          "verified_independently": false,
+          "deposit_100m": 7.35,
+          "monthly_rent_10k_krw": 0,
+          "lease_type": "renewal",
+          "rent_category": "jeonse",
+          "record_kind": "rent"
+        },
         {
           "date": "2026-11-14",
           "month": "2026-11",
@@ -8658,45 +8406,6 @@
           "lease_type": "new",
           "rent_category": "monthly_or_unknown",
           "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-21",
-          "month": "2024-12",
-          "floor": 16,
-          "area_m2": 84.9763,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 5.1,
-          "monthly_rent_10k_krw": 0,
-          "lease_type": "renewal",
-          "rent_category": "jeonse",
-          "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-18",
-          "month": "2024-12",
-          "floor": 9,
-          "area_m2": 84.9763,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 5.88,
-          "monthly_rent_10k_krw": 0,
-          "lease_type": "renewal",
-          "rent_category": "jeonse",
-          "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-01",
-          "month": "2024-12",
-          "floor": 15,
-          "area_m2": 84.9763,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 5.25,
-          "monthly_rent_10k_krw": 0,
-          "lease_type": "renewal",
-          "rent_category": "jeonse",
-          "record_kind": "rent"
         }
       ],
       "trend": [
@@ -8745,6 +8454,18 @@
       "neighborhood": "원문동",
       "registered_area_m2": 84.95,
       "sales": [
+        {
+          "date": "2026-11-14",
+          "month": "2026-11",
+          "floor": 21,
+          "area_m2": 84.946,
+          "source": "MOLIT_OPEN_API_ONLY",
+          "verified_independently": false,
+          "price_100m": 21.9,
+          "method": "brokered",
+          "cancelled": false,
+          "record_kind": "sale"
+        },
         {
           "date": "2026-10-15",
           "month": "2026-10",
@@ -9308,33 +9029,22 @@
           "method": "brokered",
           "cancelled": false,
           "record_kind": "sale"
-        },
-        {
-          "date": "2024-12-09",
-          "month": "2024-12",
-          "floor": 7,
-          "area_m2": 84.946,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "price_100m": 16.9,
-          "method": "brokered",
-          "cancelled": false,
-          "record_kind": "sale"
-        },
-        {
-          "date": "2024-12-07",
-          "month": "2024-12",
-          "floor": 7,
-          "area_m2": 84.946,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "price_100m": 16.5,
-          "method": "brokered",
-          "cancelled": false,
-          "record_kind": "sale"
         }
       ],
       "new_jeonse": [
+        {
+          "date": "2026-11-21",
+          "month": "2026-11",
+          "floor": 8,
+          "area_m2": 84.946,
+          "source": "MOLIT_OPEN_API_ONLY",
+          "verified_independently": false,
+          "deposit_100m": 11.5,
+          "monthly_rent_10k_krw": 0,
+          "lease_type": "new",
+          "rent_category": "jeonse",
+          "record_kind": "rent"
+        },
         {
           "date": "2026-10-23",
           "month": "2026-10",
@@ -9906,61 +9616,61 @@
           "lease_type": "new",
           "rent_category": "jeonse",
           "record_kind": "rent"
-        },
+        }
+      ],
+      "other_rent": [
         {
-          "date": "2024-12-31",
-          "month": "2024-12",
-          "floor": 21,
-          "area_m2": 84.946,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 8.1,
-          "monthly_rent_10k_krw": 0,
-          "lease_type": "new",
-          "rent_category": "jeonse",
-          "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-19",
-          "month": "2024-12",
-          "floor": 9,
-          "area_m2": 84.946,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 9.0,
-          "monthly_rent_10k_krw": 0,
-          "lease_type": "new",
-          "rent_category": "jeonse",
-          "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-11",
-          "month": "2024-12",
-          "floor": 10,
-          "area_m2": 84.946,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 8.9,
-          "monthly_rent_10k_krw": 0,
-          "lease_type": "new",
-          "rent_category": "jeonse",
-          "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-10",
-          "month": "2024-12",
+          "date": "2026-12-04",
+          "month": "2026-12",
           "floor": 16,
           "area_m2": 84.946,
           "source": "MOLIT_OPEN_API_ONLY",
           "verified_independently": false,
-          "deposit_100m": 8.2,
+          "deposit_100m": 7.0,
+          "monthly_rent_10k_krw": 120,
+          "lease_type": "renewal",
+          "rent_category": "monthly_or_unknown",
+          "record_kind": "rent"
+        },
+        {
+          "date": "2026-11-28",
+          "month": "2026-11",
+          "floor": 10,
+          "area_m2": 84.946,
+          "source": "MOLIT_OPEN_API_ONLY",
+          "verified_independently": false,
+          "deposit_100m": 10.4,
           "monthly_rent_10k_krw": 0,
-          "lease_type": "new",
+          "lease_type": "renewal",
           "rent_category": "jeonse",
           "record_kind": "rent"
-        }
-      ],
-      "other_rent": [
+        },
+        {
+          "date": "2026-11-21",
+          "month": "2026-11",
+          "floor": 12,
+          "area_m2": 84.946,
+          "source": "MOLIT_OPEN_API_ONLY",
+          "verified_independently": false,
+          "deposit_100m": 10.0,
+          "monthly_rent_10k_krw": 0,
+          "lease_type": "renewal",
+          "rent_category": "jeonse",
+          "record_kind": "rent"
+        },
+        {
+          "date": "2026-11-14",
+          "month": "2026-11",
+          "floor": 22,
+          "area_m2": 84.946,
+          "source": "MOLIT_OPEN_API_ONLY",
+          "verified_independently": false,
+          "deposit_100m": 5.5,
+          "monthly_rent_10k_krw": 100,
+          "lease_type": "renewal",
+          "rent_category": "monthly_or_unknown",
+          "record_kind": "rent"
+        },
         {
           "date": "2026-11-07",
           "month": "2026-11",
@@ -11923,105 +11633,9 @@
           "lease_type": "renewal",
           "rent_category": "jeonse",
           "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-31",
-          "month": "2024-12",
-          "floor": 20,
-          "area_m2": 84.946,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 9.0,
-          "monthly_rent_10k_krw": 0,
-          "lease_type": "renewal",
-          "rent_category": "jeonse",
-          "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-26",
-          "month": "2024-12",
-          "floor": 13,
-          "area_m2": 84.946,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 5.0,
-          "monthly_rent_10k_krw": 140,
-          "lease_type": "renewal",
-          "rent_category": "monthly_or_unknown",
-          "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-21",
-          "month": "2024-12",
-          "floor": 21,
-          "area_m2": 84.946,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 6.3,
-          "monthly_rent_10k_krw": 0,
-          "lease_type": "renewal",
-          "rent_category": "jeonse",
-          "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-20",
-          "month": "2024-12",
-          "floor": 19,
-          "area_m2": 84.946,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 8.5,
-          "monthly_rent_10k_krw": 0,
-          "lease_type": "renewal",
-          "rent_category": "jeonse",
-          "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-20",
-          "month": "2024-12",
-          "floor": 15,
-          "area_m2": 84.946,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 6.8,
-          "monthly_rent_10k_krw": 0,
-          "lease_type": "renewal",
-          "rent_category": "jeonse",
-          "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-14",
-          "month": "2024-12",
-          "floor": 12,
-          "area_m2": 84.946,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 8.3,
-          "monthly_rent_10k_krw": 0,
-          "lease_type": "renewal",
-          "rent_category": "jeonse",
-          "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-03",
-          "month": "2024-12",
-          "floor": 17,
-          "area_m2": 84.946,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 8.7,
-          "monthly_rent_10k_krw": 0,
-          "lease_type": "renewal",
-          "rent_category": "jeonse",
-          "record_kind": "rent"
         }
       ],
       "trend": [
-        {
-          "month": "2024-12",
-          "median_price_100m": 16.7,
-          "count": 2
-        },
         {
           "month": "2025-01",
           "median_price_100m": 17.29,
@@ -12091,13 +11705,18 @@
           "month": "2026-10",
           "median_price_100m": 21.0,
           "count": 1
+        },
+        {
+          "month": "2026-11",
+          "median_price_100m": 21.9,
+          "count": 1
         }
       ],
       "counts": {
-        "brokered_sales": 45,
-        "new_jeonse": 48,
-        "all_sales": 49,
-        "other_rent": 158
+        "brokered_sales": 44,
+        "new_jeonse": 45,
+        "all_sales": 48,
+        "other_rent": 155
       }
     },
     {
@@ -12107,6 +11726,18 @@
       "neighborhood": "원문동",
       "registered_area_m2": 116.99,
       "sales": [
+        {
+          "date": "2026-11-28",
+          "month": "2026-11",
+          "floor": 10,
+          "area_m2": 116.99,
+          "source": "MOLIT_OPEN_API_ONLY",
+          "verified_independently": false,
+          "price_100m": 25.7,
+          "method": "brokered",
+          "cancelled": false,
+          "record_kind": "sale"
+        },
         {
           "date": "2026-08-31",
           "month": "2026-08",
@@ -12409,6 +12040,19 @@
         }
       ],
       "other_rent": [
+        {
+          "date": "2026-11-28",
+          "month": "2026-11",
+          "floor": 9,
+          "area_m2": 116.99,
+          "source": "MOLIT_OPEN_API_ONLY",
+          "verified_independently": false,
+          "deposit_100m": 4.0,
+          "monthly_rent_10k_krw": 250,
+          "lease_type": "renewal",
+          "rent_category": "monthly_or_unknown",
+          "record_kind": "rent"
+        },
         {
           "date": "2026-10-03",
           "month": "2026-10",
@@ -12720,58 +12364,6 @@
           "lease_type": "renewal",
           "rent_category": "jeonse",
           "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-28",
-          "month": "2024-12",
-          "floor": 2,
-          "area_m2": 116.99,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 10.7,
-          "monthly_rent_10k_krw": 0,
-          "lease_type": "renewal",
-          "rent_category": "jeonse",
-          "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-26",
-          "month": "2024-12",
-          "floor": 6,
-          "area_m2": 116.99,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 5.5,
-          "monthly_rent_10k_krw": 160,
-          "lease_type": "new",
-          "rent_category": "monthly_or_unknown",
-          "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-26",
-          "month": "2024-12",
-          "floor": 6,
-          "area_m2": 116.99,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 5.5,
-          "monthly_rent_10k_krw": 160,
-          "lease_type": "new",
-          "rent_category": "monthly_or_unknown",
-          "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-17",
-          "month": "2024-12",
-          "floor": 11,
-          "area_m2": 116.99,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 8.48,
-          "monthly_rent_10k_krw": 70,
-          "lease_type": "renewal",
-          "rent_category": "monthly_or_unknown",
-          "record_kind": "rent"
         }
       ],
       "trend": [
@@ -12819,13 +12411,18 @@
           "month": "2026-08",
           "median_price_100m": 24.0,
           "count": 1
+        },
+        {
+          "month": "2026-11",
+          "median_price_100m": 25.7,
+          "count": 1
         }
       ],
       "counts": {
-        "brokered_sales": 14,
+        "brokered_sales": 15,
         "new_jeonse": 10,
-        "all_sales": 14,
-        "other_rent": 28
+        "all_sales": 15,
+        "other_rent": 25
       }
     },
     {
@@ -13290,21 +12887,22 @@
           "method": "brokered",
           "cancelled": false,
           "record_kind": "sale"
-        },
-        {
-          "date": "2024-12-14",
-          "month": "2024-12",
-          "floor": 6,
-          "area_m2": 129.72,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "price_100m": 19.25,
-          "method": "brokered",
-          "cancelled": false,
-          "record_kind": "sale"
         }
       ],
       "new_jeonse": [
+        {
+          "date": "2026-12-01",
+          "month": "2026-12",
+          "floor": 9,
+          "area_m2": 129.72,
+          "source": "MOLIT_OPEN_API_ONLY",
+          "verified_independently": false,
+          "deposit_100m": 13.0,
+          "monthly_rent_10k_krw": 0,
+          "lease_type": "new",
+          "rent_category": "jeonse",
+          "record_kind": "rent"
+        },
         {
           "date": "2026-10-13",
           "month": "2026-10",
@@ -13742,32 +13340,6 @@
           "source": "MOLIT_OPEN_API_ONLY",
           "verified_independently": false,
           "deposit_100m": 10.0,
-          "monthly_rent_10k_krw": 0,
-          "lease_type": "new",
-          "rent_category": "jeonse",
-          "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-17",
-          "month": "2024-12",
-          "floor": 6,
-          "area_m2": 129.72,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 11.0,
-          "monthly_rent_10k_krw": 0,
-          "lease_type": "new",
-          "rent_category": "jeonse",
-          "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-10",
-          "month": "2024-12",
-          "floor": 13,
-          "area_m2": 129.72,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 9.5,
           "monthly_rent_10k_krw": 0,
           "lease_type": "new",
           "rent_category": "jeonse",
@@ -14658,79 +14230,9 @@
           "lease_type": "renewal",
           "rent_category": "monthly_or_unknown",
           "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-30",
-          "month": "2024-12",
-          "floor": 18,
-          "area_m2": 129.72,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 3.0,
-          "monthly_rent_10k_krw": 237,
-          "lease_type": "renewal",
-          "rent_category": "monthly_or_unknown",
-          "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-25",
-          "month": "2024-12",
-          "floor": 11,
-          "area_m2": 129.72,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 6.0,
-          "monthly_rent_10k_krw": 150,
-          "lease_type": "new",
-          "rent_category": "monthly_or_unknown",
-          "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-23",
-          "month": "2024-12",
-          "floor": 2,
-          "area_m2": 129.72,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 4.3,
-          "monthly_rent_10k_krw": 160,
-          "lease_type": "new",
-          "rent_category": "monthly_or_unknown",
-          "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-23",
-          "month": "2024-12",
-          "floor": 2,
-          "area_m2": 129.72,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 9.0,
-          "monthly_rent_10k_krw": 0,
-          "lease_type": "renewal",
-          "rent_category": "jeonse",
-          "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-18",
-          "month": "2024-12",
-          "floor": 10,
-          "area_m2": 129.72,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 4.0,
-          "monthly_rent_10k_krw": 175,
-          "lease_type": "renewal",
-          "rent_category": "monthly_or_unknown",
-          "record_kind": "rent"
         }
       ],
       "trend": [
-        {
-          "month": "2024-12",
-          "median_price_100m": 19.25,
-          "count": 1
-        },
         {
           "month": "2025-01",
           "median_price_100m": 20.125,
@@ -14798,10 +14300,10 @@
         }
       ],
       "counts": {
-        "brokered_sales": 25,
-        "new_jeonse": 36,
-        "all_sales": 32,
-        "other_rent": 73
+        "brokered_sales": 24,
+        "new_jeonse": 35,
+        "all_sales": 31,
+        "other_rent": 68
       }
     },
     {
@@ -15050,22 +14552,22 @@
           "lease_type": "new",
           "rent_category": "jeonse",
           "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-17",
-          "month": "2024-12",
-          "floor": 9,
-          "area_m2": 129.21,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 9.0,
-          "monthly_rent_10k_krw": 0,
-          "lease_type": "new",
-          "rent_category": "jeonse",
-          "record_kind": "rent"
         }
       ],
       "other_rent": [
+        {
+          "date": "2026-11-21",
+          "month": "2026-11",
+          "floor": 4,
+          "area_m2": 129.21,
+          "source": "MOLIT_OPEN_API_ONLY",
+          "verified_independently": false,
+          "deposit_100m": 4.5,
+          "monthly_rent_10k_krw": 180,
+          "lease_type": "new",
+          "rent_category": "monthly_or_unknown",
+          "record_kind": "rent"
+        },
         {
           "date": "2026-10-17",
           "month": "2026-10",
@@ -15286,32 +14788,6 @@
           "lease_type": "unknown",
           "rent_category": "jeonse",
           "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-27",
-          "month": "2024-12",
-          "floor": 4,
-          "area_m2": 129.21,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 3.5,
-          "monthly_rent_10k_krw": 175,
-          "lease_type": "renewal",
-          "rent_category": "monthly_or_unknown",
-          "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-21",
-          "month": "2024-12",
-          "floor": 5,
-          "area_m2": 129.21,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 9.5,
-          "monthly_rent_10k_krw": 0,
-          "lease_type": "renewal",
-          "rent_category": "jeonse",
-          "record_kind": "rent"
         }
       ],
       "trend": [
@@ -15333,9 +14809,9 @@
       ],
       "counts": {
         "brokered_sales": 6,
-        "new_jeonse": 11,
+        "new_jeonse": 10,
         "all_sales": 9,
-        "other_rent": 19
+        "other_rent": 18
       }
     },
     {
@@ -16186,61 +15662,22 @@
           "lease_type": "new",
           "rent_category": "jeonse",
           "record_kind": "rent"
-        },
+        }
+      ],
+      "other_rent": [
         {
-          "date": "2024-12-14",
-          "month": "2024-12",
-          "floor": 3,
-          "area_m2": 133.82,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 12.0,
-          "monthly_rent_10k_krw": 0,
-          "lease_type": "new",
-          "rent_category": "jeonse",
-          "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-11",
-          "month": "2024-12",
-          "floor": 14,
-          "area_m2": 133.82,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 11.0,
-          "monthly_rent_10k_krw": 0,
-          "lease_type": "new",
-          "rent_category": "jeonse",
-          "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-11",
-          "month": "2024-12",
-          "floor": 4,
-          "area_m2": 133.82,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 10.0,
-          "monthly_rent_10k_krw": 0,
-          "lease_type": "new",
-          "rent_category": "jeonse",
-          "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-07",
-          "month": "2024-12",
+          "date": "2026-12-02",
+          "month": "2026-12",
           "floor": 10,
           "area_m2": 133.82,
           "source": "MOLIT_OPEN_API_ONLY",
           "verified_independently": false,
-          "deposit_100m": 10.0,
-          "monthly_rent_10k_krw": 0,
-          "lease_type": "new",
-          "rent_category": "jeonse",
+          "deposit_100m": 1.0,
+          "monthly_rent_10k_krw": 299,
+          "lease_type": "renewal",
+          "rent_category": "monthly_or_unknown",
           "record_kind": "rent"
-        }
-      ],
-      "other_rent": [
+        },
         {
           "date": "2026-11-12",
           "month": "2026-11",
@@ -16251,6 +15688,19 @@
           "deposit_100m": 2.0,
           "monthly_rent_10k_krw": 319,
           "lease_type": "renewal",
+          "rent_category": "monthly_or_unknown",
+          "record_kind": "rent"
+        },
+        {
+          "date": "2026-11-09",
+          "month": "2026-11",
+          "floor": 3,
+          "area_m2": 133.82,
+          "source": "MOLIT_OPEN_API_ONLY",
+          "verified_independently": false,
+          "deposit_100m": 7.0,
+          "monthly_rent_10k_krw": 130,
+          "lease_type": "new",
           "rent_category": "monthly_or_unknown",
           "record_kind": "rent"
         },
@@ -16825,45 +16275,6 @@
           "lease_type": "renewal",
           "rent_category": "jeonse",
           "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-26",
-          "month": "2024-12",
-          "floor": 10,
-          "area_m2": 133.82,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 8.9,
-          "monthly_rent_10k_krw": 0,
-          "lease_type": "renewal",
-          "rent_category": "jeonse",
-          "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-26",
-          "month": "2024-12",
-          "floor": 10,
-          "area_m2": 133.82,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 8.9,
-          "monthly_rent_10k_krw": 0,
-          "lease_type": "renewal",
-          "rent_category": "jeonse",
-          "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-07",
-          "month": "2024-12",
-          "floor": 10,
-          "area_m2": 133.82,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 10.0,
-          "monthly_rent_10k_krw": 0,
-          "lease_type": "unknown",
-          "rent_category": "jeonse",
-          "record_kind": "rent"
         }
       ],
       "trend": [
@@ -16945,9 +16356,9 @@
       ],
       "counts": {
         "brokered_sales": 28,
-        "new_jeonse": 40,
+        "new_jeonse": 36,
         "all_sales": 31,
-        "other_rent": 48
+        "other_rent": 47
       }
     },
     {
@@ -17279,42 +16690,6 @@
           "price_100m": 22.7,
           "method": "brokered",
           "cancelled": true,
-          "record_kind": "sale"
-        },
-        {
-          "date": "2024-12-26",
-          "month": "2024-12",
-          "floor": 16,
-          "area_m2": 134.8,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "price_100m": 22.7,
-          "method": "brokered",
-          "cancelled": false,
-          "record_kind": "sale"
-        },
-        {
-          "date": "2024-12-26",
-          "month": "2024-12",
-          "floor": 16,
-          "area_m2": 134.8,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "price_100m": 22.7,
-          "method": "brokered",
-          "cancelled": true,
-          "record_kind": "sale"
-        },
-        {
-          "date": "2024-12-17",
-          "month": "2024-12",
-          "floor": 8,
-          "area_m2": 134.8,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "price_100m": 20.57,
-          "method": "direct",
-          "cancelled": false,
           "record_kind": "sale"
         }
       ],
@@ -17756,32 +17131,6 @@
           "source": "MOLIT_OPEN_API_ONLY",
           "verified_independently": false,
           "deposit_100m": 9.0,
-          "monthly_rent_10k_krw": 0,
-          "lease_type": "new",
-          "rent_category": "jeonse",
-          "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-10",
-          "month": "2024-12",
-          "floor": 12,
-          "area_m2": 134.8,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 9.5,
-          "monthly_rent_10k_krw": 0,
-          "lease_type": "new",
-          "rent_category": "jeonse",
-          "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-03",
-          "month": "2024-12",
-          "floor": 9,
-          "area_m2": 134.8,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 10.5,
           "monthly_rent_10k_krw": 0,
           "lease_type": "new",
           "rent_category": "jeonse",
@@ -18360,53 +17709,9 @@
           "lease_type": "renewal",
           "rent_category": "monthly_or_unknown",
           "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-11",
-          "month": "2024-12",
-          "floor": 21,
-          "area_m2": 134.8,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 7.875,
-          "monthly_rent_10k_krw": 0,
-          "lease_type": "renewal",
-          "rent_category": "jeonse",
-          "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-11",
-          "month": "2024-12",
-          "floor": 21,
-          "area_m2": 134.8,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 7.875,
-          "monthly_rent_10k_krw": 0,
-          "lease_type": "renewal",
-          "rent_category": "jeonse",
-          "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-03",
-          "month": "2024-12",
-          "floor": 9,
-          "area_m2": 134.8,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 10.5,
-          "monthly_rent_10k_krw": 0,
-          "lease_type": "renewal",
-          "rent_category": "jeonse",
-          "record_kind": "rent"
         }
       ],
       "trend": [
-        {
-          "month": "2024-12",
-          "median_price_100m": 22.7,
-          "count": 1
-        },
         {
           "month": "2025-02",
           "median_price_100m": 21.55,
@@ -18479,10 +17784,10 @@
         }
       ],
       "counts": {
-        "brokered_sales": 26,
-        "new_jeonse": 36,
-        "all_sales": 30,
-        "other_rent": 47
+        "brokered_sales": 25,
+        "new_jeonse": 34,
+        "all_sales": 27,
+        "other_rent": 44
       }
     },
     {
@@ -18815,21 +18120,22 @@
           "method": "brokered",
           "cancelled": false,
           "record_kind": "sale"
-        },
-        {
-          "date": "2024-12-08",
-          "month": "2024-12",
-          "floor": 14,
-          "area_m2": 129.45,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "price_100m": 15.5,
-          "method": "brokered",
-          "cancelled": false,
-          "record_kind": "sale"
         }
       ],
       "new_jeonse": [
+        {
+          "date": "2026-11-27",
+          "month": "2026-11",
+          "floor": 4,
+          "area_m2": 129.45,
+          "source": "MOLIT_OPEN_API_ONLY",
+          "verified_independently": false,
+          "deposit_100m": 10.5,
+          "monthly_rent_10k_krw": 0,
+          "lease_type": "new",
+          "rent_category": "jeonse",
+          "record_kind": "rent"
+        },
         {
           "date": "2026-08-24",
           "month": "2026-08",
@@ -19046,19 +18352,6 @@
           "source": "MOLIT_OPEN_API_ONLY",
           "verified_independently": false,
           "deposit_100m": 8.5,
-          "monthly_rent_10k_krw": 0,
-          "lease_type": "new",
-          "rent_category": "jeonse",
-          "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-10",
-          "month": "2024-12",
-          "floor": 4,
-          "area_m2": 129.45,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 8.0,
           "monthly_rent_10k_krw": 0,
           "lease_type": "new",
           "rent_category": "jeonse",
@@ -19520,27 +18813,9 @@
           "lease_type": "new",
           "rent_category": "monthly_or_unknown",
           "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-04",
-          "month": "2024-12",
-          "floor": 12,
-          "area_m2": 129.45,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 5.775,
-          "monthly_rent_10k_krw": 60,
-          "lease_type": "renewal",
-          "rent_category": "monthly_or_unknown",
-          "record_kind": "rent"
         }
       ],
       "trend": [
-        {
-          "month": "2024-12",
-          "median_price_100m": 15.5,
-          "count": 1
-        },
         {
           "month": "2025-01",
           "median_price_100m": 15.9,
@@ -19618,10 +18893,10 @@
         }
       ],
       "counts": {
-        "brokered_sales": 26,
+        "brokered_sales": 25,
         "new_jeonse": 18,
-        "all_sales": 28,
-        "other_rent": 36
+        "all_sales": 27,
+        "other_rent": 35
       }
     },
     {
@@ -20155,22 +19430,48 @@
           "lease_type": "new",
           "rent_category": "jeonse",
           "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-10",
-          "month": "2024-12",
-          "floor": 2,
-          "area_m2": 124.515,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 14.0,
-          "monthly_rent_10k_krw": 0,
-          "lease_type": "new",
-          "rent_category": "jeonse",
-          "record_kind": "rent"
         }
       ],
       "other_rent": [
+        {
+          "date": "2026-11-28",
+          "month": "2026-11",
+          "floor": 3,
+          "area_m2": 124.515,
+          "source": "MOLIT_OPEN_API_ONLY",
+          "verified_independently": false,
+          "deposit_100m": 15.0,
+          "monthly_rent_10k_krw": 80,
+          "lease_type": "new",
+          "rent_category": "monthly_or_unknown",
+          "record_kind": "rent"
+        },
+        {
+          "date": "2026-11-21",
+          "month": "2026-11",
+          "floor": 6,
+          "area_m2": 124.515,
+          "source": "MOLIT_OPEN_API_ONLY",
+          "verified_independently": false,
+          "deposit_100m": 11.0,
+          "monthly_rent_10k_krw": 150,
+          "lease_type": "renewal",
+          "rent_category": "monthly_or_unknown",
+          "record_kind": "rent"
+        },
+        {
+          "date": "2026-11-11",
+          "month": "2026-11",
+          "floor": 19,
+          "area_m2": 124.515,
+          "source": "MOLIT_OPEN_API_ONLY",
+          "verified_independently": false,
+          "deposit_100m": 4.0,
+          "monthly_rent_10k_krw": 420,
+          "lease_type": "renewal",
+          "rent_category": "monthly_or_unknown",
+          "record_kind": "rent"
+        },
         {
           "date": "2026-10-21",
           "month": "2026-10",
@@ -20638,19 +19939,6 @@
           "lease_type": "renewal",
           "rent_category": "monthly_or_unknown",
           "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-07",
-          "month": "2024-12",
-          "floor": 6,
-          "area_m2": 124.515,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 11.55,
-          "monthly_rent_10k_krw": 0,
-          "lease_type": "renewal",
-          "rent_category": "jeonse",
-          "record_kind": "rent"
         }
       ],
       "trend": [
@@ -20712,9 +20000,9 @@
       ],
       "counts": {
         "brokered_sales": 17,
-        "new_jeonse": 20,
+        "new_jeonse": 19,
         "all_sales": 23,
-        "other_rent": 37
+        "other_rent": 39
       }
     },
     {
@@ -20724,6 +20012,18 @@
       "neighborhood": "수내동",
       "registered_area_m2": 134.91,
       "sales": [
+        {
+          "date": "2026-11-13",
+          "month": "2026-11",
+          "floor": 2,
+          "area_m2": 134.91,
+          "source": "MOLIT_OPEN_API_ONLY",
+          "verified_independently": false,
+          "price_100m": 24.1,
+          "method": "brokered",
+          "cancelled": false,
+          "record_kind": "sale"
+        },
         {
           "date": "2026-10-08",
           "month": "2026-10",
@@ -20902,6 +20202,19 @@
         }
       ],
       "other_rent": [
+        {
+          "date": "2026-11-21",
+          "month": "2026-11",
+          "floor": 27,
+          "area_m2": 134.91,
+          "source": "MOLIT_OPEN_API_ONLY",
+          "verified_independently": false,
+          "deposit_100m": 6.02,
+          "monthly_rent_10k_krw": 170,
+          "lease_type": "renewal",
+          "rent_category": "monthly_or_unknown",
+          "record_kind": "rent"
+        },
         {
           "date": "2026-09-22",
           "month": "2026-09",
@@ -21096,32 +20409,6 @@
           "lease_type": "renewal",
           "rent_category": "jeonse",
           "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-17",
-          "month": "2024-12",
-          "floor": 14,
-          "area_m2": 134.91,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 8.0,
-          "monthly_rent_10k_krw": 60,
-          "lease_type": "new",
-          "rent_category": "monthly_or_unknown",
-          "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-13",
-          "month": "2024-12",
-          "floor": 14,
-          "area_m2": 134.91,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 8.0,
-          "monthly_rent_10k_krw": 60,
-          "lease_type": "new",
-          "rent_category": "monthly_or_unknown",
-          "record_kind": "rent"
         }
       ],
       "trend": [
@@ -21159,13 +20446,18 @@
           "month": "2026-10",
           "median_price_100m": 25.68,
           "count": 1
+        },
+        {
+          "month": "2026-11",
+          "median_price_100m": 24.1,
+          "count": 1
         }
       ],
       "counts": {
-        "brokered_sales": 8,
+        "brokered_sales": 9,
         "new_jeonse": 6,
-        "all_sales": 8,
-        "other_rent": 17
+        "all_sales": 9,
+        "other_rent": 16
       }
     },
     {
@@ -21175,6 +20467,18 @@
       "neighborhood": "우면동",
       "registered_area_m2": 84.77,
       "sales": [
+        {
+          "date": "2026-10-29",
+          "month": "2026-10",
+          "floor": 14,
+          "area_m2": 84.77,
+          "source": "MOLIT_OPEN_API_ONLY",
+          "verified_independently": false,
+          "price_100m": 20.1,
+          "method": "brokered",
+          "cancelled": false,
+          "record_kind": "sale"
+        },
         {
           "date": "2026-07-22",
           "month": "2026-07",
@@ -21271,19 +20575,6 @@
           "source": "MOLIT_OPEN_API_ONLY",
           "verified_independently": false,
           "deposit_100m": 8.8,
-          "monthly_rent_10k_krw": 0,
-          "lease_type": "new",
-          "rent_category": "jeonse",
-          "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-07",
-          "month": "2024-12",
-          "floor": 6,
-          "area_m2": 84.77,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 8.7,
           "monthly_rent_10k_krw": 0,
           "lease_type": "new",
           "rent_category": "jeonse",
@@ -21970,12 +21261,17 @@
           "month": "2026-07",
           "median_price_100m": 21.2,
           "count": 1
+        },
+        {
+          "month": "2026-10",
+          "median_price_100m": 20.1,
+          "count": 1
         }
       ],
       "counts": {
-        "brokered_sales": 4,
-        "new_jeonse": 4,
-        "all_sales": 5,
+        "brokered_sales": 5,
+        "new_jeonse": 3,
+        "all_sales": 6,
         "other_rent": 51
       }
     },
@@ -22096,6 +21392,19 @@
         }
       ],
       "new_jeonse": [
+        {
+          "date": "2026-11-27",
+          "month": "2026-11",
+          "floor": 4,
+          "area_m2": 114.79,
+          "source": "MOLIT_OPEN_API_ONLY",
+          "verified_independently": false,
+          "deposit_100m": 10.8,
+          "monthly_rent_10k_krw": 0,
+          "lease_type": "new",
+          "rent_category": "jeonse",
+          "record_kind": "rent"
+        },
         {
           "date": "2026-08-14",
           "month": "2026-08",
@@ -22565,32 +21874,6 @@
           "lease_type": "renewal",
           "rent_category": "jeonse",
           "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-21",
-          "month": "2024-12",
-          "floor": 11,
-          "area_m2": 114.79,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 9.3,
-          "monthly_rent_10k_krw": 0,
-          "lease_type": "renewal",
-          "rent_category": "jeonse",
-          "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-20",
-          "month": "2024-12",
-          "floor": 19,
-          "area_m2": 114.79,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 2.0,
-          "monthly_rent_10k_krw": 308,
-          "lease_type": "new",
-          "rent_category": "monthly_or_unknown",
-          "record_kind": "rent"
         }
       ],
       "trend": [
@@ -22632,9 +21915,9 @@
       ],
       "counts": {
         "brokered_sales": 8,
-        "new_jeonse": 14,
+        "new_jeonse": 15,
         "all_sales": 9,
-        "other_rent": 24
+        "other_rent": 22
       }
     },
     {
@@ -22813,6 +22096,32 @@
         }
       ],
       "other_rent": [
+        {
+          "date": "2026-11-28",
+          "month": "2026-11",
+          "floor": 20,
+          "area_m2": 84.97,
+          "source": "MOLIT_OPEN_API_ONLY",
+          "verified_independently": false,
+          "deposit_100m": 8.0,
+          "monthly_rent_10k_krw": 60,
+          "lease_type": "new",
+          "rent_category": "monthly_or_unknown",
+          "record_kind": "rent"
+        },
+        {
+          "date": "2026-11-26",
+          "month": "2026-11",
+          "floor": 2,
+          "area_m2": 84.97,
+          "source": "MOLIT_OPEN_API_ONLY",
+          "verified_independently": false,
+          "deposit_100m": 5.0,
+          "monthly_rent_10k_krw": 180,
+          "lease_type": "new",
+          "rent_category": "monthly_or_unknown",
+          "record_kind": "rent"
+        },
         {
           "date": "2026-10-31",
           "month": "2026-10",
@@ -23072,19 +22381,6 @@
           "lease_type": "renewal",
           "rent_category": "jeonse",
           "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-07",
-          "month": "2024-12",
-          "floor": 13,
-          "area_m2": 84.97,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 7.71,
-          "monthly_rent_10k_krw": 0,
-          "lease_type": "renewal",
-          "rent_category": "jeonse",
-          "record_kind": "rent"
         }
       ],
       "trend": [
@@ -23113,7 +22409,7 @@
         "brokered_sales": 4,
         "new_jeonse": 9,
         "all_sales": 4,
-        "other_rent": 21
+        "other_rent": 22
       }
     },
     {
@@ -23145,6 +22441,18 @@
           "price_100m": 19.0,
           "method": "brokered",
           "cancelled": false,
+          "record_kind": "sale"
+        },
+        {
+          "date": "2026-11-07",
+          "month": "2026-11",
+          "floor": 34,
+          "area_m2": 84.9126,
+          "source": "MOLIT_OPEN_API_ONLY",
+          "verified_independently": false,
+          "price_100m": 18.7,
+          "method": "brokered",
+          "cancelled": true,
           "record_kind": "sale"
         },
         {
@@ -24922,21 +24230,35 @@
           "method": "brokered",
           "cancelled": false,
           "record_kind": "sale"
-        },
-        {
-          "date": "2024-12-13",
-          "month": "2024-12",
-          "floor": 3,
-          "area_m2": 84.9126,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "price_100m": 12.55,
-          "method": "brokered",
-          "cancelled": false,
-          "record_kind": "sale"
         }
       ],
       "new_jeonse": [
+        {
+          "date": "2026-11-22",
+          "month": "2026-11",
+          "floor": 29,
+          "area_m2": 84.9126,
+          "source": "MOLIT_OPEN_API_ONLY",
+          "verified_independently": false,
+          "deposit_100m": 9.8,
+          "monthly_rent_10k_krw": 0,
+          "lease_type": "new",
+          "rent_category": "jeonse",
+          "record_kind": "rent"
+        },
+        {
+          "date": "2026-11-20",
+          "month": "2026-11",
+          "floor": 13,
+          "area_m2": 84.9126,
+          "source": "MOLIT_OPEN_API_ONLY",
+          "verified_independently": false,
+          "deposit_100m": 9.4,
+          "monthly_rent_10k_krw": 0,
+          "lease_type": "new",
+          "rent_category": "jeonse",
+          "record_kind": "rent"
+        },
         {
           "date": "2026-11-10",
           "month": "2026-11",
@@ -26535,48 +25857,87 @@
           "lease_type": "new",
           "rent_category": "jeonse",
           "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-30",
-          "month": "2024-12",
-          "floor": 2,
-          "area_m2": 84.9126,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 7.8,
-          "monthly_rent_10k_krw": 0,
-          "lease_type": "new",
-          "rent_category": "jeonse",
-          "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-21",
-          "month": "2024-12",
-          "floor": 11,
-          "area_m2": 84.9126,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 7.3,
-          "monthly_rent_10k_krw": 0,
-          "lease_type": "new",
-          "rent_category": "jeonse",
-          "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-17",
-          "month": "2024-12",
-          "floor": 6,
-          "area_m2": 84.9126,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 7.8,
-          "monthly_rent_10k_krw": 0,
-          "lease_type": "new",
-          "rent_category": "jeonse",
-          "record_kind": "rent"
         }
       ],
       "other_rent": [
+        {
+          "date": "2026-12-03",
+          "month": "2026-12",
+          "floor": 24,
+          "area_m2": 84.9126,
+          "source": "MOLIT_OPEN_API_ONLY",
+          "verified_independently": false,
+          "deposit_100m": 5.5,
+          "monthly_rent_10k_krw": 165,
+          "lease_type": "new",
+          "rent_category": "monthly_or_unknown",
+          "record_kind": "rent"
+        },
+        {
+          "date": "2026-12-03",
+          "month": "2026-12",
+          "floor": 23,
+          "area_m2": 84.9126,
+          "source": "MOLIT_OPEN_API_ONLY",
+          "verified_independently": false,
+          "deposit_100m": 5.0,
+          "monthly_rent_10k_krw": 160,
+          "lease_type": "new",
+          "rent_category": "monthly_or_unknown",
+          "record_kind": "rent"
+        },
+        {
+          "date": "2026-11-30",
+          "month": "2026-11",
+          "floor": 26,
+          "area_m2": 84.9126,
+          "source": "MOLIT_OPEN_API_ONLY",
+          "verified_independently": false,
+          "deposit_100m": 2.0,
+          "monthly_rent_10k_krw": 235,
+          "lease_type": "renewal",
+          "rent_category": "monthly_or_unknown",
+          "record_kind": "rent"
+        },
+        {
+          "date": "2026-11-26",
+          "month": "2026-11",
+          "floor": 26,
+          "area_m2": 84.9126,
+          "source": "MOLIT_OPEN_API_ONLY",
+          "verified_independently": false,
+          "deposit_100m": 9.0,
+          "monthly_rent_10k_krw": 0,
+          "lease_type": "renewal",
+          "rent_category": "jeonse",
+          "record_kind": "rent"
+        },
+        {
+          "date": "2026-11-24",
+          "month": "2026-11",
+          "floor": 24,
+          "area_m2": 84.9126,
+          "source": "MOLIT_OPEN_API_ONLY",
+          "verified_independently": false,
+          "deposit_100m": 2.0,
+          "monthly_rent_10k_krw": 233,
+          "lease_type": "renewal",
+          "rent_category": "monthly_or_unknown",
+          "record_kind": "rent"
+        },
+        {
+          "date": "2026-11-17",
+          "month": "2026-11",
+          "floor": 26,
+          "area_m2": 84.9126,
+          "source": "MOLIT_OPEN_API_ONLY",
+          "verified_independently": false,
+          "deposit_100m": 7.875,
+          "monthly_rent_10k_krw": 0,
+          "lease_type": "renewal",
+          "rent_category": "jeonse",
+          "record_kind": "rent"
+        },
         {
           "date": "2026-11-14",
           "month": "2026-11",
@@ -26588,6 +25949,19 @@
           "monthly_rent_10k_krw": 0,
           "lease_type": "renewal",
           "rent_category": "jeonse",
+          "record_kind": "rent"
+        },
+        {
+          "date": "2026-11-10",
+          "month": "2026-11",
+          "floor": 14,
+          "area_m2": 84.9126,
+          "source": "MOLIT_OPEN_API_ONLY",
+          "verified_independently": false,
+          "deposit_100m": 2.0,
+          "monthly_rent_10k_krw": 320,
+          "lease_type": "renewal",
+          "rent_category": "monthly_or_unknown",
           "record_kind": "rent"
         },
         {
@@ -29592,144 +28966,9 @@
           "lease_type": "renewal",
           "rent_category": "monthly_or_unknown",
           "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-18",
-          "month": "2024-12",
-          "floor": 26,
-          "area_m2": 84.9126,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 8.0,
-          "monthly_rent_10k_krw": 0,
-          "lease_type": "renewal",
-          "rent_category": "jeonse",
-          "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-18",
-          "month": "2024-12",
-          "floor": 7,
-          "area_m2": 84.9126,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 2.0,
-          "monthly_rent_10k_krw": 220,
-          "lease_type": "new",
-          "rent_category": "monthly_or_unknown",
-          "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-18",
-          "month": "2024-12",
-          "floor": 7,
-          "area_m2": 84.9126,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 2.0,
-          "monthly_rent_10k_krw": 220,
-          "lease_type": "new",
-          "rent_category": "monthly_or_unknown",
-          "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-14",
-          "month": "2024-12",
-          "floor": 24,
-          "area_m2": 84.9126,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 1.0,
-          "monthly_rent_10k_krw": 260,
-          "lease_type": "new",
-          "rent_category": "monthly_or_unknown",
-          "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-11",
-          "month": "2024-12",
-          "floor": 12,
-          "area_m2": 84.9126,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 5.0,
-          "monthly_rent_10k_krw": 100,
-          "lease_type": "new",
-          "rent_category": "monthly_or_unknown",
-          "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-10",
-          "month": "2024-12",
-          "floor": 5,
-          "area_m2": 84.9126,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 1.0,
-          "monthly_rent_10k_krw": 250,
-          "lease_type": "new",
-          "rent_category": "monthly_or_unknown",
-          "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-07",
-          "month": "2024-12",
-          "floor": 32,
-          "area_m2": 84.9126,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 2.0,
-          "monthly_rent_10k_krw": 240,
-          "lease_type": "new",
-          "rent_category": "monthly_or_unknown",
-          "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-07",
-          "month": "2024-12",
-          "floor": 10,
-          "area_m2": 84.9126,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 2.5,
-          "monthly_rent_10k_krw": 163,
-          "lease_type": "new",
-          "rent_category": "monthly_or_unknown",
-          "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-06",
-          "month": "2024-12",
-          "floor": 21,
-          "area_m2": 84.9126,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 1.0,
-          "monthly_rent_10k_krw": 217,
-          "lease_type": "renewal",
-          "rent_category": "monthly_or_unknown",
-          "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-01",
-          "month": "2024-12",
-          "floor": 33,
-          "area_m2": 84.9126,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 7.5,
-          "monthly_rent_10k_krw": 0,
-          "lease_type": "unknown",
-          "rent_category": "jeonse",
-          "record_kind": "rent"
         }
       ],
       "trend": [
-        {
-          "month": "2024-12",
-          "median_price_100m": 12.55,
-          "count": 1
-        },
         {
           "month": "2025-01",
           "median_price_100m": 12.65,
@@ -29847,10 +29086,10 @@
         }
       ],
       "counts": {
-        "brokered_sales": 140,
-        "new_jeonse": 126,
+        "brokered_sales": 139,
+        "new_jeonse": 125,
         "all_sales": 151,
-        "other_rent": 242
+        "other_rent": 239
       }
     },
     {
@@ -30795,33 +30034,22 @@
           "method": "brokered",
           "cancelled": false,
           "record_kind": "sale"
-        },
-        {
-          "date": "2024-12-21",
-          "month": "2024-12",
-          "floor": 12,
-          "area_m2": 84.91,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "price_100m": 10.55,
-          "method": "brokered",
-          "cancelled": false,
-          "record_kind": "sale"
-        },
-        {
-          "date": "2024-12-01",
-          "month": "2024-12",
-          "floor": 16,
-          "area_m2": 84.91,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "price_100m": 10.35,
-          "method": "brokered",
-          "cancelled": false,
-          "record_kind": "sale"
         }
       ],
       "new_jeonse": [
+        {
+          "date": "2026-11-25",
+          "month": "2026-11",
+          "floor": 3,
+          "area_m2": 84.91,
+          "source": "MOLIT_OPEN_API_ONLY",
+          "verified_independently": false,
+          "deposit_100m": 7.9,
+          "monthly_rent_10k_krw": 0,
+          "lease_type": "new",
+          "rent_category": "jeonse",
+          "record_kind": "rent"
+        },
         {
           "date": "2026-11-04",
           "month": "2026-11",
@@ -31380,35 +30608,22 @@
           "lease_type": "new",
           "rent_category": "jeonse",
           "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-28",
-          "month": "2024-12",
-          "floor": 14,
-          "area_m2": 84.91,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 6.7,
-          "monthly_rent_10k_krw": 0,
-          "lease_type": "new",
-          "rent_category": "jeonse",
-          "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-25",
-          "month": "2024-12",
-          "floor": 15,
-          "area_m2": 84.91,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 6.7,
-          "monthly_rent_10k_krw": 0,
-          "lease_type": "new",
-          "rent_category": "jeonse",
-          "record_kind": "rent"
         }
       ],
       "other_rent": [
+        {
+          "date": "2026-11-28",
+          "month": "2026-11",
+          "floor": 16,
+          "area_m2": 84.91,
+          "source": "MOLIT_OPEN_API_ONLY",
+          "verified_independently": false,
+          "deposit_100m": 7.35,
+          "monthly_rent_10k_krw": 0,
+          "lease_type": "renewal",
+          "rent_category": "jeonse",
+          "record_kind": "rent"
+        },
         {
           "date": "2026-07-07",
           "month": "2026-07",
@@ -32162,40 +31377,9 @@
           "lease_type": "renewal",
           "rent_category": "jeonse",
           "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-20",
-          "month": "2024-12",
-          "floor": 18,
-          "area_m2": 84.91,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 0.6,
-          "monthly_rent_10k_krw": 250,
-          "lease_type": "new",
-          "rent_category": "monthly_or_unknown",
-          "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-20",
-          "month": "2024-12",
-          "floor": 16,
-          "area_m2": 84.91,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 3.5,
-          "monthly_rent_10k_krw": 150,
-          "lease_type": "new",
-          "rent_category": "monthly_or_unknown",
-          "record_kind": "rent"
         }
       ],
       "trend": [
-        {
-          "month": "2024-12",
-          "median_price_100m": 10.45,
-          "count": 2
-        },
         {
           "month": "2025-01",
           "median_price_100m": 10.375,
@@ -32303,10 +31487,10 @@
         }
       ],
       "counts": {
-        "brokered_sales": 76,
-        "new_jeonse": 45,
-        "all_sales": 80,
-        "other_rent": 60
+        "brokered_sales": 74,
+        "new_jeonse": 44,
+        "all_sales": 78,
+        "other_rent": 59
       }
     },
     {
@@ -32316,6 +31500,18 @@
       "neighborhood": "성복동",
       "registered_area_m2": 84.95,
       "sales": [
+        {
+          "date": "2026-11-25",
+          "month": "2026-11",
+          "floor": 13,
+          "area_m2": 84.95,
+          "source": "MOLIT_OPEN_API_ONLY",
+          "verified_independently": false,
+          "price_100m": 15.45,
+          "method": "brokered",
+          "cancelled": false,
+          "record_kind": "sale"
+        },
         {
           "date": "2026-10-17",
           "month": "2026-10",
@@ -33077,87 +32273,22 @@
           "lease_type": "new",
           "rent_category": "jeonse",
           "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-31",
-          "month": "2024-12",
-          "floor": 5,
-          "area_m2": 84.95,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 6.8,
-          "monthly_rent_10k_krw": 0,
-          "lease_type": "new",
-          "rent_category": "jeonse",
-          "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-14",
-          "month": "2024-12",
-          "floor": 12,
-          "area_m2": 84.95,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 7.05,
-          "monthly_rent_10k_krw": 0,
-          "lease_type": "new",
-          "rent_category": "jeonse",
-          "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-14",
-          "month": "2024-12",
-          "floor": 12,
-          "area_m2": 84.95,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 7.05,
-          "monthly_rent_10k_krw": 0,
-          "lease_type": "new",
-          "rent_category": "jeonse",
-          "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-14",
-          "month": "2024-12",
-          "floor": 12,
-          "area_m2": 84.95,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 7.05,
-          "monthly_rent_10k_krw": 0,
-          "lease_type": "new",
-          "rent_category": "jeonse",
-          "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-14",
-          "month": "2024-12",
-          "floor": 9,
-          "area_m2": 84.95,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 6.7,
-          "monthly_rent_10k_krw": 0,
-          "lease_type": "new",
-          "rent_category": "jeonse",
-          "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-14",
-          "month": "2024-12",
-          "floor": 9,
-          "area_m2": 84.95,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 6.7,
-          "monthly_rent_10k_krw": 0,
-          "lease_type": "new",
-          "rent_category": "jeonse",
-          "record_kind": "rent"
         }
       ],
       "other_rent": [
+        {
+          "date": "2026-11-28",
+          "month": "2026-11",
+          "floor": 15,
+          "area_m2": 84.95,
+          "source": "MOLIT_OPEN_API_ONLY",
+          "verified_independently": false,
+          "deposit_100m": 6.504,
+          "monthly_rent_10k_krw": 0,
+          "lease_type": "renewal",
+          "rent_category": "jeonse",
+          "record_kind": "rent"
+        },
         {
           "date": "2026-11-12",
           "month": "2026-11",
@@ -33182,6 +32313,19 @@
           "monthly_rent_10k_krw": 0,
           "lease_type": "renewal",
           "rent_category": "jeonse",
+          "record_kind": "rent"
+        },
+        {
+          "date": "2026-11-07",
+          "month": "2026-11",
+          "floor": 1,
+          "area_m2": 84.95,
+          "source": "MOLIT_OPEN_API_ONLY",
+          "verified_independently": false,
+          "deposit_100m": 3.0,
+          "monthly_rent_10k_krw": 190,
+          "lease_type": "new",
+          "rent_category": "monthly_or_unknown",
           "record_kind": "rent"
         },
         {
@@ -33547,58 +32691,6 @@
           "lease_type": "renewal",
           "rent_category": "jeonse",
           "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-20",
-          "month": "2024-12",
-          "floor": 15,
-          "area_m2": 84.95,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 6.195,
-          "monthly_rent_10k_krw": 0,
-          "lease_type": "renewal",
-          "rent_category": "jeonse",
-          "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-17",
-          "month": "2024-12",
-          "floor": 9,
-          "area_m2": 84.95,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 5.9,
-          "monthly_rent_10k_krw": 0,
-          "lease_type": "renewal",
-          "rent_category": "jeonse",
-          "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-14",
-          "month": "2024-12",
-          "floor": 10,
-          "area_m2": 84.95,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 7.0,
-          "monthly_rent_10k_krw": 0,
-          "lease_type": "renewal",
-          "rent_category": "jeonse",
-          "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-14",
-          "month": "2024-12",
-          "floor": 2,
-          "area_m2": 84.95,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 4.83,
-          "monthly_rent_10k_krw": 0,
-          "lease_type": "renewal",
-          "rent_category": "jeonse",
-          "record_kind": "rent"
         }
       ],
       "trend": [
@@ -33686,13 +32778,18 @@
           "month": "2026-10",
           "median_price_100m": 15.25,
           "count": 1
+        },
+        {
+          "month": "2026-11",
+          "median_price_100m": 15.45,
+          "count": 1
         }
       ],
       "counts": {
-        "brokered_sales": 43,
-        "new_jeonse": 22,
-        "all_sales": 46,
-        "other_rent": 34
+        "brokered_sales": 44,
+        "new_jeonse": 16,
+        "all_sales": 47,
+        "other_rent": 32
       }
     },
     {
@@ -34013,30 +33110,6 @@
           "method": "brokered",
           "cancelled": false,
           "record_kind": "sale"
-        },
-        {
-          "date": "2024-12-21",
-          "month": "2024-12",
-          "floor": 10,
-          "area_m2": 84.91,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "price_100m": 10.95,
-          "method": "brokered",
-          "cancelled": false,
-          "record_kind": "sale"
-        },
-        {
-          "date": "2024-12-14",
-          "month": "2024-12",
-          "floor": 13,
-          "area_m2": 84.91,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "price_100m": 11.0,
-          "method": "brokered",
-          "cancelled": false,
-          "record_kind": "sale"
         }
       ],
       "new_jeonse": [
@@ -34338,22 +33411,22 @@
           "lease_type": "new",
           "rent_category": "jeonse",
           "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-22",
-          "month": "2024-12",
-          "floor": 8,
-          "area_m2": 84.91,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 6.9,
-          "monthly_rent_10k_krw": 0,
-          "lease_type": "new",
-          "rent_category": "jeonse",
-          "record_kind": "rent"
         }
       ],
       "other_rent": [
+        {
+          "date": "2026-11-27",
+          "month": "2026-11",
+          "floor": 6,
+          "area_m2": 84.91,
+          "source": "MOLIT_OPEN_API_ONLY",
+          "verified_independently": false,
+          "deposit_100m": 7.3,
+          "monthly_rent_10k_krw": 0,
+          "lease_type": "renewal",
+          "rent_category": "jeonse",
+          "record_kind": "rent"
+        },
         {
           "date": "2026-11-19",
           "month": "2026-11",
@@ -34600,27 +33673,9 @@
           "lease_type": "renewal",
           "rent_category": "jeonse",
           "record_kind": "rent"
-        },
-        {
-          "date": "2024-12-14",
-          "month": "2024-12",
-          "floor": 11,
-          "area_m2": 84.91,
-          "source": "MOLIT_OPEN_API_ONLY",
-          "verified_independently": false,
-          "deposit_100m": 1.55,
-          "monthly_rent_10k_krw": 168,
-          "lease_type": "renewal",
-          "rent_category": "monthly_or_unknown",
-          "record_kind": "rent"
         }
       ],
       "trend": [
-        {
-          "month": "2024-12",
-          "median_price_100m": 10.975,
-          "count": 2
-        },
         {
           "month": "2025-01",
           "median_price_100m": 10.15,
@@ -34693,9 +33748,9 @@
         }
       ],
       "counts": {
-        "brokered_sales": 27,
-        "new_jeonse": 24,
-        "all_sales": 28,
+        "brokered_sales": 25,
+        "new_jeonse": 23,
+        "all_sales": 26,
         "other_rent": 20
       }
     }
