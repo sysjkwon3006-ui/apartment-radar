@@ -1,21 +1,21 @@
 {
   "schema_version": "1.0",
-  "generated_at_utc": "2026-11-20T23:01:56+00:00",
-  "underlying_molit_run": "2026-11-20T23:01:56+00:00",
+  "generated_at_utc": "2026-12-04T23:10:31+00:00",
+  "underlying_molit_run": "2026-12-04T23:10:30+00:00",
   "basis": "STAGING ONLY: exact region + legal lot + subtype area; name must also match for exact-name class",
   "disclaimer": "NOT INDEPENDENTLY VERIFIED. No ranking, valuation, or approved transactions derived from this file.",
   "totals": {
-    "provisional_matches": 202,
+    "provisional_matches": 188,
     "name_needs_review": 0,
-    "address_area_name_exact": 202,
+    "address_area_name_exact": 188,
     "ambiguous_registry_match": 0,
-    "registered_lot_but_area_unlisted": 204,
-    "not_in_registry": 33488,
-    "staged_rows": 36100,
-    "raw_missing_lot": 2206,
+    "registered_lot_but_area_unlisted": 170,
+    "not_in_registry": 28368,
+    "staged_rows": 30541,
+    "raw_missing_lot": 1815,
     "registry_candidates": 18,
     "registry_without_exact_lot": 0,
-    "provisional_complexes_with_rows": 17,
+    "provisional_complexes_with_rows": 16,
     "secondary_source_verified": 0
   },
   "missing_registry_keys": [],
@@ -23,10 +23,150 @@
   "sample_conflicts": [
     {
       "reason": "registered_lot_but_area_unlisted",
+      "region_code": "41135",
+      "lot": "수내동 55",
+      "raw_apartment": "파크타운(롯데)",
+      "raw_area": 101.91
+    },
+    {
+      "reason": "registered_lot_but_area_unlisted",
+      "region_code": "41135",
+      "lot": "정자동 6",
+      "raw_apartment": "파크뷰",
+      "raw_area": 84.99
+    },
+    {
+      "reason": "registered_lot_but_area_unlisted",
+      "region_code": "41135",
+      "lot": "수내동 55",
+      "raw_apartment": "파크타운(롯데)",
+      "raw_area": 131.49
+    },
+    {
+      "reason": "registered_lot_but_area_unlisted",
+      "region_code": "41135",
+      "lot": "금곡동 192",
+      "raw_apartment": "두산위브트레지움",
+      "raw_area": 121.45
+    },
+    {
+      "reason": "registered_lot_but_area_unlisted",
+      "region_code": "11740",
+      "lot": "상일동 514",
+      "raw_apartment": "고덕롯데캐슬베네루체",
+      "raw_area": 84.146
+    },
+    {
+      "reason": "registered_lot_but_area_unlisted",
+      "region_code": "41135",
+      "lot": "수내동 34",
+      "raw_apartment": "양지마을(금호1)",
+      "raw_area": 84.9
+    },
+    {
+      "reason": "registered_lot_but_area_unlisted",
+      "region_code": "41135",
+      "lot": "수내동 34",
+      "raw_apartment": "양지마을(금호1)",
+      "raw_area": 84.9
+    },
+    {
+      "reason": "registered_lot_but_area_unlisted",
+      "region_code": "41465",
+      "lot": "성복동 789",
+      "raw_apartment": "성복역롯데캐슬골드타운",
+      "raw_area": 84.9979
+    },
+    {
+      "reason": "registered_lot_but_area_unlisted",
+      "region_code": "41290",
+      "lot": "원문동 4",
+      "raw_apartment": "래미안슈르",
+      "raw_area": 116.518
+    },
+    {
+      "reason": "registered_lot_but_area_unlisted",
+      "region_code": "11740",
+      "lot": "상일동 514",
+      "raw_apartment": "고덕롯데캐슬베네루체",
+      "raw_area": 84.0
+    },
+    {
+      "reason": "registered_lot_but_area_unlisted",
+      "region_code": "41465",
+      "lot": "성복동 789",
+      "raw_apartment": "성복역롯데캐슬골드타운",
+      "raw_area": 84.9979
+    },
+    {
+      "reason": "registered_lot_but_area_unlisted",
+      "region_code": "41465",
+      "lot": "성복동 789",
+      "raw_apartment": "성복역롯데캐슬골드타운",
+      "raw_area": 84.9979
+    },
+    {
+      "reason": "registered_lot_but_area_unlisted",
+      "region_code": "41465",
+      "lot": "성복동 789",
+      "raw_apartment": "성복역롯데캐슬골드타운",
+      "raw_area": 84.9979
+    },
+    {
+      "reason": "registered_lot_but_area_unlisted",
       "region_code": "41290",
       "lot": "원문동 4",
       "raw_apartment": "래미안슈르",
       "raw_area": 84.961
+    },
+    {
+      "reason": "registered_lot_but_area_unlisted",
+      "region_code": "11740",
+      "lot": "상일동 514",
+      "raw_apartment": "고덕롯데캐슬베네루체",
+      "raw_area": 84.146
+    },
+    {
+      "reason": "registered_lot_but_area_unlisted",
+      "region_code": "11650",
+      "lot": "우면동 773",
+      "raw_apartment": "서초힐스",
+      "raw_area": 84.93
+    },
+    {
+      "reason": "registered_lot_but_area_unlisted",
+      "region_code": "41465",
+      "lot": "성복동 789",
+      "raw_apartment": "성복역롯데캐슬골드타운",
+      "raw_area": 84.9979
+    },
+    {
+      "reason": "registered_lot_but_area_unlisted",
+      "region_code": "41290",
+      "lot": "원문동 4",
+      "raw_apartment": "래미안슈르",
+      "raw_area": 84.961
+    },
+    {
+      "reason": "registered_lot_but_area_unlisted",
+      "region_code": "41135",
+      "lot": "서현동 96",
+      "raw_apartment": "시범우성",
+      "raw_area": 84.6
+    },
+    {
+      "reason": "registered_lot_but_area_unlisted",
+      "region_code": "41135",
+      "lot": "금곡동 141",
+      "raw_apartment": "청솔마을(대원)",
+      "raw_area": 101.67
+    },
+    {
+      "reason": "registered_lot_but_area_unlisted",
+      "region_code": "41135",
+      "lot": "서현동 96",
+      "raw_apartment": "시범우성",
+      "raw_area": 134.04
     },
     {
       "reason": "registered_lot_but_area_unlisted",
@@ -51,10 +191,24 @@
     },
     {
       "reason": "registered_lot_but_area_unlisted",
+      "region_code": "11650",
+      "lot": "우면동 717",
+      "raw_apartment": "서초네이처힐3단지",
+      "raw_area": 84.84
+    },
+    {
+      "reason": "registered_lot_but_area_unlisted",
       "region_code": "41135",
       "lot": "서현동 96",
       "raw_apartment": "시범우성",
       "raw_area": 84.6
+    },
+    {
+      "reason": "registered_lot_but_area_unlisted",
+      "region_code": "41135",
+      "lot": "서현동 96",
+      "raw_apartment": "시범우성",
+      "raw_area": 129.0
     },
     {
       "reason": "registered_lot_but_area_unlisted",
@@ -100,10 +254,38 @@
     },
     {
       "reason": "registered_lot_but_area_unlisted",
+      "region_code": "41135",
+      "lot": "수내동 55",
+      "raw_apartment": "파크타운(롯데)",
+      "raw_area": 131.49
+    },
+    {
+      "reason": "registered_lot_but_area_unlisted",
+      "region_code": "41465",
+      "lot": "성복동 814",
+      "raw_apartment": "성복역롯데캐슬파크나인",
+      "raw_area": 101.82
+    },
+    {
+      "reason": "registered_lot_but_area_unlisted",
+      "region_code": "41290",
+      "lot": "원문동 4",
+      "raw_apartment": "래미안슈르",
+      "raw_area": 84.964
+    },
+    {
+      "reason": "registered_lot_but_area_unlisted",
       "region_code": "41290",
       "lot": "원문동 4",
       "raw_apartment": "래미안슈르",
       "raw_area": 84.961
+    },
+    {
+      "reason": "registered_lot_but_area_unlisted",
+      "region_code": "41135",
+      "lot": "수내동 55",
+      "raw_apartment": "파크타운(롯데)",
+      "raw_area": 134.413
     },
     {
       "reason": "registered_lot_but_area_unlisted",
@@ -118,6 +300,20 @@
       "lot": "우면동 717",
       "raw_apartment": "서초네이처힐3단지",
       "raw_area": 84.61
+    },
+    {
+      "reason": "registered_lot_but_area_unlisted",
+      "region_code": "41465",
+      "lot": "성복동 789",
+      "raw_apartment": "성복역롯데캐슬골드타운",
+      "raw_area": 84.9979
+    },
+    {
+      "reason": "registered_lot_but_area_unlisted",
+      "region_code": "41290",
+      "lot": "중앙동 101",
+      "raw_apartment": "과천푸르지오써밋",
+      "raw_area": 126.9868
     },
     {
       "reason": "registered_lot_but_area_unlisted",
@@ -142,6 +338,13 @@
     },
     {
       "reason": "registered_lot_but_area_unlisted",
+      "region_code": "41290",
+      "lot": "부림동 96",
+      "raw_apartment": "센트럴파크푸르지오써밋",
+      "raw_area": 114.92
+    },
+    {
+      "reason": "registered_lot_but_area_unlisted",
       "region_code": "41135",
       "lot": "정자동 121",
       "raw_apartment": "상록마을(우성)1",
@@ -150,9 +353,30 @@
     {
       "reason": "registered_lot_but_area_unlisted",
       "region_code": "41135",
+      "lot": "수내동 34",
+      "raw_apartment": "양지마을(금호1)",
+      "raw_area": 84.9
+    },
+    {
+      "reason": "registered_lot_but_area_unlisted",
+      "region_code": "41135",
       "lot": "수내동 55",
       "raw_apartment": "파크타운(롯데)",
       "raw_area": 131.49
+    },
+    {
+      "reason": "registered_lot_but_area_unlisted",
+      "region_code": "41465",
+      "lot": "성복동 819",
+      "raw_apartment": "성복역롯데캐슬클라시엘",
+      "raw_area": 116.93
+    },
+    {
+      "reason": "registered_lot_but_area_unlisted",
+      "region_code": "41135",
+      "lot": "수내동 36",
+      "raw_apartment": "양지마을(2단지)(청구)",
+      "raw_area": 84.6
     },
     {
       "reason": "registered_lot_but_area_unlisted",
@@ -216,230 +440,6 @@
       "lot": "서현동 96",
       "raw_apartment": "시범우성",
       "raw_area": 84.6
-    },
-    {
-      "reason": "registered_lot_but_area_unlisted",
-      "region_code": "11740",
-      "lot": "상일동 514",
-      "raw_apartment": "고덕롯데캐슬베네루체",
-      "raw_area": 84.146
-    },
-    {
-      "reason": "registered_lot_but_area_unlisted",
-      "region_code": "41465",
-      "lot": "성복동 789",
-      "raw_apartment": "성복역롯데캐슬골드타운",
-      "raw_area": 84.9979
-    },
-    {
-      "reason": "registered_lot_but_area_unlisted",
-      "region_code": "41135",
-      "lot": "수내동 55",
-      "raw_apartment": "파크타운(롯데)",
-      "raw_area": 134.413
-    },
-    {
-      "reason": "registered_lot_but_area_unlisted",
-      "region_code": "41135",
-      "lot": "수내동 55",
-      "raw_apartment": "파크타운(롯데)",
-      "raw_area": 84.6
-    },
-    {
-      "reason": "registered_lot_but_area_unlisted",
-      "region_code": "11650",
-      "lot": "우면동 717",
-      "raw_apartment": "서초네이처힐3단지",
-      "raw_area": 84.61
-    },
-    {
-      "reason": "registered_lot_but_area_unlisted",
-      "region_code": "41290",
-      "lot": "원문동 4",
-      "raw_apartment": "래미안슈르",
-      "raw_area": 84.964
-    },
-    {
-      "reason": "registered_lot_but_area_unlisted",
-      "region_code": "41135",
-      "lot": "수내동 36",
-      "raw_apartment": "양지마을(2단지)(청구)",
-      "raw_area": 84.6
-    },
-    {
-      "reason": "registered_lot_but_area_unlisted",
-      "region_code": "41135",
-      "lot": "수내동 55",
-      "raw_apartment": "파크타운(롯데)",
-      "raw_area": 101.91
-    },
-    {
-      "reason": "registered_lot_but_area_unlisted",
-      "region_code": "11740",
-      "lot": "상일동 514",
-      "raw_apartment": "고덕롯데캐슬베네루체",
-      "raw_area": 84.146
-    },
-    {
-      "reason": "registered_lot_but_area_unlisted",
-      "region_code": "41135",
-      "lot": "금곡동 141",
-      "raw_apartment": "청솔마을(대원)",
-      "raw_area": 84.97
-    },
-    {
-      "reason": "registered_lot_but_area_unlisted",
-      "region_code": "41290",
-      "lot": "갈현동 824",
-      "raw_apartment": "과천푸르지오벨라르테",
-      "raw_area": 84.9663
-    },
-    {
-      "reason": "registered_lot_but_area_unlisted",
-      "region_code": "41290",
-      "lot": "갈현동 824",
-      "raw_apartment": "과천푸르지오벨라르테",
-      "raw_area": 84.9663
-    },
-    {
-      "reason": "registered_lot_but_area_unlisted",
-      "region_code": "41465",
-      "lot": "성복동 819",
-      "raw_apartment": "성복역롯데캐슬클라시엘",
-      "raw_area": 101.82
-    },
-    {
-      "reason": "registered_lot_but_area_unlisted",
-      "region_code": "41290",
-      "lot": "부림동 96",
-      "raw_apartment": "센트럴파크푸르지오써밋",
-      "raw_area": 84.94
-    },
-    {
-      "reason": "registered_lot_but_area_unlisted",
-      "region_code": "41290",
-      "lot": "갈현동 824",
-      "raw_apartment": "과천푸르지오벨라르테",
-      "raw_area": 84.9663
-    },
-    {
-      "reason": "registered_lot_but_area_unlisted",
-      "region_code": "41135",
-      "lot": "수내동 55",
-      "raw_apartment": "파크타운(롯데)",
-      "raw_area": 101.91
-    },
-    {
-      "reason": "registered_lot_but_area_unlisted",
-      "region_code": "41465",
-      "lot": "성복동 819",
-      "raw_apartment": "성복역롯데캐슬클라시엘",
-      "raw_area": 116.93
-    },
-    {
-      "reason": "registered_lot_but_area_unlisted",
-      "region_code": "41290",
-      "lot": "원문동 4",
-      "raw_apartment": "래미안슈르",
-      "raw_area": 84.961
-    },
-    {
-      "reason": "registered_lot_but_area_unlisted",
-      "region_code": "41135",
-      "lot": "수내동 34",
-      "raw_apartment": "양지마을(금호1)",
-      "raw_area": 84.9
-    },
-    {
-      "reason": "registered_lot_but_area_unlisted",
-      "region_code": "41135",
-      "lot": "서현동 96",
-      "raw_apartment": "시범우성",
-      "raw_area": 84.6
-    },
-    {
-      "reason": "registered_lot_but_area_unlisted",
-      "region_code": "11650",
-      "lot": "우면동 773",
-      "raw_apartment": "서초힐스",
-      "raw_area": 84.95
-    },
-    {
-      "reason": "registered_lot_but_area_unlisted",
-      "region_code": "11650",
-      "lot": "우면동 773",
-      "raw_apartment": "서초힐스",
-      "raw_area": 84.96
-    },
-    {
-      "reason": "registered_lot_but_area_unlisted",
-      "region_code": "41465",
-      "lot": "성복동 789",
-      "raw_apartment": "성복역롯데캐슬골드타운",
-      "raw_area": 84.9979
-    },
-    {
-      "reason": "registered_lot_but_area_unlisted",
-      "region_code": "41290",
-      "lot": "원문동 4",
-      "raw_apartment": "래미안슈르",
-      "raw_area": 116.959
-    },
-    {
-      "reason": "registered_lot_but_area_unlisted",
-      "region_code": "41290",
-      "lot": "원문동 4",
-      "raw_apartment": "래미안슈르",
-      "raw_area": 84.961
-    },
-    {
-      "reason": "registered_lot_but_area_unlisted",
-      "region_code": "41290",
-      "lot": "원문동 4",
-      "raw_apartment": "래미안슈르",
-      "raw_area": 84.961
-    },
-    {
-      "reason": "registered_lot_but_area_unlisted",
-      "region_code": "41465",
-      "lot": "성복동 819",
-      "raw_apartment": "성복역롯데캐슬클라시엘",
-      "raw_area": 116.93
-    },
-    {
-      "reason": "registered_lot_but_area_unlisted",
-      "region_code": "41465",
-      "lot": "성복동 789",
-      "raw_apartment": "성복역롯데캐슬골드타운",
-      "raw_area": 84.9979
-    },
-    {
-      "reason": "registered_lot_but_area_unlisted",
-      "region_code": "41290",
-      "lot": "원문동 4",
-      "raw_apartment": "래미안슈르",
-      "raw_area": 84.0
-    },
-    {
-      "reason": "registered_lot_but_area_unlisted",
-      "region_code": "41290",
-      "lot": "원문동 4",
-      "raw_apartment": "래미안슈르",
-      "raw_area": 84.961
-    },
-    {
-      "reason": "registered_lot_but_area_unlisted",
-      "region_code": "41135",
-      "lot": "수내동 55",
-      "raw_apartment": "파크타운(롯데)",
-      "raw_area": 131.49
-    },
-    {
-      "reason": "registered_lot_but_area_unlisted",
-      "region_code": "41465",
-      "lot": "성복동 789",
-      "raw_apartment": "성복역롯데캐슬골드타운",
-      "raw_area": 84.9979
     }
   ],
   "candidate_groups": [
@@ -459,9 +459,9 @@
             "sales": 8,
             "new_jeonse": 11,
             "other_rent": 17,
-            "brokered_sales": 8,
+            "brokered_sales": 7,
             "direct_sales": 0,
-            "cancelled_sales": 0,
+            "cancelled_sales": 1,
             "unknown_sale_method": 0,
             "name_conflicts": 0
           },
@@ -497,6 +497,25 @@
               "method": "brokered",
               "cancelled": false,
               "price_100m": 19.0,
+              "matched_registered_area_m2": 84.91,
+              "match_reason": "exact_lot_area_name",
+              "verification_status": "FIRST_SOURCE_ONLY",
+              "independent_source_confirmed": false
+            },
+            {
+              "provisional_record_hash": "b274c154e289e8f7db2fb447",
+              "contract_date": "2026-11-07",
+              "apartment_name": "성복역롯데캐슬골드타운",
+              "legal_dong": "성복동",
+              "jibun": "789",
+              "apartment_seq": "41465-466",
+              "area_m2": 84.9126,
+              "floor": 34,
+              "record_kind": "sale",
+              "method": "brokered",
+              "cancelled": true,
+              "cancelled_on": "26.12.03",
+              "price_100m": 18.7,
               "matched_registered_area_m2": 84.91,
               "match_reason": "exact_lot_area_name",
               "verification_status": "FIRST_SOURCE_ONLY",
@@ -591,27 +610,47 @@
               "match_reason": "exact_lot_area_name",
               "verification_status": "FIRST_SOURCE_ONLY",
               "independent_source_confirmed": false
-            },
+            }
+          ],
+          "new_jeonse": [
             {
-              "provisional_record_hash": "ed3cb65bea24b2f8ac1c5ad3",
-              "contract_date": "2026-09-21",
+              "provisional_record_hash": "9929b3dcd6f4ed010a7fa51f",
+              "contract_date": "2026-11-22",
               "apartment_name": "성복역롯데캐슬골드타운",
               "legal_dong": "성복동",
               "jibun": "789",
               "apartment_seq": "41465-466",
               "area_m2": 84.9126,
-              "floor": 7,
-              "record_kind": "sale",
-              "method": "brokered",
-              "cancelled": false,
-              "price_100m": 18.4,
+              "floor": 29,
+              "record_kind": "rent",
+              "deposit_100m": 9.8,
+              "monthly_rent_10k_krw": 0,
+              "lease_type": "new",
+              "rent_category": "jeonse",
               "matched_registered_area_m2": 84.91,
               "match_reason": "exact_lot_area_name",
               "verification_status": "FIRST_SOURCE_ONLY",
               "independent_source_confirmed": false
-            }
-          ],
-          "new_jeonse": [
+            },
+            {
+              "provisional_record_hash": "ee4d98009602e1fa5e2512ab",
+              "contract_date": "2026-11-20",
+              "apartment_name": "성복역롯데캐슬골드타운",
+              "legal_dong": "성복동",
+              "jibun": "789",
+              "apartment_seq": "41465-466",
+              "area_m2": 84.9126,
+              "floor": 13,
+              "record_kind": "rent",
+              "deposit_100m": 9.4,
+              "monthly_rent_10k_krw": 0,
+              "lease_type": "new",
+              "rent_category": "jeonse",
+              "matched_registered_area_m2": 84.91,
+              "match_reason": "exact_lot_area_name",
+              "verification_status": "FIRST_SOURCE_ONLY",
+              "independent_source_confirmed": false
+            },
             {
               "provisional_record_hash": "880f79caeab80a86582b1e70",
               "contract_date": "2026-11-10",
@@ -725,47 +764,123 @@
               "match_reason": "exact_lot_area_name",
               "verification_status": "FIRST_SOURCE_ONLY",
               "independent_source_confirmed": false
-            },
-            {
-              "provisional_record_hash": "42444e9252f5dc90b4524c38",
-              "contract_date": "2026-10-07",
-              "apartment_name": "성복역롯데캐슬골드타운",
-              "legal_dong": "성복동",
-              "jibun": "789",
-              "apartment_seq": "41465-466",
-              "area_m2": 84.9126,
-              "floor": 17,
-              "record_kind": "rent",
-              "deposit_100m": 9.5,
-              "monthly_rent_10k_krw": 0,
-              "lease_type": "new",
-              "rent_category": "jeonse",
-              "matched_registered_area_m2": 84.91,
-              "match_reason": "exact_lot_area_name",
-              "verification_status": "FIRST_SOURCE_ONLY",
-              "independent_source_confirmed": false
-            },
-            {
-              "provisional_record_hash": "c6efaee1cbbfa048f7c02937",
-              "contract_date": "2026-10-03",
-              "apartment_name": "성복역롯데캐슬골드타운",
-              "legal_dong": "성복동",
-              "jibun": "789",
-              "apartment_seq": "41465-466",
-              "area_m2": 84.9126,
-              "floor": 33,
-              "record_kind": "rent",
-              "deposit_100m": 9.5,
-              "monthly_rent_10k_krw": 0,
-              "lease_type": "new",
-              "rent_category": "jeonse",
-              "matched_registered_area_m2": 84.91,
-              "match_reason": "exact_lot_area_name",
-              "verification_status": "FIRST_SOURCE_ONLY",
-              "independent_source_confirmed": false
             }
           ],
           "other_rent": [
+            {
+              "provisional_record_hash": "aff5f6fb9ee7710f4a6c0d4d",
+              "contract_date": "2026-12-03",
+              "apartment_name": "성복역롯데캐슬골드타운",
+              "legal_dong": "성복동",
+              "jibun": "789",
+              "apartment_seq": "41465-466",
+              "area_m2": 84.9126,
+              "floor": 23,
+              "record_kind": "rent",
+              "deposit_100m": 5.0,
+              "monthly_rent_10k_krw": 160,
+              "lease_type": "new",
+              "rent_category": "monthly_or_unknown",
+              "matched_registered_area_m2": 84.91,
+              "match_reason": "exact_lot_area_name",
+              "verification_status": "FIRST_SOURCE_ONLY",
+              "independent_source_confirmed": false
+            },
+            {
+              "provisional_record_hash": "0be610919c38eaf98c616cfd",
+              "contract_date": "2026-12-03",
+              "apartment_name": "성복역롯데캐슬골드타운",
+              "legal_dong": "성복동",
+              "jibun": "789",
+              "apartment_seq": "41465-466",
+              "area_m2": 84.9126,
+              "floor": 24,
+              "record_kind": "rent",
+              "deposit_100m": 5.5,
+              "monthly_rent_10k_krw": 165,
+              "lease_type": "new",
+              "rent_category": "monthly_or_unknown",
+              "matched_registered_area_m2": 84.91,
+              "match_reason": "exact_lot_area_name",
+              "verification_status": "FIRST_SOURCE_ONLY",
+              "independent_source_confirmed": false
+            },
+            {
+              "provisional_record_hash": "2a3083d9f647fe16c4b2227e",
+              "contract_date": "2026-11-30",
+              "apartment_name": "성복역롯데캐슬골드타운",
+              "legal_dong": "성복동",
+              "jibun": "789",
+              "apartment_seq": "41465-466",
+              "area_m2": 84.9126,
+              "floor": 26,
+              "record_kind": "rent",
+              "deposit_100m": 2.0,
+              "monthly_rent_10k_krw": 235,
+              "lease_type": "renewal",
+              "rent_category": "monthly_or_unknown",
+              "matched_registered_area_m2": 84.91,
+              "match_reason": "exact_lot_area_name",
+              "verification_status": "FIRST_SOURCE_ONLY",
+              "independent_source_confirmed": false
+            },
+            {
+              "provisional_record_hash": "453e97722bb76c306cca5624",
+              "contract_date": "2026-11-26",
+              "apartment_name": "성복역롯데캐슬골드타운",
+              "legal_dong": "성복동",
+              "jibun": "789",
+              "apartment_seq": "41465-466",
+              "area_m2": 84.9126,
+              "floor": 26,
+              "record_kind": "rent",
+              "deposit_100m": 9.0,
+              "monthly_rent_10k_krw": 0,
+              "lease_type": "renewal",
+              "rent_category": "jeonse",
+              "matched_registered_area_m2": 84.91,
+              "match_reason": "exact_lot_area_name",
+              "verification_status": "FIRST_SOURCE_ONLY",
+              "independent_source_confirmed": false
+            },
+            {
+              "provisional_record_hash": "d139f5a0ebea4491b1da4077",
+              "contract_date": "2026-11-24",
+              "apartment_name": "성복역롯데캐슬골드타운",
+              "legal_dong": "성복동",
+              "jibun": "789",
+              "apartment_seq": "41465-466",
+              "area_m2": 84.9126,
+              "floor": 24,
+              "record_kind": "rent",
+              "deposit_100m": 2.0,
+              "monthly_rent_10k_krw": 233,
+              "lease_type": "renewal",
+              "rent_category": "monthly_or_unknown",
+              "matched_registered_area_m2": 84.91,
+              "match_reason": "exact_lot_area_name",
+              "verification_status": "FIRST_SOURCE_ONLY",
+              "independent_source_confirmed": false
+            },
+            {
+              "provisional_record_hash": "077e8518c61a7510bfa2c1ef",
+              "contract_date": "2026-11-17",
+              "apartment_name": "성복역롯데캐슬골드타운",
+              "legal_dong": "성복동",
+              "jibun": "789",
+              "apartment_seq": "41465-466",
+              "area_m2": 84.9126,
+              "floor": 26,
+              "record_kind": "rent",
+              "deposit_100m": 7.875,
+              "monthly_rent_10k_krw": 0,
+              "lease_type": "renewal",
+              "rent_category": "jeonse",
+              "matched_registered_area_m2": 84.91,
+              "match_reason": "exact_lot_area_name",
+              "verification_status": "FIRST_SOURCE_ONLY",
+              "independent_source_confirmed": false
+            },
             {
               "provisional_record_hash": "7dcbc24760db572cbac52f1d",
               "contract_date": "2026-11-14",
@@ -786,122 +901,8 @@
               "independent_source_confirmed": false
             },
             {
-              "provisional_record_hash": "7ae1dbd750d511b13bf319d8",
-              "contract_date": "2026-10-30",
-              "apartment_name": "성복역롯데캐슬골드타운",
-              "legal_dong": "성복동",
-              "jibun": "789",
-              "apartment_seq": "41465-466",
-              "area_m2": 84.9126,
-              "floor": 27,
-              "record_kind": "rent",
-              "deposit_100m": 5.0,
-              "monthly_rent_10k_krw": 200,
-              "lease_type": "new",
-              "rent_category": "monthly_or_unknown",
-              "matched_registered_area_m2": 84.91,
-              "match_reason": "exact_lot_area_name",
-              "verification_status": "FIRST_SOURCE_ONLY",
-              "independent_source_confirmed": false
-            },
-            {
-              "provisional_record_hash": "7ae1dbd750d511b13bf319d8",
-              "contract_date": "2026-10-30",
-              "apartment_name": "성복역롯데캐슬골드타운",
-              "legal_dong": "성복동",
-              "jibun": "789",
-              "apartment_seq": "41465-466",
-              "area_m2": 84.9126,
-              "floor": 27,
-              "record_kind": "rent",
-              "deposit_100m": 5.0,
-              "monthly_rent_10k_krw": 200,
-              "lease_type": "new",
-              "rent_category": "monthly_or_unknown",
-              "matched_registered_area_m2": 84.91,
-              "match_reason": "exact_lot_area_name",
-              "verification_status": "FIRST_SOURCE_ONLY",
-              "independent_source_confirmed": false
-            },
-            {
-              "provisional_record_hash": "944a4bbc2c0d81aaeae00d93",
-              "contract_date": "2026-10-24",
-              "apartment_name": "성복역롯데캐슬골드타운",
-              "legal_dong": "성복동",
-              "jibun": "789",
-              "apartment_seq": "41465-466",
-              "area_m2": 84.9126,
-              "floor": 17,
-              "record_kind": "rent",
-              "deposit_100m": 5.0,
-              "monthly_rent_10k_krw": 130,
-              "lease_type": "new",
-              "rent_category": "monthly_or_unknown",
-              "matched_registered_area_m2": 84.91,
-              "match_reason": "exact_lot_area_name",
-              "verification_status": "FIRST_SOURCE_ONLY",
-              "independent_source_confirmed": false
-            },
-            {
-              "provisional_record_hash": "459240d1e679bbfe1fd9983d",
-              "contract_date": "2026-10-19",
-              "apartment_name": "성복역롯데캐슬골드타운",
-              "legal_dong": "성복동",
-              "jibun": "789",
-              "apartment_seq": "41465-466",
-              "area_m2": 84.9126,
-              "floor": 18,
-              "record_kind": "rent",
-              "deposit_100m": 9.5,
-              "monthly_rent_10k_krw": 0,
-              "lease_type": "renewal",
-              "rent_category": "jeonse",
-              "matched_registered_area_m2": 84.91,
-              "match_reason": "exact_lot_area_name",
-              "verification_status": "FIRST_SOURCE_ONLY",
-              "independent_source_confirmed": false
-            },
-            {
-              "provisional_record_hash": "a523bd7aaef29402c02c6c65",
-              "contract_date": "2026-10-16",
-              "apartment_name": "성복역롯데캐슬골드타운",
-              "legal_dong": "성복동",
-              "jibun": "789",
-              "apartment_seq": "41465-466",
-              "area_m2": 84.9126,
-              "floor": 18,
-              "record_kind": "rent",
-              "deposit_100m": 1.0,
-              "monthly_rent_10k_krw": 243,
-              "lease_type": "renewal",
-              "rent_category": "monthly_or_unknown",
-              "matched_registered_area_m2": 84.91,
-              "match_reason": "exact_lot_area_name",
-              "verification_status": "FIRST_SOURCE_ONLY",
-              "independent_source_confirmed": false
-            },
-            {
-              "provisional_record_hash": "d6598cdb2ab044baeeaf97fa",
-              "contract_date": "2026-10-15",
-              "apartment_name": "성복역롯데캐슬골드타운",
-              "legal_dong": "성복동",
-              "jibun": "789",
-              "apartment_seq": "41465-466",
-              "area_m2": 84.9126,
-              "floor": 6,
-              "record_kind": "rent",
-              "deposit_100m": 7.875,
-              "monthly_rent_10k_krw": 0,
-              "lease_type": "renewal",
-              "rent_category": "jeonse",
-              "matched_registered_area_m2": 84.91,
-              "match_reason": "exact_lot_area_name",
-              "verification_status": "FIRST_SOURCE_ONLY",
-              "independent_source_confirmed": false
-            },
-            {
-              "provisional_record_hash": "01c1bdd4ace5e5a45d5f0a92",
-              "contract_date": "2026-10-15",
+              "provisional_record_hash": "d004092f0c03ea8d8c6c7b64",
+              "contract_date": "2026-11-10",
               "apartment_name": "성복역롯데캐슬골드타운",
               "legal_dong": "성복동",
               "jibun": "789",
@@ -909,8 +910,8 @@
               "area_m2": 84.9126,
               "floor": 14,
               "record_kind": "rent",
-              "deposit_100m": 1.0,
-              "monthly_rent_10k_krw": 246,
+              "deposit_100m": 2.0,
+              "monthly_rent_10k_krw": 320,
               "lease_type": "renewal",
               "rent_category": "monthly_or_unknown",
               "matched_registered_area_m2": 84.91,
@@ -939,16 +940,52 @@
         {
           "registered_area_m2": 84.99,
           "counts": {
-            "sales": 5,
-            "new_jeonse": 6,
-            "other_rent": 17,
-            "brokered_sales": 5,
+            "sales": 6,
+            "new_jeonse": 7,
+            "other_rent": 13,
+            "brokered_sales": 6,
             "direct_sales": 0,
             "cancelled_sales": 0,
             "unknown_sale_method": 0,
             "name_conflicts": 0
           },
           "sales": [
+            {
+              "provisional_record_hash": "02b28b3841d33375110f250e",
+              "contract_date": "2026-11-14",
+              "apartment_name": "센트럴파크푸르지오써밋",
+              "legal_dong": "부림동",
+              "jibun": "96",
+              "apartment_seq": "41290-435",
+              "area_m2": 84.99,
+              "floor": 3,
+              "record_kind": "sale",
+              "method": "brokered",
+              "cancelled": false,
+              "price_100m": 24.55,
+              "matched_registered_area_m2": 84.99,
+              "match_reason": "exact_lot_area_name",
+              "verification_status": "FIRST_SOURCE_ONLY",
+              "independent_source_confirmed": false
+            },
+            {
+              "provisional_record_hash": "9ee9407061162480cc56abe5",
+              "contract_date": "2026-11-11",
+              "apartment_name": "센트럴파크푸르지오써밋",
+              "legal_dong": "부림동",
+              "jibun": "96",
+              "apartment_seq": "41290-435",
+              "area_m2": 84.99,
+              "floor": 4,
+              "record_kind": "sale",
+              "method": "brokered",
+              "cancelled": false,
+              "price_100m": 24.65,
+              "matched_registered_area_m2": 84.99,
+              "match_reason": "exact_lot_area_name",
+              "verification_status": "FIRST_SOURCE_ONLY",
+              "independent_source_confirmed": false
+            },
             {
               "provisional_record_hash": "1159922982596de1e4184a6f",
               "contract_date": "2026-11-01",
@@ -1020,27 +1057,66 @@
               "match_reason": "exact_lot_area_name",
               "verification_status": "FIRST_SOURCE_ONLY",
               "independent_source_confirmed": false
-            },
+            }
+          ],
+          "new_jeonse": [
             {
-              "provisional_record_hash": "184072ffc92b91884faf0c0f",
-              "contract_date": "2026-09-20",
+              "provisional_record_hash": "61abf2508c71ea59950ae4cb",
+              "contract_date": "2026-11-28",
               "apartment_name": "센트럴파크푸르지오써밋",
               "legal_dong": "부림동",
               "jibun": "96",
               "apartment_seq": "41290-435",
               "area_m2": 84.99,
-              "floor": 10,
-              "record_kind": "sale",
-              "method": "brokered",
-              "cancelled": false,
-              "price_100m": 24.7,
+              "floor": 13,
+              "record_kind": "rent",
+              "deposit_100m": 12.7,
+              "monthly_rent_10k_krw": 0,
+              "lease_type": "new",
+              "rent_category": "jeonse",
               "matched_registered_area_m2": 84.99,
               "match_reason": "exact_lot_area_name",
               "verification_status": "FIRST_SOURCE_ONLY",
               "independent_source_confirmed": false
-            }
-          ],
-          "new_jeonse": [
+            },
+            {
+              "provisional_record_hash": "5e8a2a02e9b9b1e9facbc5be",
+              "contract_date": "2026-11-25",
+              "apartment_name": "센트럴파크푸르지오써밋",
+              "legal_dong": "부림동",
+              "jibun": "96",
+              "apartment_seq": "41290-435",
+              "area_m2": 84.99,
+              "floor": 20,
+              "record_kind": "rent",
+              "deposit_100m": 9.0,
+              "monthly_rent_10k_krw": 0,
+              "lease_type": "new",
+              "rent_category": "jeonse",
+              "matched_registered_area_m2": 84.99,
+              "match_reason": "exact_lot_area_name",
+              "verification_status": "FIRST_SOURCE_ONLY",
+              "independent_source_confirmed": false
+            },
+            {
+              "provisional_record_hash": "14111689d678b25ba4fc14d1",
+              "contract_date": "2026-11-21",
+              "apartment_name": "센트럴파크푸르지오써밋",
+              "legal_dong": "부림동",
+              "jibun": "96",
+              "apartment_seq": "41290-435",
+              "area_m2": 84.99,
+              "floor": 7,
+              "record_kind": "rent",
+              "deposit_100m": 12.3,
+              "monthly_rent_10k_krw": 0,
+              "lease_type": "new",
+              "rent_category": "jeonse",
+              "matched_registered_area_m2": 84.99,
+              "match_reason": "exact_lot_area_name",
+              "verification_status": "FIRST_SOURCE_ONLY",
+              "independent_source_confirmed": false
+            },
             {
               "provisional_record_hash": "a1be2134484dc1bb58566d43",
               "contract_date": "2026-11-07",
@@ -1080,6 +1156,25 @@
               "independent_source_confirmed": false
             },
             {
+              "provisional_record_hash": "090ab8d2e29ab648078620df",
+              "contract_date": "2026-10-24",
+              "apartment_name": "센트럴파크푸르지오써밋",
+              "legal_dong": "부림동",
+              "jibun": "96",
+              "apartment_seq": "41290-435",
+              "area_m2": 84.99,
+              "floor": 15,
+              "record_kind": "rent",
+              "deposit_100m": 12.0,
+              "monthly_rent_10k_krw": 0,
+              "lease_type": "new",
+              "rent_category": "jeonse",
+              "matched_registered_area_m2": 84.99,
+              "match_reason": "exact_lot_area_name",
+              "verification_status": "FIRST_SOURCE_ONLY",
+              "independent_source_confirmed": false
+            },
+            {
               "provisional_record_hash": "04f4540b71757b5ba6e61929",
               "contract_date": "2026-10-23",
               "apartment_name": "센트럴파크푸르지오써밋",
@@ -1097,66 +1192,47 @@
               "match_reason": "exact_lot_area_name",
               "verification_status": "FIRST_SOURCE_ONLY",
               "independent_source_confirmed": false
-            },
-            {
-              "provisional_record_hash": "c3007f077eb02fc19222797a",
-              "contract_date": "2026-09-08",
-              "apartment_name": "센트럴파크푸르지오써밋",
-              "legal_dong": "부림동",
-              "jibun": "96",
-              "apartment_seq": "41290-435",
-              "area_m2": 84.99,
-              "floor": 8,
-              "record_kind": "rent",
-              "deposit_100m": 11.5,
-              "monthly_rent_10k_krw": 0,
-              "lease_type": "new",
-              "rent_category": "jeonse",
-              "matched_registered_area_m2": 84.99,
-              "match_reason": "exact_lot_area_name",
-              "verification_status": "FIRST_SOURCE_ONLY",
-              "independent_source_confirmed": false
-            },
-            {
-              "provisional_record_hash": "c3007f077eb02fc19222797a",
-              "contract_date": "2026-09-08",
-              "apartment_name": "센트럴파크푸르지오써밋",
-              "legal_dong": "부림동",
-              "jibun": "96",
-              "apartment_seq": "41290-435",
-              "area_m2": 84.99,
-              "floor": 8,
-              "record_kind": "rent",
-              "deposit_100m": 11.5,
-              "monthly_rent_10k_krw": 0,
-              "lease_type": "new",
-              "rent_category": "jeonse",
-              "matched_registered_area_m2": 84.99,
-              "match_reason": "exact_lot_area_name",
-              "verification_status": "FIRST_SOURCE_ONLY",
-              "independent_source_confirmed": false
-            },
-            {
-              "provisional_record_hash": "a100cb60026d4023a83db72d",
-              "contract_date": "2026-09-01",
-              "apartment_name": "센트럴파크푸르지오써밋",
-              "legal_dong": "부림동",
-              "jibun": "96",
-              "apartment_seq": "41290-435",
-              "area_m2": 84.99,
-              "floor": 9,
-              "record_kind": "rent",
-              "deposit_100m": 11.9,
-              "monthly_rent_10k_krw": 0,
-              "lease_type": "new",
-              "rent_category": "jeonse",
-              "matched_registered_area_m2": 84.99,
-              "match_reason": "exact_lot_area_name",
-              "verification_status": "FIRST_SOURCE_ONLY",
-              "independent_source_confirmed": false
             }
           ],
           "other_rent": [
+            {
+              "provisional_record_hash": "7fe82fbf45792a1a3c244b88",
+              "contract_date": "2026-11-28",
+              "apartment_name": "센트럴파크푸르지오써밋",
+              "legal_dong": "부림동",
+              "jibun": "96",
+              "apartment_seq": "41290-435",
+              "area_m2": 84.99,
+              "floor": 11,
+              "record_kind": "rent",
+              "deposit_100m": 3.0,
+              "monthly_rent_10k_krw": 320,
+              "lease_type": "new",
+              "rent_category": "monthly_or_unknown",
+              "matched_registered_area_m2": 84.99,
+              "match_reason": "exact_lot_area_name",
+              "verification_status": "FIRST_SOURCE_ONLY",
+              "independent_source_confirmed": false
+            },
+            {
+              "provisional_record_hash": "afd6e8b4df893e9a2b393890",
+              "contract_date": "2026-11-26",
+              "apartment_name": "센트럴파크푸르지오써밋",
+              "legal_dong": "부림동",
+              "jibun": "96",
+              "apartment_seq": "41290-435",
+              "area_m2": 84.99,
+              "floor": 11,
+              "record_kind": "rent",
+              "deposit_100m": 11.5,
+              "monthly_rent_10k_krw": 0,
+              "lease_type": "renewal",
+              "rent_category": "jeonse",
+              "matched_registered_area_m2": 84.99,
+              "match_reason": "exact_lot_area_name",
+              "verification_status": "FIRST_SOURCE_ONLY",
+              "independent_source_confirmed": false
+            },
             {
               "provisional_record_hash": "e1fb5a9a13d45caee5ef51e4",
               "contract_date": "2026-11-14",
@@ -1270,44 +1346,6 @@
               "match_reason": "exact_lot_area_name",
               "verification_status": "FIRST_SOURCE_ONLY",
               "independent_source_confirmed": false
-            },
-            {
-              "provisional_record_hash": "966b432fa6e9f11315b4598f",
-              "contract_date": "2026-10-10",
-              "apartment_name": "센트럴파크푸르지오써밋",
-              "legal_dong": "부림동",
-              "jibun": "96",
-              "apartment_seq": "41290-435",
-              "area_m2": 84.99,
-              "floor": 15,
-              "record_kind": "rent",
-              "deposit_100m": 11.0,
-              "monthly_rent_10k_krw": 0,
-              "lease_type": "renewal",
-              "rent_category": "jeonse",
-              "matched_registered_area_m2": 84.99,
-              "match_reason": "exact_lot_area_name",
-              "verification_status": "FIRST_SOURCE_ONLY",
-              "independent_source_confirmed": false
-            },
-            {
-              "provisional_record_hash": "2b5f6009225703a95f2ebc29",
-              "contract_date": "2026-10-09",
-              "apartment_name": "센트럴파크푸르지오써밋",
-              "legal_dong": "부림동",
-              "jibun": "96",
-              "apartment_seq": "41290-435",
-              "area_m2": 84.99,
-              "floor": 4,
-              "record_kind": "rent",
-              "deposit_100m": 11.7,
-              "monthly_rent_10k_krw": 0,
-              "lease_type": "renewal",
-              "rent_category": "jeonse",
-              "matched_registered_area_m2": 84.99,
-              "match_reason": "exact_lot_area_name",
-              "verification_status": "FIRST_SOURCE_ONLY",
-              "independent_source_confirmed": false
             }
           ]
         },
@@ -1316,7 +1354,7 @@
           "counts": {
             "sales": 0,
             "new_jeonse": 3,
-            "other_rent": 3,
+            "other_rent": 2,
             "brokered_sales": 0,
             "direct_sales": 0,
             "cancelled_sales": 0,
@@ -1421,33 +1459,14 @@
               "match_reason": "exact_lot_area_name",
               "verification_status": "FIRST_SOURCE_ONLY",
               "independent_source_confirmed": false
-            },
-            {
-              "provisional_record_hash": "7ecbd9d8d8ba938ac2428b41",
-              "contract_date": "2026-09-23",
-              "apartment_name": "센트럴파크푸르지오써밋",
-              "legal_dong": "부림동",
-              "jibun": "96",
-              "apartment_seq": "41290-435",
-              "area_m2": 101.93,
-              "floor": 22,
-              "record_kind": "rent",
-              "deposit_100m": 13.1,
-              "monthly_rent_10k_krw": 0,
-              "lease_type": "renewal",
-              "rent_category": "jeonse",
-              "matched_registered_area_m2": 101.93,
-              "match_reason": "exact_lot_area_name",
-              "verification_status": "FIRST_SOURCE_ONLY",
-              "independent_source_confirmed": false
             }
           ]
         }
       ],
       "match_reasons": {
-        "exact_lot_area_name": 34
+        "exact_lot_area_name": 31
       },
-      "provisional_total": 34
+      "provisional_total": 31
     },
     {
       "complex_id": "gw-raemian",
@@ -1463,15 +1482,33 @@
           "registered_area_m2": 84.95,
           "counts": {
             "sales": 2,
-            "new_jeonse": 7,
+            "new_jeonse": 4,
             "other_rent": 14,
-            "brokered_sales": 1,
-            "direct_sales": 1,
+            "brokered_sales": 2,
+            "direct_sales": 0,
             "cancelled_sales": 0,
             "unknown_sale_method": 0,
             "name_conflicts": 0
           },
           "sales": [
+            {
+              "provisional_record_hash": "4ffccac566db9a7730691d74",
+              "contract_date": "2026-11-14",
+              "apartment_name": "래미안슈르",
+              "legal_dong": "원문동",
+              "jibun": "4",
+              "apartment_seq": "41290-181",
+              "area_m2": 84.946,
+              "floor": 21,
+              "record_kind": "sale",
+              "method": "brokered",
+              "cancelled": false,
+              "price_100m": 21.9,
+              "matched_registered_area_m2": 84.95,
+              "match_reason": "exact_lot_area_name",
+              "verification_status": "FIRST_SOURCE_ONLY",
+              "independent_source_confirmed": false
+            },
             {
               "provisional_record_hash": "308b2cc5f9c107f13178dcd8",
               "contract_date": "2026-10-15",
@@ -1489,27 +1526,28 @@
               "match_reason": "exact_lot_area_name",
               "verification_status": "FIRST_SOURCE_ONLY",
               "independent_source_confirmed": false
-            },
+            }
+          ],
+          "new_jeonse": [
             {
-              "provisional_record_hash": "b184d4d2537f41ad2e98704a",
-              "contract_date": "2026-09-09",
+              "provisional_record_hash": "3f7bb688679c54c280ff6edf",
+              "contract_date": "2026-11-21",
               "apartment_name": "래미안슈르",
               "legal_dong": "원문동",
               "jibun": "4",
               "apartment_seq": "41290-181",
               "area_m2": 84.946,
-              "floor": 11,
-              "record_kind": "sale",
-              "method": "direct",
-              "cancelled": false,
-              "price_100m": 17.2,
+              "floor": 8,
+              "record_kind": "rent",
+              "deposit_100m": 11.5,
+              "monthly_rent_10k_krw": 0,
+              "lease_type": "new",
+              "rent_category": "jeonse",
               "matched_registered_area_m2": 84.95,
               "match_reason": "exact_lot_area_name",
               "verification_status": "FIRST_SOURCE_ONLY",
               "independent_source_confirmed": false
-            }
-          ],
-          "new_jeonse": [
+            },
             {
               "provisional_record_hash": "2566350f75958e69c1d233ce",
               "contract_date": "2026-10-23",
@@ -1566,48 +1604,12 @@
               "match_reason": "exact_lot_area_name",
               "verification_status": "FIRST_SOURCE_ONLY",
               "independent_source_confirmed": false
-            },
+            }
+          ],
+          "other_rent": [
             {
-              "provisional_record_hash": "cea04eef26d2b4c1ef76c44c",
-              "contract_date": "2026-09-24",
-              "apartment_name": "래미안슈르",
-              "legal_dong": "원문동",
-              "jibun": "4",
-              "apartment_seq": "41290-181",
-              "area_m2": 84.946,
-              "floor": 5,
-              "record_kind": "rent",
-              "deposit_100m": 10.5,
-              "monthly_rent_10k_krw": 0,
-              "lease_type": "new",
-              "rent_category": "jeonse",
-              "matched_registered_area_m2": 84.95,
-              "match_reason": "exact_lot_area_name",
-              "verification_status": "FIRST_SOURCE_ONLY",
-              "independent_source_confirmed": false
-            },
-            {
-              "provisional_record_hash": "bc835c0da41f41c3c9d9bf99",
-              "contract_date": "2026-09-22",
-              "apartment_name": "래미안슈르",
-              "legal_dong": "원문동",
-              "jibun": "4",
-              "apartment_seq": "41290-181",
-              "area_m2": 84.946,
-              "floor": 10,
-              "record_kind": "rent",
-              "deposit_100m": 8.5,
-              "monthly_rent_10k_krw": 0,
-              "lease_type": "new",
-              "rent_category": "jeonse",
-              "matched_registered_area_m2": 84.95,
-              "match_reason": "exact_lot_area_name",
-              "verification_status": "FIRST_SOURCE_ONLY",
-              "independent_source_confirmed": false
-            },
-            {
-              "provisional_record_hash": "a5f5af7ad5c7f07b490368c8",
-              "contract_date": "2026-09-19",
+              "provisional_record_hash": "3ba276266f93493edac3ce25",
+              "contract_date": "2026-12-04",
               "apartment_name": "래미안슈르",
               "legal_dong": "원문동",
               "jibun": "4",
@@ -1615,9 +1617,28 @@
               "area_m2": 84.946,
               "floor": 16,
               "record_kind": "rent",
-              "deposit_100m": 10.5,
+              "deposit_100m": 7.0,
+              "monthly_rent_10k_krw": 120,
+              "lease_type": "renewal",
+              "rent_category": "monthly_or_unknown",
+              "matched_registered_area_m2": 84.95,
+              "match_reason": "exact_lot_area_name",
+              "verification_status": "FIRST_SOURCE_ONLY",
+              "independent_source_confirmed": false
+            },
+            {
+              "provisional_record_hash": "69a836af36247ea58c1c5177",
+              "contract_date": "2026-11-28",
+              "apartment_name": "래미안슈르",
+              "legal_dong": "원문동",
+              "jibun": "4",
+              "apartment_seq": "41290-181",
+              "area_m2": 84.946,
+              "floor": 10,
+              "record_kind": "rent",
+              "deposit_100m": 10.4,
               "monthly_rent_10k_krw": 0,
-              "lease_type": "new",
+              "lease_type": "renewal",
               "rent_category": "jeonse",
               "matched_registered_area_m2": 84.95,
               "match_reason": "exact_lot_area_name",
@@ -1625,8 +1646,8 @@
               "independent_source_confirmed": false
             },
             {
-              "provisional_record_hash": "b054f1125016e9da0f266f1e",
-              "contract_date": "2026-09-02",
+              "provisional_record_hash": "47ee9bab33e1f17d5856bd58",
+              "contract_date": "2026-11-21",
               "apartment_name": "래미안슈르",
               "legal_dong": "원문동",
               "jibun": "4",
@@ -1634,17 +1655,34 @@
               "area_m2": 84.946,
               "floor": 12,
               "record_kind": "rent",
-              "deposit_100m": 10.5,
+              "deposit_100m": 10.0,
               "monthly_rent_10k_krw": 0,
-              "lease_type": "new",
+              "lease_type": "renewal",
               "rent_category": "jeonse",
               "matched_registered_area_m2": 84.95,
               "match_reason": "exact_lot_area_name",
               "verification_status": "FIRST_SOURCE_ONLY",
               "independent_source_confirmed": false
-            }
-          ],
-          "other_rent": [
+            },
+            {
+              "provisional_record_hash": "0d94f2d1acb9dde16f958a26",
+              "contract_date": "2026-11-14",
+              "apartment_name": "래미안슈르",
+              "legal_dong": "원문동",
+              "jibun": "4",
+              "apartment_seq": "41290-181",
+              "area_m2": 84.946,
+              "floor": 22,
+              "record_kind": "rent",
+              "deposit_100m": 5.5,
+              "monthly_rent_10k_krw": 100,
+              "lease_type": "renewal",
+              "rent_category": "monthly_or_unknown",
+              "matched_registered_area_m2": 84.95,
+              "match_reason": "exact_lot_area_name",
+              "verification_status": "FIRST_SOURCE_ONLY",
+              "independent_source_confirmed": false
+            },
             {
               "provisional_record_hash": "5abfd32f33f5eaa2bdee9b28",
               "contract_date": "2026-11-07",
@@ -1720,120 +1758,62 @@
               "match_reason": "exact_lot_area_name",
               "verification_status": "FIRST_SOURCE_ONLY",
               "independent_source_confirmed": false
-            },
-            {
-              "provisional_record_hash": "1d2574c509e1f2ac827a134d",
-              "contract_date": "2026-10-20",
-              "apartment_name": "래미안슈르",
-              "legal_dong": "원문동",
-              "jibun": "4",
-              "apartment_seq": "41290-181",
-              "area_m2": 84.946,
-              "floor": 21,
-              "record_kind": "rent",
-              "deposit_100m": 8.0,
-              "monthly_rent_10k_krw": 80,
-              "lease_type": "new",
-              "rent_category": "monthly_or_unknown",
-              "matched_registered_area_m2": 84.95,
-              "match_reason": "exact_lot_area_name",
-              "verification_status": "FIRST_SOURCE_ONLY",
-              "independent_source_confirmed": false
-            },
-            {
-              "provisional_record_hash": "3a8e67e68578cef281b03787",
-              "contract_date": "2026-10-13",
-              "apartment_name": "래미안슈르",
-              "legal_dong": "원문동",
-              "jibun": "4",
-              "apartment_seq": "41290-181",
-              "area_m2": 84.946,
-              "floor": 9,
-              "record_kind": "rent",
-              "deposit_100m": 9.45,
-              "monthly_rent_10k_krw": 0,
-              "lease_type": "renewal",
-              "rent_category": "jeonse",
-              "matched_registered_area_m2": 84.95,
-              "match_reason": "exact_lot_area_name",
-              "verification_status": "FIRST_SOURCE_ONLY",
-              "independent_source_confirmed": false
-            },
-            {
-              "provisional_record_hash": "0d267550fdf3a8b31db64b7b",
-              "contract_date": "2026-10-09",
-              "apartment_name": "래미안슈르",
-              "legal_dong": "원문동",
-              "jibun": "4",
-              "apartment_seq": "41290-181",
-              "area_m2": 84.946,
-              "floor": 18,
-              "record_kind": "rent",
-              "deposit_100m": 8.0,
-              "monthly_rent_10k_krw": 120,
-              "lease_type": "new",
-              "rent_category": "monthly_or_unknown",
-              "matched_registered_area_m2": 84.95,
-              "match_reason": "exact_lot_area_name",
-              "verification_status": "FIRST_SOURCE_ONLY",
-              "independent_source_confirmed": false
-            },
-            {
-              "provisional_record_hash": "fe8c0a2c31edcc1c3b4908c6",
-              "contract_date": "2026-10-07",
-              "apartment_name": "래미안슈르",
-              "legal_dong": "원문동",
-              "jibun": "4",
-              "apartment_seq": "41290-181",
-              "area_m2": 84.946,
-              "floor": 6,
-              "record_kind": "rent",
-              "deposit_100m": 3.0,
-              "monthly_rent_10k_krw": 250,
-              "lease_type": "renewal",
-              "rent_category": "monthly_or_unknown",
-              "matched_registered_area_m2": 84.95,
-              "match_reason": "exact_lot_area_name",
-              "verification_status": "FIRST_SOURCE_ONLY",
-              "independent_source_confirmed": false
             }
           ]
         },
         {
           "registered_area_m2": 116.99,
           "counts": {
-            "sales": 0,
-            "new_jeonse": 1,
-            "other_rent": 1,
-            "brokered_sales": 0,
+            "sales": 1,
+            "new_jeonse": 0,
+            "other_rent": 2,
+            "brokered_sales": 1,
             "direct_sales": 0,
             "cancelled_sales": 0,
             "unknown_sale_method": 0,
             "name_conflicts": 0
           },
-          "sales": [],
-          "new_jeonse": [
+          "sales": [
             {
-              "provisional_record_hash": "bb013391c98416fae8dfb3db",
-              "contract_date": "2026-09-09",
+              "provisional_record_hash": "81552d2c8415210e541f9ab0",
+              "contract_date": "2026-11-28",
               "apartment_name": "래미안슈르",
               "legal_dong": "원문동",
               "jibun": "4",
               "apartment_seq": "41290-181",
               "area_m2": 116.99,
-              "floor": 13,
-              "record_kind": "rent",
-              "deposit_100m": 10.4,
-              "monthly_rent_10k_krw": 0,
-              "lease_type": "new",
-              "rent_category": "jeonse",
+              "floor": 10,
+              "record_kind": "sale",
+              "method": "brokered",
+              "cancelled": false,
+              "price_100m": 25.7,
               "matched_registered_area_m2": 116.99,
               "match_reason": "exact_lot_area_name",
               "verification_status": "FIRST_SOURCE_ONLY",
               "independent_source_confirmed": false
             }
           ],
+          "new_jeonse": [],
           "other_rent": [
+            {
+              "provisional_record_hash": "b88528c6f5ff66f263439d4b",
+              "contract_date": "2026-11-28",
+              "apartment_name": "래미안슈르",
+              "legal_dong": "원문동",
+              "jibun": "4",
+              "apartment_seq": "41290-181",
+              "area_m2": 116.99,
+              "floor": 9,
+              "record_kind": "rent",
+              "deposit_100m": 4.0,
+              "monthly_rent_10k_krw": 250,
+              "lease_type": "renewal",
+              "rent_category": "monthly_or_unknown",
+              "matched_registered_area_m2": 116.99,
+              "match_reason": "exact_lot_area_name",
+              "verification_status": "FIRST_SOURCE_ONLY",
+              "independent_source_confirmed": false
+            },
             {
               "provisional_record_hash": "6fe1e017eb77f1fb3e1efab8",
               "contract_date": "2026-10-03",
@@ -1857,9 +1837,9 @@
         }
       ],
       "match_reasons": {
-        "exact_lot_area_name": 25
+        "exact_lot_area_name": 23
       },
-      "provisional_total": 25
+      "provisional_total": 23
     },
     {
       "complex_id": "gw-bellarte",
@@ -1874,10 +1854,10 @@
         {
           "registered_area_m2": 84.9763,
           "counts": {
-            "sales": 3,
-            "new_jeonse": 9,
+            "sales": 2,
+            "new_jeonse": 6,
             "other_rent": 10,
-            "brokered_sales": 3,
+            "brokered_sales": 2,
             "direct_sales": 0,
             "cancelled_sales": 0,
             "unknown_sale_method": 0,
@@ -1919,27 +1899,28 @@
               "match_reason": "exact_lot_area_name",
               "verification_status": "FIRST_SOURCE_ONLY",
               "independent_source_confirmed": false
-            },
+            }
+          ],
+          "new_jeonse": [
             {
-              "provisional_record_hash": "33680969560333a3d489a573",
-              "contract_date": "2026-09-02",
+              "provisional_record_hash": "b234074445174e48c7c8ef9d",
+              "contract_date": "2026-11-22",
               "apartment_name": "과천푸르지오벨라르테",
               "legal_dong": "갈현동",
               "jibun": "824",
               "apartment_seq": "41290-480",
               "area_m2": 84.9763,
-              "floor": 14,
-              "record_kind": "sale",
-              "method": "brokered",
-              "cancelled": false,
-              "price_100m": 19.0,
+              "floor": 15,
+              "record_kind": "rent",
+              "deposit_100m": 9.8,
+              "monthly_rent_10k_krw": 0,
+              "lease_type": "new",
+              "rent_category": "jeonse",
               "matched_registered_area_m2": 84.9763,
               "match_reason": "exact_lot_area_name",
               "verification_status": "FIRST_SOURCE_ONLY",
               "independent_source_confirmed": false
-            }
-          ],
-          "new_jeonse": [
+            },
             {
               "provisional_record_hash": "18a7476c1a96ef96913f17c9",
               "contract_date": "2026-11-10",
@@ -2034,10 +2015,50 @@
               "match_reason": "exact_lot_area_name",
               "verification_status": "FIRST_SOURCE_ONLY",
               "independent_source_confirmed": false
+            }
+          ],
+          "other_rent": [
+            {
+              "provisional_record_hash": "f080666639285874d4cdb340",
+              "contract_date": "2026-11-24",
+              "apartment_name": "과천푸르지오벨라르테",
+              "legal_dong": "갈현동",
+              "jibun": "824",
+              "apartment_seq": "41290-480",
+              "area_m2": 84.9763,
+              "floor": 7,
+              "record_kind": "rent",
+              "deposit_100m": 9.0,
+              "monthly_rent_10k_krw": 0,
+              "lease_type": "renewal",
+              "rent_category": "jeonse",
+              "matched_registered_area_m2": 84.9763,
+              "match_reason": "exact_lot_area_name",
+              "verification_status": "FIRST_SOURCE_ONLY",
+              "independent_source_confirmed": false
             },
             {
-              "provisional_record_hash": "c1b43a9ad4eea3b6ebb402b4",
-              "contract_date": "2026-09-13",
+              "provisional_record_hash": "f080666639285874d4cdb340",
+              "contract_date": "2026-11-24",
+              "apartment_name": "과천푸르지오벨라르테",
+              "legal_dong": "갈현동",
+              "jibun": "824",
+              "apartment_seq": "41290-480",
+              "area_m2": 84.9763,
+              "floor": 7,
+              "record_kind": "rent",
+              "deposit_100m": 9.0,
+              "monthly_rent_10k_krw": 0,
+              "lease_type": "renewal",
+              "rent_category": "jeonse",
+              "matched_registered_area_m2": 84.9763,
+              "match_reason": "exact_lot_area_name",
+              "verification_status": "FIRST_SOURCE_ONLY",
+              "independent_source_confirmed": false
+            },
+            {
+              "provisional_record_hash": "4ba87be6612d6b08547e2f2d",
+              "contract_date": "2026-11-21",
               "apartment_name": "과천푸르지오벨라르테",
               "legal_dong": "갈현동",
               "jibun": "824",
@@ -2045,55 +2066,15 @@
               "area_m2": 84.9763,
               "floor": 14,
               "record_kind": "rent",
-              "deposit_100m": 9.3,
+              "deposit_100m": 7.35,
               "monthly_rent_10k_krw": 0,
-              "lease_type": "new",
+              "lease_type": "renewal",
               "rent_category": "jeonse",
               "matched_registered_area_m2": 84.9763,
               "match_reason": "exact_lot_area_name",
               "verification_status": "FIRST_SOURCE_ONLY",
               "independent_source_confirmed": false
             },
-            {
-              "provisional_record_hash": "f511c0bc590088e80b672cbd",
-              "contract_date": "2026-09-12",
-              "apartment_name": "과천푸르지오벨라르테",
-              "legal_dong": "갈현동",
-              "jibun": "824",
-              "apartment_seq": "41290-480",
-              "area_m2": 84.9763,
-              "floor": 21,
-              "record_kind": "rent",
-              "deposit_100m": 9.3,
-              "monthly_rent_10k_krw": 0,
-              "lease_type": "new",
-              "rent_category": "jeonse",
-              "matched_registered_area_m2": 84.9763,
-              "match_reason": "exact_lot_area_name",
-              "verification_status": "FIRST_SOURCE_ONLY",
-              "independent_source_confirmed": false
-            },
-            {
-              "provisional_record_hash": "b180bf482ed8118de095c186",
-              "contract_date": "2026-09-05",
-              "apartment_name": "과천푸르지오벨라르테",
-              "legal_dong": "갈현동",
-              "jibun": "824",
-              "apartment_seq": "41290-480",
-              "area_m2": 84.9763,
-              "floor": 17,
-              "record_kind": "rent",
-              "deposit_100m": 7.75,
-              "monthly_rent_10k_krw": 0,
-              "lease_type": "new",
-              "rent_category": "jeonse",
-              "matched_registered_area_m2": 84.9763,
-              "match_reason": "exact_lot_area_name",
-              "verification_status": "FIRST_SOURCE_ONLY",
-              "independent_source_confirmed": false
-            }
-          ],
-          "other_rent": [
             {
               "provisional_record_hash": "22b4f39f164b0fb2c5904231",
               "contract_date": "2026-11-14",
@@ -2188,71 +2169,14 @@
               "match_reason": "exact_lot_area_name",
               "verification_status": "FIRST_SOURCE_ONLY",
               "independent_source_confirmed": false
-            },
-            {
-              "provisional_record_hash": "75dacee307888e632e00d3d3",
-              "contract_date": "2026-10-15",
-              "apartment_name": "과천푸르지오벨라르테",
-              "legal_dong": "갈현동",
-              "jibun": "824",
-              "apartment_seq": "41290-480",
-              "area_m2": 84.9763,
-              "floor": 11,
-              "record_kind": "rent",
-              "deposit_100m": 7.5,
-              "monthly_rent_10k_krw": 0,
-              "lease_type": "renewal",
-              "rent_category": "jeonse",
-              "matched_registered_area_m2": 84.9763,
-              "match_reason": "exact_lot_area_name",
-              "verification_status": "FIRST_SOURCE_ONLY",
-              "independent_source_confirmed": false
-            },
-            {
-              "provisional_record_hash": "6f5a3e9336ed58e65f020df2",
-              "contract_date": "2026-10-10",
-              "apartment_name": "과천푸르지오벨라르테",
-              "legal_dong": "갈현동",
-              "jibun": "824",
-              "apartment_seq": "41290-480",
-              "area_m2": 84.9763,
-              "floor": 5,
-              "record_kind": "rent",
-              "deposit_100m": 5.25,
-              "monthly_rent_10k_krw": 0,
-              "lease_type": "renewal",
-              "rent_category": "jeonse",
-              "matched_registered_area_m2": 84.9763,
-              "match_reason": "exact_lot_area_name",
-              "verification_status": "FIRST_SOURCE_ONLY",
-              "independent_source_confirmed": false
-            },
-            {
-              "provisional_record_hash": "8da781bc96689dd9c4fa6928",
-              "contract_date": "2026-09-08",
-              "apartment_name": "과천푸르지오벨라르테",
-              "legal_dong": "갈현동",
-              "jibun": "824",
-              "apartment_seq": "41290-480",
-              "area_m2": 84.9763,
-              "floor": 16,
-              "record_kind": "rent",
-              "deposit_100m": 7.0,
-              "monthly_rent_10k_krw": 100,
-              "lease_type": "new",
-              "rent_category": "monthly_or_unknown",
-              "matched_registered_area_m2": 84.9763,
-              "match_reason": "exact_lot_area_name",
-              "verification_status": "FIRST_SOURCE_ONLY",
-              "independent_source_confirmed": false
             }
           ]
         }
       ],
       "match_reasons": {
-        "exact_lot_area_name": 22
+        "exact_lot_area_name": 18
       },
-      "provisional_total": 22
+      "provisional_total": 18
     },
     {
       "complex_id": "gd-beneruce",
@@ -2267,10 +2191,10 @@
         {
           "registered_area_m2": 84.92,
           "counts": {
-            "sales": 4,
-            "new_jeonse": 3,
-            "other_rent": 12,
-            "brokered_sales": 4,
+            "sales": 3,
+            "new_jeonse": 4,
+            "other_rent": 10,
+            "brokered_sales": 3,
             "direct_sales": 0,
             "cancelled_sales": 0,
             "unknown_sale_method": 0,
@@ -2330,38 +2254,39 @@
               "match_reason": "exact_lot_area_name",
               "verification_status": "FIRST_SOURCE_ONLY",
               "independent_source_confirmed": false
-            },
-            {
-              "provisional_record_hash": "5ea8080e0f412ced716bf62b",
-              "contract_date": "2026-09-21",
-              "apartment_name": "고덕롯데캐슬베네루체",
-              "legal_dong": "상일동",
-              "jibun": "514",
-              "apartment_seq": "11740-4672",
-              "area_m2": 84.923,
-              "floor": 7,
-              "record_kind": "sale",
-              "method": "brokered",
-              "cancelled": false,
-              "price_100m": 19.4,
-              "matched_registered_area_m2": 84.92,
-              "match_reason": "exact_lot_area_name",
-              "verification_status": "FIRST_SOURCE_ONLY",
-              "independent_source_confirmed": false
             }
           ],
           "new_jeonse": [
             {
-              "provisional_record_hash": "a415cd5f7ad8e5c2e86a80fc",
-              "contract_date": "2026-10-01",
+              "provisional_record_hash": "e7c2dfc4204ac728d75a6c73",
+              "contract_date": "2026-11-21",
               "apartment_name": "고덕롯데캐슬베네루체",
               "legal_dong": "상일동",
               "jibun": "514",
               "apartment_seq": "11740-4672",
               "area_m2": 84.923,
-              "floor": 20,
+              "floor": 21,
               "record_kind": "rent",
-              "deposit_100m": 9.9,
+              "deposit_100m": 9.5,
+              "monthly_rent_10k_krw": 0,
+              "lease_type": "new",
+              "rent_category": "jeonse",
+              "matched_registered_area_m2": 84.92,
+              "match_reason": "exact_lot_area_name",
+              "verification_status": "FIRST_SOURCE_ONLY",
+              "independent_source_confirmed": false
+            },
+            {
+              "provisional_record_hash": "a11d73eefdeb08f5bd86faad",
+              "contract_date": "2026-11-21",
+              "apartment_name": "고덕롯데캐슬베네루체",
+              "legal_dong": "상일동",
+              "jibun": "514",
+              "apartment_seq": "11740-4672",
+              "area_m2": 84.923,
+              "floor": 16,
+              "record_kind": "rent",
+              "deposit_100m": 9.0,
               "monthly_rent_10k_krw": 0,
               "lease_type": "new",
               "rent_category": "jeonse",
@@ -2390,16 +2315,16 @@
               "independent_source_confirmed": false
             },
             {
-              "provisional_record_hash": "99bb1d09b53167956262f124",
-              "contract_date": "2026-09-18",
+              "provisional_record_hash": "a415cd5f7ad8e5c2e86a80fc",
+              "contract_date": "2026-10-01",
               "apartment_name": "고덕롯데캐슬베네루체",
               "legal_dong": "상일동",
               "jibun": "514",
               "apartment_seq": "11740-4672",
               "area_m2": 84.923,
-              "floor": 7,
+              "floor": 20,
               "record_kind": "rent",
-              "deposit_100m": 8.8,
+              "deposit_100m": 9.9,
               "monthly_rent_10k_krw": 0,
               "lease_type": "new",
               "rent_category": "jeonse",
@@ -2410,6 +2335,44 @@
             }
           ],
           "other_rent": [
+            {
+              "provisional_record_hash": "bef90ad4d6c063c2165cd077",
+              "contract_date": "2026-11-28",
+              "apartment_name": "고덕롯데캐슬베네루체",
+              "legal_dong": "상일동",
+              "jibun": "514",
+              "apartment_seq": "11740-4672",
+              "area_m2": 84.923,
+              "floor": 11,
+              "record_kind": "rent",
+              "deposit_100m": 7.35,
+              "monthly_rent_10k_krw": 0,
+              "lease_type": "renewal",
+              "rent_category": "jeonse",
+              "matched_registered_area_m2": 84.92,
+              "match_reason": "exact_lot_area_name",
+              "verification_status": "FIRST_SOURCE_ONLY",
+              "independent_source_confirmed": false
+            },
+            {
+              "provisional_record_hash": "2ccf0fcdb10f6e4b006bcc7b",
+              "contract_date": "2026-11-21",
+              "apartment_name": "고덕롯데캐슬베네루체",
+              "legal_dong": "상일동",
+              "jibun": "514",
+              "apartment_seq": "11740-4672",
+              "area_m2": 84.923,
+              "floor": 27,
+              "record_kind": "rent",
+              "deposit_100m": 7.45,
+              "monthly_rent_10k_krw": 0,
+              "lease_type": "renewal",
+              "rent_category": "jeonse",
+              "matched_registered_area_m2": 84.92,
+              "match_reason": "exact_lot_area_name",
+              "verification_status": "FIRST_SOURCE_ONLY",
+              "independent_source_confirmed": false
+            },
             {
               "provisional_record_hash": "13395842577f35997e9bcdb3",
               "contract_date": "2026-11-06",
@@ -2424,6 +2387,25 @@
               "monthly_rent_10k_krw": 300,
               "lease_type": "new",
               "rent_category": "monthly_or_unknown",
+              "matched_registered_area_m2": 84.92,
+              "match_reason": "exact_lot_area_name",
+              "verification_status": "FIRST_SOURCE_ONLY",
+              "independent_source_confirmed": false
+            },
+            {
+              "provisional_record_hash": "48e8657bb824af39b0abbc12",
+              "contract_date": "2026-11-03",
+              "apartment_name": "고덕롯데캐슬베네루체",
+              "legal_dong": "상일동",
+              "jibun": "514",
+              "apartment_seq": "11740-4672",
+              "area_m2": 84.923,
+              "floor": 1,
+              "record_kind": "rent",
+              "deposit_100m": 7.35,
+              "monthly_rent_10k_krw": 0,
+              "lease_type": "renewal",
+              "rent_category": "jeonse",
               "matched_registered_area_m2": 84.92,
               "match_reason": "exact_lot_area_name",
               "verification_status": "FIRST_SOURCE_ONLY",
@@ -2504,71 +2486,14 @@
               "match_reason": "exact_lot_area_name",
               "verification_status": "FIRST_SOURCE_ONLY",
               "independent_source_confirmed": false
-            },
-            {
-              "provisional_record_hash": "ae01c139a72f5e561bfbb27d",
-              "contract_date": "2026-10-03",
-              "apartment_name": "고덕롯데캐슬베네루체",
-              "legal_dong": "상일동",
-              "jibun": "514",
-              "apartment_seq": "11740-4672",
-              "area_m2": 84.923,
-              "floor": 24,
-              "record_kind": "rent",
-              "deposit_100m": 9.0,
-              "monthly_rent_10k_krw": 0,
-              "lease_type": "renewal",
-              "rent_category": "jeonse",
-              "matched_registered_area_m2": 84.92,
-              "match_reason": "exact_lot_area_name",
-              "verification_status": "FIRST_SOURCE_ONLY",
-              "independent_source_confirmed": false
-            },
-            {
-              "provisional_record_hash": "414af2da2293992d36b265d9",
-              "contract_date": "2026-10-01",
-              "apartment_name": "고덕롯데캐슬베네루체",
-              "legal_dong": "상일동",
-              "jibun": "514",
-              "apartment_seq": "11740-4672",
-              "area_m2": 84.923,
-              "floor": 11,
-              "record_kind": "rent",
-              "deposit_100m": 7.665,
-              "monthly_rent_10k_krw": 0,
-              "lease_type": "renewal",
-              "rent_category": "jeonse",
-              "matched_registered_area_m2": 84.92,
-              "match_reason": "exact_lot_area_name",
-              "verification_status": "FIRST_SOURCE_ONLY",
-              "independent_source_confirmed": false
-            },
-            {
-              "provisional_record_hash": "7e42a00b44231334cefe87f1",
-              "contract_date": "2026-09-28",
-              "apartment_name": "고덕롯데캐슬베네루체",
-              "legal_dong": "상일동",
-              "jibun": "514",
-              "apartment_seq": "11740-4672",
-              "area_m2": 84.923,
-              "floor": 10,
-              "record_kind": "rent",
-              "deposit_100m": 7.665,
-              "monthly_rent_10k_krw": 0,
-              "lease_type": "renewal",
-              "rent_category": "jeonse",
-              "matched_registered_area_m2": 84.92,
-              "match_reason": "exact_lot_area_name",
-              "verification_status": "FIRST_SOURCE_ONLY",
-              "independent_source_confirmed": false
             }
           ]
         }
       ],
       "match_reasons": {
-        "exact_lot_area_name": 19
+        "exact_lot_area_name": 17
       },
-      "provisional_total": 19
+      "provisional_total": 17
     },
     {
       "complex_id": "su-clasiel",
@@ -2585,7 +2510,7 @@
           "counts": {
             "sales": 3,
             "new_jeonse": 3,
-            "other_rent": 0,
+            "other_rent": 1,
             "brokered_sales": 3,
             "direct_sales": 0,
             "cancelled_sales": 0,
@@ -2650,6 +2575,25 @@
           ],
           "new_jeonse": [
             {
+              "provisional_record_hash": "793ff10a9a1efd4545310785",
+              "contract_date": "2026-11-25",
+              "apartment_name": "성복역롯데캐슬클라시엘",
+              "legal_dong": "성복동",
+              "jibun": "819",
+              "apartment_seq": "41465-485",
+              "area_m2": 84.91,
+              "floor": 3,
+              "record_kind": "rent",
+              "deposit_100m": 7.9,
+              "monthly_rent_10k_krw": 0,
+              "lease_type": "new",
+              "rent_category": "jeonse",
+              "matched_registered_area_m2": 84.91,
+              "match_reason": "exact_lot_area_name",
+              "verification_status": "FIRST_SOURCE_ONLY",
+              "independent_source_confirmed": false
+            },
+            {
               "provisional_record_hash": "4878529add37b4db725e3196",
               "contract_date": "2026-11-04",
               "apartment_name": "성복역롯데캐슬클라시엘",
@@ -2686,35 +2630,36 @@
               "match_reason": "exact_lot_area_name",
               "verification_status": "FIRST_SOURCE_ONLY",
               "independent_source_confirmed": false
-            },
+            }
+          ],
+          "other_rent": [
             {
-              "provisional_record_hash": "9cd0b927b53175b5ec6a08fb",
-              "contract_date": "2026-09-05",
+              "provisional_record_hash": "1c974cefdaf81ab2f48f9b9a",
+              "contract_date": "2026-11-28",
               "apartment_name": "성복역롯데캐슬클라시엘",
               "legal_dong": "성복동",
               "jibun": "819",
               "apartment_seq": "41465-485",
               "area_m2": 84.91,
-              "floor": 7,
+              "floor": 16,
               "record_kind": "rent",
-              "deposit_100m": 7.3,
+              "deposit_100m": 7.35,
               "monthly_rent_10k_krw": 0,
-              "lease_type": "new",
+              "lease_type": "renewal",
               "rent_category": "jeonse",
               "matched_registered_area_m2": 84.91,
               "match_reason": "exact_lot_area_name",
               "verification_status": "FIRST_SOURCE_ONLY",
               "independent_source_confirmed": false
             }
-          ],
-          "other_rent": []
+          ]
         },
         {
           "registered_area_m2": 84.95,
           "counts": {
             "sales": 2,
             "new_jeonse": 1,
-            "other_rent": 4,
+            "other_rent": 6,
             "brokered_sales": 2,
             "direct_sales": 0,
             "cancelled_sales": 0,
@@ -2722,6 +2667,24 @@
             "name_conflicts": 0
           },
           "sales": [
+            {
+              "provisional_record_hash": "463372f47556285152823b61",
+              "contract_date": "2026-11-25",
+              "apartment_name": "성복역롯데캐슬클라시엘",
+              "legal_dong": "성복동",
+              "jibun": "819",
+              "apartment_seq": "41465-485",
+              "area_m2": 84.95,
+              "floor": 13,
+              "record_kind": "sale",
+              "method": "brokered",
+              "cancelled": false,
+              "price_100m": 15.45,
+              "matched_registered_area_m2": 84.95,
+              "match_reason": "exact_lot_area_name",
+              "verification_status": "FIRST_SOURCE_ONLY",
+              "independent_source_confirmed": false
+            },
             {
               "provisional_record_hash": "74a652d722943c92a13f7259",
               "contract_date": "2026-10-17",
@@ -2735,24 +2698,6 @@
               "method": "brokered",
               "cancelled": false,
               "price_100m": 15.25,
-              "matched_registered_area_m2": 84.95,
-              "match_reason": "exact_lot_area_name",
-              "verification_status": "FIRST_SOURCE_ONLY",
-              "independent_source_confirmed": false
-            },
-            {
-              "provisional_record_hash": "bed21a90d4537f114fb5c4ba",
-              "contract_date": "2026-09-03",
-              "apartment_name": "성복역롯데캐슬클라시엘",
-              "legal_dong": "성복동",
-              "jibun": "819",
-              "apartment_seq": "41465-485",
-              "area_m2": 84.95,
-              "floor": 4,
-              "record_kind": "sale",
-              "method": "brokered",
-              "cancelled": false,
-              "price_100m": 13.5,
               "matched_registered_area_m2": 84.95,
               "match_reason": "exact_lot_area_name",
               "verification_status": "FIRST_SOURCE_ONLY",
@@ -2782,6 +2727,25 @@
           ],
           "other_rent": [
             {
+              "provisional_record_hash": "98922fa74baede5dbec1fc87",
+              "contract_date": "2026-11-28",
+              "apartment_name": "성복역롯데캐슬클라시엘",
+              "legal_dong": "성복동",
+              "jibun": "819",
+              "apartment_seq": "41465-485",
+              "area_m2": 84.95,
+              "floor": 15,
+              "record_kind": "rent",
+              "deposit_100m": 6.504,
+              "monthly_rent_10k_krw": 0,
+              "lease_type": "renewal",
+              "rent_category": "jeonse",
+              "matched_registered_area_m2": 84.95,
+              "match_reason": "exact_lot_area_name",
+              "verification_status": "FIRST_SOURCE_ONLY",
+              "independent_source_confirmed": false
+            },
+            {
               "provisional_record_hash": "9ba61b7159006ca702d2dc38",
               "contract_date": "2026-11-12",
               "apartment_name": "성복역롯데캐슬클라시엘",
@@ -2794,6 +2758,25 @@
               "deposit_100m": 1.0,
               "monthly_rent_10k_krw": 250,
               "lease_type": "renewal",
+              "rent_category": "monthly_or_unknown",
+              "matched_registered_area_m2": 84.95,
+              "match_reason": "exact_lot_area_name",
+              "verification_status": "FIRST_SOURCE_ONLY",
+              "independent_source_confirmed": false
+            },
+            {
+              "provisional_record_hash": "4e487b0ccaa73fb98978a7b3",
+              "contract_date": "2026-11-07",
+              "apartment_name": "성복역롯데캐슬클라시엘",
+              "legal_dong": "성복동",
+              "jibun": "819",
+              "apartment_seq": "41465-485",
+              "area_m2": 84.95,
+              "floor": 1,
+              "record_kind": "rent",
+              "deposit_100m": 3.0,
+              "monthly_rent_10k_krw": 190,
+              "lease_type": "new",
               "rent_category": "monthly_or_unknown",
               "matched_registered_area_m2": 84.95,
               "match_reason": "exact_lot_area_name",
@@ -2861,9 +2844,9 @@
         }
       ],
       "match_reasons": {
-        "exact_lot_area_name": 13
+        "exact_lot_area_name": 16
       },
-      "provisional_total": 13
+      "provisional_total": 16
     },
     {
       "complex_id": "bd-yangji1",
@@ -2880,7 +2863,7 @@
           "counts": {
             "sales": 1,
             "new_jeonse": 2,
-            "other_rent": 5,
+            "other_rent": 6,
             "brokered_sales": 1,
             "direct_sales": 0,
             "cancelled_sales": 0,
@@ -2949,6 +2932,25 @@
           ],
           "other_rent": [
             {
+              "provisional_record_hash": "14ea94175827383205318ab4",
+              "contract_date": "2026-12-02",
+              "apartment_name": "양지마을(금호1)",
+              "legal_dong": "수내동",
+              "jibun": "34",
+              "apartment_seq": "41135-71",
+              "area_m2": 133.82,
+              "floor": 10,
+              "record_kind": "rent",
+              "deposit_100m": 1.0,
+              "monthly_rent_10k_krw": 299,
+              "lease_type": "renewal",
+              "rent_category": "monthly_or_unknown",
+              "matched_registered_area_m2": 133.82,
+              "match_reason": "exact_lot_area_name",
+              "verification_status": "FIRST_SOURCE_ONLY",
+              "independent_source_confirmed": false
+            },
+            {
               "provisional_record_hash": "78a5be2e5d12c66775850546",
               "contract_date": "2026-11-12",
               "apartment_name": "양지마을(금호1)",
@@ -2961,6 +2963,25 @@
               "deposit_100m": 2.0,
               "monthly_rent_10k_krw": 319,
               "lease_type": "renewal",
+              "rent_category": "monthly_or_unknown",
+              "matched_registered_area_m2": 133.82,
+              "match_reason": "exact_lot_area_name",
+              "verification_status": "FIRST_SOURCE_ONLY",
+              "independent_source_confirmed": false
+            },
+            {
+              "provisional_record_hash": "9b96aaa61e99012faa00ac22",
+              "contract_date": "2026-11-09",
+              "apartment_name": "양지마을(금호1)",
+              "legal_dong": "수내동",
+              "jibun": "34",
+              "apartment_seq": "41135-71",
+              "area_m2": 133.82,
+              "floor": 3,
+              "record_kind": "rent",
+              "deposit_100m": 7.0,
+              "monthly_rent_10k_krw": 130,
+              "lease_type": "new",
               "rent_category": "monthly_or_unknown",
               "matched_registered_area_m2": 133.82,
               "match_reason": "exact_lot_area_name",
@@ -3023,22 +3044,187 @@
               "match_reason": "exact_lot_area_name",
               "verification_status": "FIRST_SOURCE_ONLY",
               "independent_source_confirmed": false
-            },
+            }
+          ]
+        }
+      ],
+      "match_reasons": {
+        "exact_lot_area_name": 9
+      },
+      "provisional_total": 9
+    },
+    {
+      "complex_id": "se-nature",
+      "registered_name": "서초네이처힐3단지",
+      "region": "서초",
+      "neighborhood": "우면동",
+      "lot_address": "우면동 717",
+      "households_from_pending_registry": 1251,
+      "static_information_verified": false,
+      "status": "NEEDS_INDEPENDENT_REVIEW",
+      "units": [
+        {
+          "registered_area_m2": 84.77,
+          "counts": {
+            "sales": 1,
+            "new_jeonse": 0,
+            "other_rent": 2,
+            "brokered_sales": 1,
+            "direct_sales": 0,
+            "cancelled_sales": 0,
+            "unknown_sale_method": 0,
+            "name_conflicts": 0
+          },
+          "sales": [
             {
-              "provisional_record_hash": "8fdcdd5c072ea580d8169a62",
-              "contract_date": "2026-09-05",
-              "apartment_name": "양지마을(금호1)",
-              "legal_dong": "수내동",
-              "jibun": "34",
-              "apartment_seq": "41135-71",
-              "area_m2": 133.82,
+              "provisional_record_hash": "a7c8cc118ade9250b0a8ac02",
+              "contract_date": "2026-10-29",
+              "apartment_name": "서초네이처힐3단지",
+              "legal_dong": "우면동",
+              "jibun": "717",
+              "apartment_seq": "11650-3864",
+              "area_m2": 84.77,
+              "floor": 14,
+              "record_kind": "sale",
+              "method": "brokered",
+              "cancelled": false,
+              "price_100m": 20.1,
+              "matched_registered_area_m2": 84.77,
+              "match_reason": "exact_lot_area_name",
+              "verification_status": "FIRST_SOURCE_ONLY",
+              "independent_source_confirmed": false
+            }
+          ],
+          "new_jeonse": [],
+          "other_rent": [
+            {
+              "provisional_record_hash": "3fe9cdf03d03134e75aab306",
+              "contract_date": "2026-11-05",
+              "apartment_name": "서초네이처힐3단지",
+              "legal_dong": "우면동",
+              "jibun": "717",
+              "apartment_seq": "11650-3864",
+              "area_m2": 84.77,
               "floor": 12,
               "record_kind": "rent",
-              "deposit_100m": 9.2,
-              "monthly_rent_10k_krw": 17,
+              "deposit_100m": 5.5773,
+              "monthly_rent_10k_krw": 0,
+              "lease_type": "renewal",
+              "rent_category": "jeonse",
+              "matched_registered_area_m2": 84.77,
+              "match_reason": "exact_lot_area_name",
+              "verification_status": "FIRST_SOURCE_ONLY",
+              "independent_source_confirmed": false
+            },
+            {
+              "provisional_record_hash": "fead59512ac12e23c1a8dfe8",
+              "contract_date": "2026-10-10",
+              "apartment_name": "서초네이처힐3단지",
+              "legal_dong": "우면동",
+              "jibun": "717",
+              "apartment_seq": "11650-3864",
+              "area_m2": 84.77,
+              "floor": 11,
+              "record_kind": "rent",
+              "deposit_100m": 8.925,
+              "monthly_rent_10k_krw": 0,
+              "lease_type": "renewal",
+              "rent_category": "jeonse",
+              "matched_registered_area_m2": 84.77,
+              "match_reason": "exact_lot_area_name",
+              "verification_status": "FIRST_SOURCE_ONLY",
+              "independent_source_confirmed": false
+            }
+          ]
+        },
+        {
+          "registered_area_m2": 114.79,
+          "counts": {
+            "sales": 1,
+            "new_jeonse": 1,
+            "other_rent": 2,
+            "brokered_sales": 1,
+            "direct_sales": 0,
+            "cancelled_sales": 0,
+            "unknown_sale_method": 0,
+            "name_conflicts": 0
+          },
+          "sales": [
+            {
+              "provisional_record_hash": "fef5f973fe7d4f3c4a01523a",
+              "contract_date": "2026-10-16",
+              "apartment_name": "서초네이처힐3단지",
+              "legal_dong": "우면동",
+              "jibun": "717",
+              "apartment_seq": "11650-3864",
+              "area_m2": 114.79,
+              "floor": 9,
+              "record_kind": "sale",
+              "method": "brokered",
+              "cancelled": false,
+              "price_100m": 22.5,
+              "matched_registered_area_m2": 114.79,
+              "match_reason": "exact_lot_area_name",
+              "verification_status": "FIRST_SOURCE_ONLY",
+              "independent_source_confirmed": false
+            }
+          ],
+          "new_jeonse": [
+            {
+              "provisional_record_hash": "7b2ee3e73c534a275f11dae5",
+              "contract_date": "2026-11-27",
+              "apartment_name": "서초네이처힐3단지",
+              "legal_dong": "우면동",
+              "jibun": "717",
+              "apartment_seq": "11650-3864",
+              "area_m2": 114.79,
+              "floor": 4,
+              "record_kind": "rent",
+              "deposit_100m": 10.8,
+              "monthly_rent_10k_krw": 0,
+              "lease_type": "new",
+              "rent_category": "jeonse",
+              "matched_registered_area_m2": 114.79,
+              "match_reason": "exact_lot_area_name",
+              "verification_status": "FIRST_SOURCE_ONLY",
+              "independent_source_confirmed": false
+            }
+          ],
+          "other_rent": [
+            {
+              "provisional_record_hash": "a7f66ffcf50a4ed03a2e3132",
+              "contract_date": "2026-10-29",
+              "apartment_name": "서초네이처힐3단지",
+              "legal_dong": "우면동",
+              "jibun": "717",
+              "apartment_seq": "11650-3864",
+              "area_m2": 114.79,
+              "floor": 17,
+              "record_kind": "rent",
+              "deposit_100m": 8.0,
+              "monthly_rent_10k_krw": 130,
               "lease_type": "renewal",
               "rent_category": "monthly_or_unknown",
-              "matched_registered_area_m2": 133.82,
+              "matched_registered_area_m2": 114.79,
+              "match_reason": "exact_lot_area_name",
+              "verification_status": "FIRST_SOURCE_ONLY",
+              "independent_source_confirmed": false
+            },
+            {
+              "provisional_record_hash": "198ca750c59db4498a3aa8bd",
+              "contract_date": "2026-10-24",
+              "apartment_name": "서초네이처힐3단지",
+              "legal_dong": "우면동",
+              "jibun": "717",
+              "apartment_seq": "11650-3864",
+              "area_m2": 114.79,
+              "floor": 8,
+              "record_kind": "rent",
+              "deposit_100m": 9.0,
+              "monthly_rent_10k_krw": 102,
+              "lease_type": "renewal",
+              "rent_category": "monthly_or_unknown",
+              "matched_registered_area_m2": 114.79,
               "match_reason": "exact_lot_area_name",
               "verification_status": "FIRST_SOURCE_ONLY",
               "independent_source_confirmed": false
@@ -3047,9 +3233,9 @@
         }
       ],
       "match_reasons": {
-        "exact_lot_area_name": 8
+        "exact_lot_area_name": 7
       },
-      "provisional_total": 8
+      "provisional_total": 7
     },
     {
       "complex_id": "bd-parkview",
@@ -3064,10 +3250,10 @@
         {
           "registered_area_m2": 124.52,
           "counts": {
-            "sales": 3,
-            "new_jeonse": 1,
-            "other_rent": 4,
-            "brokered_sales": 3,
+            "sales": 2,
+            "new_jeonse": 0,
+            "other_rent": 5,
+            "brokered_sales": 2,
             "direct_sales": 0,
             "cancelled_sales": 0,
             "unknown_sale_method": 0,
@@ -3109,48 +3295,67 @@
               "match_reason": "exact_lot_area_name",
               "verification_status": "FIRST_SOURCE_ONLY",
               "independent_source_confirmed": false
+            }
+          ],
+          "new_jeonse": [],
+          "other_rent": [
+            {
+              "provisional_record_hash": "b733e35bcad57032dc56f00a",
+              "contract_date": "2026-11-28",
+              "apartment_name": "파크뷰",
+              "legal_dong": "정자동",
+              "jibun": "6",
+              "apartment_seq": "41135-250",
+              "area_m2": 124.515,
+              "floor": 3,
+              "record_kind": "rent",
+              "deposit_100m": 15.0,
+              "monthly_rent_10k_krw": 80,
+              "lease_type": "new",
+              "rent_category": "monthly_or_unknown",
+              "matched_registered_area_m2": 124.52,
+              "match_reason": "exact_lot_area_name",
+              "verification_status": "FIRST_SOURCE_ONLY",
+              "independent_source_confirmed": false
             },
             {
-              "provisional_record_hash": "4fdd19bbf02ec0b0005918c3",
-              "contract_date": "2026-09-20",
+              "provisional_record_hash": "e527a2f15c1ef097f92cf41c",
+              "contract_date": "2026-11-21",
               "apartment_name": "파크뷰",
               "legal_dong": "정자동",
               "jibun": "6",
               "apartment_seq": "41135-250",
               "area_m2": 124.515,
-              "floor": 23,
-              "record_kind": "sale",
-              "method": "brokered",
-              "cancelled": false,
-              "price_100m": 30.7,
-              "matched_registered_area_m2": 124.52,
-              "match_reason": "exact_lot_area_name",
-              "verification_status": "FIRST_SOURCE_ONLY",
-              "independent_source_confirmed": false
-            }
-          ],
-          "new_jeonse": [
-            {
-              "provisional_record_hash": "09339e4c6e76effe95349978",
-              "contract_date": "2026-09-20",
-              "apartment_name": "파크뷰",
-              "legal_dong": "정자동",
-              "jibun": "6",
-              "apartment_seq": "41135-250",
-              "area_m2": 124.515,
-              "floor": 14,
+              "floor": 6,
               "record_kind": "rent",
-              "deposit_100m": 15.5,
-              "monthly_rent_10k_krw": 0,
-              "lease_type": "new",
-              "rent_category": "jeonse",
+              "deposit_100m": 11.0,
+              "monthly_rent_10k_krw": 150,
+              "lease_type": "renewal",
+              "rent_category": "monthly_or_unknown",
               "matched_registered_area_m2": 124.52,
               "match_reason": "exact_lot_area_name",
               "verification_status": "FIRST_SOURCE_ONLY",
               "independent_source_confirmed": false
-            }
-          ],
-          "other_rent": [
+            },
+            {
+              "provisional_record_hash": "e2490246261743e5676f7dd6",
+              "contract_date": "2026-11-11",
+              "apartment_name": "파크뷰",
+              "legal_dong": "정자동",
+              "jibun": "6",
+              "apartment_seq": "41135-250",
+              "area_m2": 124.515,
+              "floor": 19,
+              "record_kind": "rent",
+              "deposit_100m": 4.0,
+              "monthly_rent_10k_krw": 420,
+              "lease_type": "renewal",
+              "rent_category": "monthly_or_unknown",
+              "matched_registered_area_m2": 124.52,
+              "match_reason": "exact_lot_area_name",
+              "verification_status": "FIRST_SOURCE_ONLY",
+              "independent_source_confirmed": false
+            },
             {
               "provisional_record_hash": "c08b6be72167c1f83d62745a",
               "contract_date": "2026-10-21",
@@ -3188,52 +3393,14 @@
               "match_reason": "exact_lot_area_name",
               "verification_status": "FIRST_SOURCE_ONLY",
               "independent_source_confirmed": false
-            },
-            {
-              "provisional_record_hash": "6cf9a7b8e6eee684f23ca7ce",
-              "contract_date": "2026-09-19",
-              "apartment_name": "파크뷰",
-              "legal_dong": "정자동",
-              "jibun": "6",
-              "apartment_seq": "41135-250",
-              "area_m2": 124.515,
-              "floor": 28,
-              "record_kind": "rent",
-              "deposit_100m": 12.5,
-              "monthly_rent_10k_krw": 30,
-              "lease_type": "renewal",
-              "rent_category": "monthly_or_unknown",
-              "matched_registered_area_m2": 124.52,
-              "match_reason": "exact_lot_area_name",
-              "verification_status": "FIRST_SOURCE_ONLY",
-              "independent_source_confirmed": false
-            },
-            {
-              "provisional_record_hash": "6a6033d4beae54309727a48f",
-              "contract_date": "2026-09-19",
-              "apartment_name": "파크뷰",
-              "legal_dong": "정자동",
-              "jibun": "6",
-              "apartment_seq": "41135-250",
-              "area_m2": 124.515,
-              "floor": 25,
-              "record_kind": "rent",
-              "deposit_100m": 3.0,
-              "monthly_rent_10k_krw": 467,
-              "lease_type": "renewal",
-              "rent_category": "monthly_or_unknown",
-              "matched_registered_area_m2": 124.52,
-              "match_reason": "exact_lot_area_name",
-              "verification_status": "FIRST_SOURCE_ONLY",
-              "independent_source_confirmed": false
             }
           ]
         }
       ],
       "match_reasons": {
-        "exact_lot_area_name": 8
+        "exact_lot_area_name": 7
       },
-      "provisional_total": 8
+      "provisional_total": 7
     },
     {
       "complex_id": "bd-sangrok",
@@ -3249,8 +3416,8 @@
           "registered_area_m2": 129.72,
           "counts": {
             "sales": 1,
-            "new_jeonse": 1,
-            "other_rent": 5,
+            "new_jeonse": 2,
+            "other_rent": 3,
             "brokered_sales": 0,
             "direct_sales": 1,
             "cancelled_sales": 0,
@@ -3278,6 +3445,25 @@
             }
           ],
           "new_jeonse": [
+            {
+              "provisional_record_hash": "fa1ed945050849a592413e74",
+              "contract_date": "2026-12-01",
+              "apartment_name": "상록마을(우성)1",
+              "legal_dong": "정자동",
+              "jibun": "121",
+              "apartment_seq": "41135-60",
+              "area_m2": 129.72,
+              "floor": 9,
+              "record_kind": "rent",
+              "deposit_100m": 13.0,
+              "monthly_rent_10k_krw": 0,
+              "lease_type": "new",
+              "rent_category": "jeonse",
+              "matched_registered_area_m2": 129.72,
+              "match_reason": "exact_lot_area_name",
+              "verification_status": "FIRST_SOURCE_ONLY",
+              "independent_source_confirmed": false
+            },
             {
               "provisional_record_hash": "26a0a6c8b399532260e22cfc",
               "contract_date": "2026-10-13",
@@ -3355,143 +3541,31 @@
               "match_reason": "exact_lot_area_name",
               "verification_status": "FIRST_SOURCE_ONLY",
               "independent_source_confirmed": false
-            },
-            {
-              "provisional_record_hash": "24dc4a6ff7d5674d9fa991eb",
-              "contract_date": "2026-09-19",
-              "apartment_name": "상록마을(우성)1",
-              "legal_dong": "정자동",
-              "jibun": "121",
-              "apartment_seq": "41135-60",
-              "area_m2": 129.72,
-              "floor": 9,
-              "record_kind": "rent",
-              "deposit_100m": 4.0,
-              "monthly_rent_10k_krw": 200,
-              "lease_type": "renewal",
-              "rent_category": "monthly_or_unknown",
-              "matched_registered_area_m2": 129.72,
-              "match_reason": "exact_lot_area_name",
-              "verification_status": "FIRST_SOURCE_ONLY",
-              "independent_source_confirmed": false
-            },
-            {
-              "provisional_record_hash": "9140b3115e0ac1b055d35848",
-              "contract_date": "2026-09-02",
-              "apartment_name": "상록마을(우성)1",
-              "legal_dong": "정자동",
-              "jibun": "121",
-              "apartment_seq": "41135-60",
-              "area_m2": 129.72,
-              "floor": 16,
-              "record_kind": "rent",
-              "deposit_100m": 8.0,
-              "monthly_rent_10k_krw": 70,
-              "lease_type": "renewal",
-              "rent_category": "monthly_or_unknown",
-              "matched_registered_area_m2": 129.72,
-              "match_reason": "exact_lot_area_name",
-              "verification_status": "FIRST_SOURCE_ONLY",
-              "independent_source_confirmed": false
             }
           ]
         }
       ],
       "match_reasons": {
-        "exact_lot_area_name": 7
+        "exact_lot_area_name": 6
       },
-      "provisional_total": 7
+      "provisional_total": 6
     },
     {
-      "complex_id": "se-nature",
-      "registered_name": "서초네이처힐3단지",
+      "complex_id": "se-hills",
+      "registered_name": "서초힐스",
       "region": "서초",
       "neighborhood": "우면동",
-      "lot_address": "우면동 717",
-      "households_from_pending_registry": 1251,
+      "lot_address": "우면동 773",
+      "households_from_pending_registry": 1082,
       "static_information_verified": false,
       "status": "NEEDS_INDEPENDENT_REVIEW",
       "units": [
         {
-          "registered_area_m2": 84.77,
-          "counts": {
-            "sales": 0,
-            "new_jeonse": 0,
-            "other_rent": 3,
-            "brokered_sales": 0,
-            "direct_sales": 0,
-            "cancelled_sales": 0,
-            "unknown_sale_method": 0,
-            "name_conflicts": 0
-          },
-          "sales": [],
-          "new_jeonse": [],
-          "other_rent": [
-            {
-              "provisional_record_hash": "3fe9cdf03d03134e75aab306",
-              "contract_date": "2026-11-05",
-              "apartment_name": "서초네이처힐3단지",
-              "legal_dong": "우면동",
-              "jibun": "717",
-              "apartment_seq": "11650-3864",
-              "area_m2": 84.77,
-              "floor": 12,
-              "record_kind": "rent",
-              "deposit_100m": 5.5773,
-              "monthly_rent_10k_krw": 0,
-              "lease_type": "renewal",
-              "rent_category": "jeonse",
-              "matched_registered_area_m2": 84.77,
-              "match_reason": "exact_lot_area_name",
-              "verification_status": "FIRST_SOURCE_ONLY",
-              "independent_source_confirmed": false
-            },
-            {
-              "provisional_record_hash": "fead59512ac12e23c1a8dfe8",
-              "contract_date": "2026-10-10",
-              "apartment_name": "서초네이처힐3단지",
-              "legal_dong": "우면동",
-              "jibun": "717",
-              "apartment_seq": "11650-3864",
-              "area_m2": 84.77,
-              "floor": 11,
-              "record_kind": "rent",
-              "deposit_100m": 8.925,
-              "monthly_rent_10k_krw": 0,
-              "lease_type": "renewal",
-              "rent_category": "jeonse",
-              "matched_registered_area_m2": 84.77,
-              "match_reason": "exact_lot_area_name",
-              "verification_status": "FIRST_SOURCE_ONLY",
-              "independent_source_confirmed": false
-            },
-            {
-              "provisional_record_hash": "878f2c4819aaaad9db82b3ed",
-              "contract_date": "2026-09-23",
-              "apartment_name": "서초네이처힐3단지",
-              "legal_dong": "우면동",
-              "jibun": "717",
-              "apartment_seq": "11650-3864",
-              "area_m2": 84.77,
-              "floor": 9,
-              "record_kind": "rent",
-              "deposit_100m": 5.55,
-              "monthly_rent_10k_krw": 0,
-              "lease_type": "renewal",
-              "rent_category": "jeonse",
-              "matched_registered_area_m2": 84.77,
-              "match_reason": "exact_lot_area_name",
-              "verification_status": "FIRST_SOURCE_ONLY",
-              "independent_source_confirmed": false
-            }
-          ]
-        },
-        {
-          "registered_area_m2": 114.79,
+          "registered_area_m2": 84.97,
           "counts": {
             "sales": 1,
             "new_jeonse": 0,
-            "other_rent": 3,
+            "other_rent": 4,
             "brokered_sales": 1,
             "direct_sales": 0,
             "cancelled_sales": 0,
@@ -3500,19 +3574,19 @@
           },
           "sales": [
             {
-              "provisional_record_hash": "fef5f973fe7d4f3c4a01523a",
-              "contract_date": "2026-10-16",
-              "apartment_name": "서초네이처힐3단지",
+              "provisional_record_hash": "8872841502f0aebaa67a2c55",
+              "contract_date": "2026-11-04",
+              "apartment_name": "서초힐스",
               "legal_dong": "우면동",
-              "jibun": "717",
-              "apartment_seq": "11650-3864",
-              "area_m2": 114.79,
-              "floor": 9,
+              "jibun": "773",
+              "apartment_seq": "11650-3821",
+              "area_m2": 84.97,
+              "floor": 10,
               "record_kind": "sale",
               "method": "brokered",
               "cancelled": false,
-              "price_100m": 22.5,
-              "matched_registered_area_m2": 114.79,
+              "price_100m": 20.48,
+              "matched_registered_area_m2": 84.97,
               "match_reason": "exact_lot_area_name",
               "verification_status": "FIRST_SOURCE_ONLY",
               "independent_source_confirmed": false
@@ -3521,58 +3595,77 @@
           "new_jeonse": [],
           "other_rent": [
             {
-              "provisional_record_hash": "a7f66ffcf50a4ed03a2e3132",
-              "contract_date": "2026-10-29",
-              "apartment_name": "서초네이처힐3단지",
+              "provisional_record_hash": "b052cadbf70fc4447db1af3b",
+              "contract_date": "2026-11-28",
+              "apartment_name": "서초힐스",
               "legal_dong": "우면동",
-              "jibun": "717",
-              "apartment_seq": "11650-3864",
-              "area_m2": 114.79,
-              "floor": 17,
+              "jibun": "773",
+              "apartment_seq": "11650-3821",
+              "area_m2": 84.97,
+              "floor": 20,
               "record_kind": "rent",
               "deposit_100m": 8.0,
-              "monthly_rent_10k_krw": 130,
-              "lease_type": "renewal",
+              "monthly_rent_10k_krw": 60,
+              "lease_type": "new",
               "rent_category": "monthly_or_unknown",
-              "matched_registered_area_m2": 114.79,
+              "matched_registered_area_m2": 84.97,
               "match_reason": "exact_lot_area_name",
               "verification_status": "FIRST_SOURCE_ONLY",
               "independent_source_confirmed": false
             },
             {
-              "provisional_record_hash": "198ca750c59db4498a3aa8bd",
-              "contract_date": "2026-10-24",
-              "apartment_name": "서초네이처힐3단지",
+              "provisional_record_hash": "2bfe9da5f1c03f157dcade38",
+              "contract_date": "2026-11-26",
+              "apartment_name": "서초힐스",
               "legal_dong": "우면동",
-              "jibun": "717",
-              "apartment_seq": "11650-3864",
-              "area_m2": 114.79,
-              "floor": 8,
+              "jibun": "773",
+              "apartment_seq": "11650-3821",
+              "area_m2": 84.97,
+              "floor": 2,
               "record_kind": "rent",
-              "deposit_100m": 9.0,
-              "monthly_rent_10k_krw": 102,
-              "lease_type": "renewal",
+              "deposit_100m": 5.0,
+              "monthly_rent_10k_krw": 180,
+              "lease_type": "new",
               "rent_category": "monthly_or_unknown",
-              "matched_registered_area_m2": 114.79,
+              "matched_registered_area_m2": 84.97,
               "match_reason": "exact_lot_area_name",
               "verification_status": "FIRST_SOURCE_ONLY",
               "independent_source_confirmed": false
             },
             {
-              "provisional_record_hash": "a1c82d6b450a6f4331bdf588",
-              "contract_date": "2026-09-07",
-              "apartment_name": "서초네이처힐3단지",
+              "provisional_record_hash": "d2152645291ea4c60dffa133",
+              "contract_date": "2026-10-31",
+              "apartment_name": "서초힐스",
               "legal_dong": "우면동",
-              "jibun": "717",
-              "apartment_seq": "11650-3864",
-              "area_m2": 114.79,
-              "floor": 19,
+              "jibun": "773",
+              "apartment_seq": "11650-3821",
+              "area_m2": 84.97,
+              "floor": 3,
               "record_kind": "rent",
-              "deposit_100m": 10.815,
+              "deposit_100m": 3.4,
+              "monthly_rent_10k_krw": 200,
+              "lease_type": "renewal",
+              "rent_category": "monthly_or_unknown",
+              "matched_registered_area_m2": 84.97,
+              "match_reason": "exact_lot_area_name",
+              "verification_status": "FIRST_SOURCE_ONLY",
+              "independent_source_confirmed": false
+            },
+            {
+              "provisional_record_hash": "a502cd4518bfec7063b10cd6",
+              "contract_date": "2026-10-09",
+              "apartment_name": "서초힐스",
+              "legal_dong": "우면동",
+              "jibun": "773",
+              "apartment_seq": "11650-3821",
+              "area_m2": 84.97,
+              "floor": 18,
+              "record_kind": "rent",
+              "deposit_100m": 8.7,
               "monthly_rent_10k_krw": 0,
               "lease_type": "renewal",
               "rent_category": "jeonse",
-              "matched_registered_area_m2": 114.79,
+              "matched_registered_area_m2": 84.97,
               "match_reason": "exact_lot_area_name",
               "verification_status": "FIRST_SOURCE_ONLY",
               "independent_source_confirmed": false
@@ -3581,9 +3674,9 @@
         }
       ],
       "match_reasons": {
-        "exact_lot_area_name": 7
+        "exact_lot_area_name": 5
       },
-      "provisional_total": 7
+      "provisional_total": 5
     },
     {
       "complex_id": "su-parknine",
@@ -3599,8 +3692,8 @@
           "registered_area_m2": 84.91,
           "counts": {
             "sales": 0,
-            "new_jeonse": 2,
-            "other_rent": 5,
+            "new_jeonse": 1,
+            "other_rent": 4,
             "brokered_sales": 0,
             "direct_sales": 0,
             "cancelled_sales": 0,
@@ -3627,28 +3720,28 @@
               "match_reason": "exact_lot_area_name",
               "verification_status": "FIRST_SOURCE_ONLY",
               "independent_source_confirmed": false
-            },
+            }
+          ],
+          "other_rent": [
             {
-              "provisional_record_hash": "df0687c2ab69eab136a601b8",
-              "contract_date": "2026-09-15",
+              "provisional_record_hash": "f7741688e799572c74cc41f2",
+              "contract_date": "2026-11-27",
               "apartment_name": "성복역롯데캐슬파크나인",
               "legal_dong": "성복동",
               "jibun": "814",
               "apartment_seq": "41465-477",
               "area_m2": 84.91,
-              "floor": 19,
+              "floor": 6,
               "record_kind": "rent",
-              "deposit_100m": 8.0,
+              "deposit_100m": 7.3,
               "monthly_rent_10k_krw": 0,
-              "lease_type": "new",
+              "lease_type": "renewal",
               "rent_category": "jeonse",
               "matched_registered_area_m2": 84.91,
               "match_reason": "exact_lot_area_name",
               "verification_status": "FIRST_SOURCE_ONLY",
               "independent_source_confirmed": false
-            }
-          ],
-          "other_rent": [
+            },
             {
               "provisional_record_hash": "57265af5c6486bed44aa9a9c",
               "contract_date": "2026-11-19",
@@ -3705,173 +3798,6 @@
               "match_reason": "exact_lot_area_name",
               "verification_status": "FIRST_SOURCE_ONLY",
               "independent_source_confirmed": false
-            },
-            {
-              "provisional_record_hash": "85149bd0ac157584428fb1d2",
-              "contract_date": "2026-09-05",
-              "apartment_name": "성복역롯데캐슬파크나인",
-              "legal_dong": "성복동",
-              "jibun": "814",
-              "apartment_seq": "41465-477",
-              "area_m2": 84.91,
-              "floor": 18,
-              "record_kind": "rent",
-              "deposit_100m": 6.825,
-              "monthly_rent_10k_krw": 0,
-              "lease_type": "renewal",
-              "rent_category": "jeonse",
-              "matched_registered_area_m2": 84.91,
-              "match_reason": "exact_lot_area_name",
-              "verification_status": "FIRST_SOURCE_ONLY",
-              "independent_source_confirmed": false
-            },
-            {
-              "provisional_record_hash": "c899401de9e116124cabb501",
-              "contract_date": "2026-09-03",
-              "apartment_name": "성복역롯데캐슬파크나인",
-              "legal_dong": "성복동",
-              "jibun": "814",
-              "apartment_seq": "41465-477",
-              "area_m2": 84.91,
-              "floor": 8,
-              "record_kind": "rent",
-              "deposit_100m": 7.245,
-              "monthly_rent_10k_krw": 0,
-              "lease_type": "renewal",
-              "rent_category": "jeonse",
-              "matched_registered_area_m2": 84.91,
-              "match_reason": "exact_lot_area_name",
-              "verification_status": "FIRST_SOURCE_ONLY",
-              "independent_source_confirmed": false
-            }
-          ]
-        }
-      ],
-      "match_reasons": {
-        "exact_lot_area_name": 7
-      },
-      "provisional_total": 7
-    },
-    {
-      "complex_id": "bd-yangji2",
-      "registered_name": "양지마을2단지청구",
-      "region": "분당",
-      "neighborhood": "수내동",
-      "lot_address": "수내동 36",
-      "households_from_pending_registry": 768,
-      "static_information_verified": false,
-      "status": "NEEDS_INDEPENDENT_REVIEW",
-      "units": [
-        {
-          "registered_area_m2": 134.8,
-          "counts": {
-            "sales": 0,
-            "new_jeonse": 1,
-            "other_rent": 4,
-            "brokered_sales": 0,
-            "direct_sales": 0,
-            "cancelled_sales": 0,
-            "unknown_sale_method": 0,
-            "name_conflicts": 0
-          },
-          "sales": [],
-          "new_jeonse": [
-            {
-              "provisional_record_hash": "41a77fd0e5e32ada96c818ac",
-              "contract_date": "2026-09-11",
-              "apartment_name": "양지마을(2단지)(청구)",
-              "legal_dong": "수내동",
-              "jibun": "36",
-              "apartment_seq": "41135-72",
-              "area_m2": 134.8,
-              "floor": 1,
-              "record_kind": "rent",
-              "deposit_100m": 9.7,
-              "monthly_rent_10k_krw": 0,
-              "lease_type": "new",
-              "rent_category": "jeonse",
-              "matched_registered_area_m2": 134.8,
-              "match_reason": "exact_lot_area_name",
-              "verification_status": "FIRST_SOURCE_ONLY",
-              "independent_source_confirmed": false
-            }
-          ],
-          "other_rent": [
-            {
-              "provisional_record_hash": "8272bb4c3128015a75444a05",
-              "contract_date": "2026-10-15",
-              "apartment_name": "양지마을(2단지)(청구)",
-              "legal_dong": "수내동",
-              "jibun": "36",
-              "apartment_seq": "41135-72",
-              "area_m2": 134.8,
-              "floor": 15,
-              "record_kind": "rent",
-              "deposit_100m": 3.0,
-              "monthly_rent_10k_krw": 260,
-              "lease_type": "new",
-              "rent_category": "monthly_or_unknown",
-              "matched_registered_area_m2": 134.8,
-              "match_reason": "exact_lot_area_name",
-              "verification_status": "FIRST_SOURCE_ONLY",
-              "independent_source_confirmed": false
-            },
-            {
-              "provisional_record_hash": "b2fffcda49586d9000d0e17b",
-              "contract_date": "2026-09-22",
-              "apartment_name": "양지마을(2단지)(청구)",
-              "legal_dong": "수내동",
-              "jibun": "36",
-              "apartment_seq": "41135-72",
-              "area_m2": 134.8,
-              "floor": 1,
-              "record_kind": "rent",
-              "deposit_100m": 9.6,
-              "monthly_rent_10k_krw": 20,
-              "lease_type": "new",
-              "rent_category": "monthly_or_unknown",
-              "matched_registered_area_m2": 134.8,
-              "match_reason": "exact_lot_area_name",
-              "verification_status": "FIRST_SOURCE_ONLY",
-              "independent_source_confirmed": false
-            },
-            {
-              "provisional_record_hash": "de868dfa1fb848557cfb711a",
-              "contract_date": "2026-09-19",
-              "apartment_name": "양지마을(2단지)(청구)",
-              "legal_dong": "수내동",
-              "jibun": "36",
-              "apartment_seq": "41135-72",
-              "area_m2": 134.8,
-              "floor": 3,
-              "record_kind": "rent",
-              "deposit_100m": 11.8,
-              "monthly_rent_10k_krw": 0,
-              "lease_type": "renewal",
-              "rent_category": "jeonse",
-              "matched_registered_area_m2": 134.8,
-              "match_reason": "exact_lot_area_name",
-              "verification_status": "FIRST_SOURCE_ONLY",
-              "independent_source_confirmed": false
-            },
-            {
-              "provisional_record_hash": "6ca48b7885ce9d3171c36b2b",
-              "contract_date": "2026-09-02",
-              "apartment_name": "양지마을(2단지)(청구)",
-              "legal_dong": "수내동",
-              "jibun": "36",
-              "apartment_seq": "41135-72",
-              "area_m2": 134.8,
-              "floor": 4,
-              "record_kind": "rent",
-              "deposit_100m": 9.24,
-              "monthly_rent_10k_krw": 0,
-              "lease_type": "renewal",
-              "rent_category": "jeonse",
-              "matched_registered_area_m2": 134.8,
-              "match_reason": "exact_lot_area_name",
-              "verification_status": "FIRST_SOURCE_ONLY",
-              "independent_source_confirmed": false
             }
           ]
         }
@@ -3880,206 +3806,6 @@
         "exact_lot_area_name": 5
       },
       "provisional_total": 5
-    },
-    {
-      "complex_id": "se-hills",
-      "registered_name": "서초힐스",
-      "region": "서초",
-      "neighborhood": "우면동",
-      "lot_address": "우면동 773",
-      "households_from_pending_registry": 1082,
-      "static_information_verified": false,
-      "status": "NEEDS_INDEPENDENT_REVIEW",
-      "units": [
-        {
-          "registered_area_m2": 84.97,
-          "counts": {
-            "sales": 1,
-            "new_jeonse": 0,
-            "other_rent": 3,
-            "brokered_sales": 1,
-            "direct_sales": 0,
-            "cancelled_sales": 0,
-            "unknown_sale_method": 0,
-            "name_conflicts": 0
-          },
-          "sales": [
-            {
-              "provisional_record_hash": "8872841502f0aebaa67a2c55",
-              "contract_date": "2026-11-04",
-              "apartment_name": "서초힐스",
-              "legal_dong": "우면동",
-              "jibun": "773",
-              "apartment_seq": "11650-3821",
-              "area_m2": 84.97,
-              "floor": 10,
-              "record_kind": "sale",
-              "method": "brokered",
-              "cancelled": false,
-              "price_100m": 20.48,
-              "matched_registered_area_m2": 84.97,
-              "match_reason": "exact_lot_area_name",
-              "verification_status": "FIRST_SOURCE_ONLY",
-              "independent_source_confirmed": false
-            }
-          ],
-          "new_jeonse": [],
-          "other_rent": [
-            {
-              "provisional_record_hash": "d2152645291ea4c60dffa133",
-              "contract_date": "2026-10-31",
-              "apartment_name": "서초힐스",
-              "legal_dong": "우면동",
-              "jibun": "773",
-              "apartment_seq": "11650-3821",
-              "area_m2": 84.97,
-              "floor": 3,
-              "record_kind": "rent",
-              "deposit_100m": 3.4,
-              "monthly_rent_10k_krw": 200,
-              "lease_type": "renewal",
-              "rent_category": "monthly_or_unknown",
-              "matched_registered_area_m2": 84.97,
-              "match_reason": "exact_lot_area_name",
-              "verification_status": "FIRST_SOURCE_ONLY",
-              "independent_source_confirmed": false
-            },
-            {
-              "provisional_record_hash": "a502cd4518bfec7063b10cd6",
-              "contract_date": "2026-10-09",
-              "apartment_name": "서초힐스",
-              "legal_dong": "우면동",
-              "jibun": "773",
-              "apartment_seq": "11650-3821",
-              "area_m2": 84.97,
-              "floor": 18,
-              "record_kind": "rent",
-              "deposit_100m": 8.7,
-              "monthly_rent_10k_krw": 0,
-              "lease_type": "renewal",
-              "rent_category": "jeonse",
-              "matched_registered_area_m2": 84.97,
-              "match_reason": "exact_lot_area_name",
-              "verification_status": "FIRST_SOURCE_ONLY",
-              "independent_source_confirmed": false
-            },
-            {
-              "provisional_record_hash": "a602f128d951ba8275ec8b36",
-              "contract_date": "2026-09-08",
-              "apartment_name": "서초힐스",
-              "legal_dong": "우면동",
-              "jibun": "773",
-              "apartment_seq": "11650-3821",
-              "area_m2": 84.97,
-              "floor": 16,
-              "record_kind": "rent",
-              "deposit_100m": 9.0,
-              "monthly_rent_10k_krw": 20,
-              "lease_type": "new",
-              "rent_category": "monthly_or_unknown",
-              "matched_registered_area_m2": 84.97,
-              "match_reason": "exact_lot_area_name",
-              "verification_status": "FIRST_SOURCE_ONLY",
-              "independent_source_confirmed": false
-            }
-          ]
-        }
-      ],
-      "match_reasons": {
-        "exact_lot_area_name": 4
-      },
-      "provisional_total": 4
-    },
-    {
-      "complex_id": "bd-sibeom",
-      "registered_name": "시범우성",
-      "region": "분당",
-      "neighborhood": "서현동",
-      "lot_address": "서현동 96",
-      "households_from_pending_registry": 1874,
-      "static_information_verified": false,
-      "status": "NEEDS_INDEPENDENT_REVIEW",
-      "units": [
-        {
-          "registered_area_m2": 129.21,
-          "counts": {
-            "sales": 0,
-            "new_jeonse": 1,
-            "other_rent": 2,
-            "brokered_sales": 0,
-            "direct_sales": 0,
-            "cancelled_sales": 0,
-            "unknown_sale_method": 0,
-            "name_conflicts": 0
-          },
-          "sales": [],
-          "new_jeonse": [
-            {
-              "provisional_record_hash": "5b3870ebadad2bd07c8a9489",
-              "contract_date": "2026-09-03",
-              "apartment_name": "시범우성",
-              "legal_dong": "서현동",
-              "jibun": "96",
-              "apartment_seq": "41135-100",
-              "area_m2": 129.21,
-              "floor": 8,
-              "record_kind": "rent",
-              "deposit_100m": 8.9,
-              "monthly_rent_10k_krw": 0,
-              "lease_type": "new",
-              "rent_category": "jeonse",
-              "matched_registered_area_m2": 129.21,
-              "match_reason": "exact_lot_area_name",
-              "verification_status": "FIRST_SOURCE_ONLY",
-              "independent_source_confirmed": false
-            }
-          ],
-          "other_rent": [
-            {
-              "provisional_record_hash": "e9547f65e70fe9787be27ee3",
-              "contract_date": "2026-10-17",
-              "apartment_name": "시범우성",
-              "legal_dong": "서현동",
-              "jibun": "96",
-              "apartment_seq": "41135-100",
-              "area_m2": 129.21,
-              "floor": 3,
-              "record_kind": "rent",
-              "deposit_100m": 6.0,
-              "monthly_rent_10k_krw": 120,
-              "lease_type": "new",
-              "rent_category": "monthly_or_unknown",
-              "matched_registered_area_m2": 129.21,
-              "match_reason": "exact_lot_area_name",
-              "verification_status": "FIRST_SOURCE_ONLY",
-              "independent_source_confirmed": false
-            },
-            {
-              "provisional_record_hash": "e65e15662c21e69e467264f4",
-              "contract_date": "2026-09-01",
-              "apartment_name": "시범우성",
-              "legal_dong": "서현동",
-              "jibun": "96",
-              "apartment_seq": "41135-100",
-              "area_m2": 129.21,
-              "floor": 8,
-              "record_kind": "rent",
-              "deposit_100m": 0.8,
-              "monthly_rent_10k_krw": 310,
-              "lease_type": "new",
-              "rent_category": "monthly_or_unknown",
-              "matched_registered_area_m2": 129.21,
-              "match_reason": "exact_lot_area_name",
-              "verification_status": "FIRST_SOURCE_ONLY",
-              "independent_source_confirmed": false
-            }
-          ]
-        }
-      ],
-      "match_reasons": {
-        "exact_lot_area_name": 3
-      },
-      "provisional_total": 3
     },
     {
       "complex_id": "bd-parktown",
@@ -4094,16 +3820,34 @@
         {
           "registered_area_m2": 134.91,
           "counts": {
-            "sales": 1,
+            "sales": 2,
             "new_jeonse": 0,
             "other_rent": 1,
-            "brokered_sales": 1,
+            "brokered_sales": 2,
             "direct_sales": 0,
             "cancelled_sales": 0,
             "unknown_sale_method": 0,
             "name_conflicts": 0
           },
           "sales": [
+            {
+              "provisional_record_hash": "86ceff28322534175c79a8b9",
+              "contract_date": "2026-11-13",
+              "apartment_name": "파크타운(롯데)",
+              "legal_dong": "수내동",
+              "jibun": "55",
+              "apartment_seq": "41135-75",
+              "area_m2": 134.91,
+              "floor": 2,
+              "record_kind": "sale",
+              "method": "brokered",
+              "cancelled": false,
+              "price_100m": 24.1,
+              "matched_registered_area_m2": 134.91,
+              "match_reason": "exact_lot_area_name",
+              "verification_status": "FIRST_SOURCE_ONLY",
+              "independent_source_confirmed": false
+            },
             {
               "provisional_record_hash": "8c4c5c9c2956e9af7e76ff6d",
               "contract_date": "2026-10-08",
@@ -4126,20 +3870,91 @@
           "new_jeonse": [],
           "other_rent": [
             {
-              "provisional_record_hash": "f8b37ca5e618ddc488ca6c89",
-              "contract_date": "2026-09-22",
+              "provisional_record_hash": "5472b1606c4863a95f00318f",
+              "contract_date": "2026-11-21",
               "apartment_name": "파크타운(롯데)",
               "legal_dong": "수내동",
               "jibun": "55",
               "apartment_seq": "41135-75",
               "area_m2": 134.91,
-              "floor": 20,
+              "floor": 27,
               "record_kind": "rent",
-              "deposit_100m": 11.0,
-              "monthly_rent_10k_krw": 0,
+              "deposit_100m": 6.02,
+              "monthly_rent_10k_krw": 170,
               "lease_type": "renewal",
-              "rent_category": "jeonse",
+              "rent_category": "monthly_or_unknown",
               "matched_registered_area_m2": 134.91,
+              "match_reason": "exact_lot_area_name",
+              "verification_status": "FIRST_SOURCE_ONLY",
+              "independent_source_confirmed": false
+            }
+          ]
+        }
+      ],
+      "match_reasons": {
+        "exact_lot_area_name": 3
+      },
+      "provisional_total": 3
+    },
+    {
+      "complex_id": "bd-sibeom",
+      "registered_name": "시범우성",
+      "region": "분당",
+      "neighborhood": "서현동",
+      "lot_address": "서현동 96",
+      "households_from_pending_registry": 1874,
+      "static_information_verified": false,
+      "status": "NEEDS_INDEPENDENT_REVIEW",
+      "units": [
+        {
+          "registered_area_m2": 129.21,
+          "counts": {
+            "sales": 0,
+            "new_jeonse": 0,
+            "other_rent": 2,
+            "brokered_sales": 0,
+            "direct_sales": 0,
+            "cancelled_sales": 0,
+            "unknown_sale_method": 0,
+            "name_conflicts": 0
+          },
+          "sales": [],
+          "new_jeonse": [],
+          "other_rent": [
+            {
+              "provisional_record_hash": "4e03bc5afb11e7e25fb86f7f",
+              "contract_date": "2026-11-21",
+              "apartment_name": "시범우성",
+              "legal_dong": "서현동",
+              "jibun": "96",
+              "apartment_seq": "41135-100",
+              "area_m2": 129.21,
+              "floor": 4,
+              "record_kind": "rent",
+              "deposit_100m": 4.5,
+              "monthly_rent_10k_krw": 180,
+              "lease_type": "new",
+              "rent_category": "monthly_or_unknown",
+              "matched_registered_area_m2": 129.21,
+              "match_reason": "exact_lot_area_name",
+              "verification_status": "FIRST_SOURCE_ONLY",
+              "independent_source_confirmed": false
+            },
+            {
+              "provisional_record_hash": "e9547f65e70fe9787be27ee3",
+              "contract_date": "2026-10-17",
+              "apartment_name": "시범우성",
+              "legal_dong": "서현동",
+              "jibun": "96",
+              "apartment_seq": "41135-100",
+              "area_m2": 129.21,
+              "floor": 3,
+              "record_kind": "rent",
+              "deposit_100m": 6.0,
+              "monthly_rent_10k_krw": 120,
+              "lease_type": "new",
+              "rent_category": "monthly_or_unknown",
+              "matched_registered_area_m2": 129.21,
               "match_reason": "exact_lot_area_name",
               "verification_status": "FIRST_SOURCE_ONLY",
               "independent_source_confirmed": false
@@ -4151,57 +3966,6 @@
         "exact_lot_area_name": 2
       },
       "provisional_total": 2
-    },
-    {
-      "complex_id": "bd-doosan",
-      "registered_name": "두산위브트레지움",
-      "region": "분당",
-      "neighborhood": "금곡동",
-      "lot_address": "금곡동 192",
-      "households_from_pending_registry": 656,
-      "static_information_verified": false,
-      "status": "NEEDS_INDEPENDENT_REVIEW",
-      "units": [
-        {
-          "registered_area_m2": 120.14,
-          "counts": {
-            "sales": 1,
-            "new_jeonse": 0,
-            "other_rent": 0,
-            "brokered_sales": 1,
-            "direct_sales": 0,
-            "cancelled_sales": 0,
-            "unknown_sale_method": 0,
-            "name_conflicts": 0
-          },
-          "sales": [
-            {
-              "provisional_record_hash": "2ddb7a0e24b62d77234b39ad",
-              "contract_date": "2026-09-12",
-              "apartment_name": "두산위브트레지움",
-              "legal_dong": "금곡동",
-              "jibun": "192",
-              "apartment_seq": "41135-235",
-              "area_m2": 120.14,
-              "floor": 10,
-              "record_kind": "sale",
-              "method": "brokered",
-              "cancelled": false,
-              "price_100m": 19.0,
-              "matched_registered_area_m2": 120.14,
-              "match_reason": "exact_lot_area_name",
-              "verification_status": "FIRST_SOURCE_ONLY",
-              "independent_source_confirmed": false
-            }
-          ],
-          "new_jeonse": [],
-          "other_rent": []
-        }
-      ],
-      "match_reasons": {
-        "exact_lot_area_name": 1
-      },
-      "provisional_total": 1
     },
     {
       "complex_id": "bd-cheongsol",
@@ -4217,7 +3981,7 @@
           "registered_area_m2": 129.45,
           "counts": {
             "sales": 1,
-            "new_jeonse": 0,
+            "new_jeonse": 1,
             "other_rent": 0,
             "brokered_sales": 1,
             "direct_sales": 0,
@@ -4245,8 +4009,80 @@
               "independent_source_confirmed": false
             }
           ],
-          "new_jeonse": [],
+          "new_jeonse": [
+            {
+              "provisional_record_hash": "d992a14e19ba07862d20a62e",
+              "contract_date": "2026-11-27",
+              "apartment_name": "청솔마을(대원)",
+              "legal_dong": "금곡동",
+              "jibun": "141",
+              "apartment_seq": "41135-152",
+              "area_m2": 129.45,
+              "floor": 4,
+              "record_kind": "rent",
+              "deposit_100m": 10.5,
+              "monthly_rent_10k_krw": 0,
+              "lease_type": "new",
+              "rent_category": "jeonse",
+              "matched_registered_area_m2": 129.45,
+              "match_reason": "exact_lot_area_name",
+              "verification_status": "FIRST_SOURCE_ONLY",
+              "independent_source_confirmed": false
+            }
+          ],
           "other_rent": []
+        }
+      ],
+      "match_reasons": {
+        "exact_lot_area_name": 2
+      },
+      "provisional_total": 2
+    },
+    {
+      "complex_id": "bd-yangji2",
+      "registered_name": "양지마을2단지청구",
+      "region": "분당",
+      "neighborhood": "수내동",
+      "lot_address": "수내동 36",
+      "households_from_pending_registry": 768,
+      "static_information_verified": false,
+      "status": "NEEDS_INDEPENDENT_REVIEW",
+      "units": [
+        {
+          "registered_area_m2": 134.8,
+          "counts": {
+            "sales": 0,
+            "new_jeonse": 0,
+            "other_rent": 1,
+            "brokered_sales": 0,
+            "direct_sales": 0,
+            "cancelled_sales": 0,
+            "unknown_sale_method": 0,
+            "name_conflicts": 0
+          },
+          "sales": [],
+          "new_jeonse": [],
+          "other_rent": [
+            {
+              "provisional_record_hash": "8272bb4c3128015a75444a05",
+              "contract_date": "2026-10-15",
+              "apartment_name": "양지마을(2단지)(청구)",
+              "legal_dong": "수내동",
+              "jibun": "36",
+              "apartment_seq": "41135-72",
+              "area_m2": 134.8,
+              "floor": 15,
+              "record_kind": "rent",
+              "deposit_100m": 3.0,
+              "monthly_rent_10k_krw": 260,
+              "lease_type": "new",
+              "rent_category": "monthly_or_unknown",
+              "matched_registered_area_m2": 134.8,
+              "match_reason": "exact_lot_area_name",
+              "verification_status": "FIRST_SOURCE_ONLY",
+              "independent_source_confirmed": false
+            }
+          ]
         }
       ],
       "match_reasons": {
