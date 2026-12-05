@@ -33,3 +33,4 @@ jobs:
           node --check explore.js
           node --check matches.js
           node --check primary.js
+          node scripts/test_family.cjs

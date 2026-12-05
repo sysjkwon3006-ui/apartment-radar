@@ -66,33 +66,29 @@
         </fieldset>
       </div>
       <div class="sort-row">
-        <div class="filter-field"><label for="sort-filter">현재 가능한 비교 정렬</label>
-          <select id="sort-filter"><option value="sample">동일 타입 중개거래 표본 많은 순</option><option value="recent">가장 최근 중개거래 순</option><option value="cheapest">중개거래 중앙값 낮은 순 (1차)</option></select>
+        <div class="filter-field"><label for="sort-filter">후보 정렬 기준</label>
+          <select id="sort-filter"><option value="asset">급지·장기 자산가치 점수순</option><option value="value">가격 매력도 점수순</option><option value="living">실거주 편의성 점수순</option><option value="sample">동일 타입 중개거래 표본 많은 순</option><option value="recent">가장 최근 중개거래 순</option><option value="cheapest">중개거래 중앙값 낮은 순 (1차)</option></select>
         </div>
         <p id="filter-summary" class="subtext">지역·매수가·전용면적을 선택하면 아래 비교 결과가 바뀝니다.</p>
       </div>
     </section>
-    <section class="result-section" id="methodology-section">
-      <div class="section-top"><div><h2>우리 가족의 아파트 평가 기준</h2><p class="subtext">항목을 열면 세부 기준과 배점을 볼 수 있습니다. 단지별 점수는 자료 검증 후 표시합니다.</p></div></div>
-      <div class="method-grid">
-        <details><summary>급지·장기 자산가치</summary><p>핵심 생활권/대중교통 접근 30%, 정비사업 추진 단계와 분담금 위험 25%, 학군·일자리·수요 기반 20%, 공급 희소성 15%, 주택 품질·관리 10%.</p></details>
-        <details><summary>가격 매력도</summary><p>동일 급지·면적의 유사 단지 대비 가격 40%, 전세가율·자본 부담 20%, 실제 거래가격 흐름 20%, 거래 표본 및 유동성 20%.</p></details>
-
-        <details><summary>실거주 편의성</summary><p>병원·상권·일상시설 30%, 역/버스·도보 경사 25%, 공원·소음·채광 등 쾌적성 25%, 커뮤니티·관리 및 유지비 20%.</p></details>
-      </div>
-      <p class="subtext">현재 잠정 후보는 선택한 정렬 기준에 따라 표시됩니다.</p>
-    </section>
-    <section class="result-section" id="discovery-section">
-      <div class="section-top"><div><div class="eyebrow">EXPANDED SEARCH · PUBLIC DATA</div><h2>선택한 구의 추가 아파트 발견</h2><p class="subtext">등록된 18개 관심단지 밖에서도 실거래 신고가 있는 단지를 검색해. 다만 <strong>500세대 이상 여부·독립 2차 검증이 안 된 후보</strong>라 확정 TOP5와 분리해.</p></div><span id="discovery-count" class="pill muted">데이터 확인 중</span></div>
-      <div id="discovery-results"><div class="empty">지역 확장 신고자료를 불러오는 중…</div></div>
-      <p id="discovery-status" class="subtext"></p>
-    </section>
     <section class="result-section" id="trial-section">
-      <div class="section-top"><div><div class="eyebrow">LIVE RESEARCH · MOLIT FIRST SOURCE ONLY</div><h2>500세대 이상 등록 후보 · 잠정 비교</h2><p class="subtext">국토부 신고·같은 타입 중개거래 3건 이상을 기준으로 한 표본순 탐색 목록이야. <strong>장기 자산가치 순위나 2중 검증 완료 추천이 아님.</strong></p></div><span id="preview-count" class="pill warning">로딩 중</span></div>
+      <div class="section-top"><div><div class="eyebrow">LIVE RESEARCH · MOLIT FIRST SOURCE ONLY</div><h2>우리 가족의 조건에 맞는 후보</h2><p class="subtext">등록 500세대 이상, 동일 타입 중개매매 3건 이상인 단지 중 선택한 기준 상위 5곳입니다. 점수는 100점 만점이며 독립 거래 검증은 별도입니다.</p></div><span id="preview-count" class="pill warning">로딩 중</span></div>
       <div class="trial-alert"><strong>잠정 자료와 확정 추천을 분리했어.</strong> 단지명·법정동·지번·면적 일치, 중개 여부만 1차 확인한 신고가격이야. 독립 서비스 건별 대조, 전세 신규계약 재검증, 재건축·적정가격 평가를 마치기 전이므로 투자 결론으로 사용하지 마.</div>
       <div id="preview-top" aria-live="polite"><div class="empty">잠정 실거래 불러오는 중…</div></div>
       <p id="preview-source-date" class="subtext"></p>
     </section>
+    <section id="methodology-section" class="result-section">
+      <h2>점수를 읽는 법</h2>
+      <div class="method-grid">
+        <details><summary>급지·장기 자산가치</summary><p>같은 구·전용면적 ±10% 비교 지번에서 ㎡당 가격의 백분위에 60점, 최근 24개월 중 중개매매가 있었던 달의 비율에 40점을 배분합니다. 관측된 가격 수준과 거래 지속성을 요약한 잠정 지표입니다. 미래 수익률이나 정비사업성은 평가하지 않습니다.</p></details>
+        <details><summary>가격 매력도</summary><p>같은 구·유사 면적에서 ㎡당 가격이 낮을수록 높습니다. 100에서 가격 백분위를 뺍니다. 후보 가격은 최근 12개월 중 최신 중개매매 최대 5건의 중앙값입니다. 비교군은 최근 3개월의 거래를 지번별로 묶으며, 해당 단지를 제외한 5개 지번 이상이 필요합니다. 층·연식 차이는 보정하지 않았습니다.</p></details>
+        <details><summary>실거주 편의성</summary><p>가족이 쓸 전용공간과 주차 여건을 각각 50점으로 비교합니다. 전용 135㎡, 세대당 주차 2대에서 각 항목이 만점에 도달합니다. 학교·병원·대중교통 접근성은 이 점수에 포함되지 않습니다. KB 단지 지번·세대수가 등록 정보와 일치할 때 산출합니다.</p></details>
+      </div>
+      <details><summary>독립 2차 검증은 어떻게 하나요?</summary><p>먼저 지번·단지 범위·세대수·전용 타입을 확인합니다. 같은 타입의 정상 중개 매매와 신규 순수 전세를 각각 3건 이상 골라, 계약일·층·전용면적·금액을 독립적으로 작성된 계약 증빙과 건별 대조합니다. 공개 원장에는 개인정보 없는 증빙 식별자와 원천만 기록합니다. 국토부 신고를 다시 보여주는 포털은 같은 원천으로 셉니다. 증빙 누락이나 불일치가 있으면 검증 완료 목록에서 제외합니다.</p></details>
+    </section>
+
+
     <section class="result-section">
       <div class="section-top"><div><div class="eyebrow">MORE OPTIONS</div><h2>표본 부족 · 추가 조사 후보</h2><p class="subtext">예산에 해당하는 매매가 1~2건뿐이거나 매매 신고가 없는 단지야. 순위를 부여하지 않아.</p></div><span class="pill muted" id="preview-lower-count">—</span></div>
       <div id="preview-lower"></div>
@@ -113,12 +109,20 @@
       <div class="section-top"><div><div class="eyebrow">COMPLEX DETAIL</div><h2 id="detail-title">단지 상세</h2></div><button id="close-detail" type="button" class="secondary-button">닫기</button></div>
       <div id="detail-content"></div>
     </section>
+        <section class="result-section" id="discovery-section">
+      <div class="section-top"><div><div class="eyebrow">EXPANDED SEARCH · PUBLIC DATA</div><h2>선택한 구의 추가 아파트 발견</h2><p class="subtext">등록된 18개 관심단지 밖에서도 실거래 신고가 있는 단지를 검색해. 다만 <strong>500세대 이상 여부·독립 2차 검증이 안 된 후보</strong>라 확정 TOP5와 분리해.</p></div><span id="discovery-count" class="pill muted">데이터 확인 중</span></div>
+      <div id="discovery-results"><div class="empty">지역 확장 신고자료를 불러오는 중…</div></div>
+      <p id="discovery-status" class="subtext"></p>
+    </section>
     <section class="guidelines">
       <div class="section-top"><div><div class="eyebrow">DATA POLICY</div><h2>데이터 검증 원칙</h2></div></div>
       <div class="rule-grid"><div><strong>01 · 단지 식별</strong><p>도로명·지번·단지 ID·전용면적 타입 대조. 총 500세대 이상.</p></div><div><strong>02 · 2중 확인</strong><p>공공 실거래 기반 정보와 독립 출처의 계약일·층·가격을 대조.</p></div><div><strong>03 · 거래 필터</strong><p>직거래·해제·확인 부족 거래는 정상거래 범위에서 제외.</p></div><div><strong>04 · 24개월 추세</strong><p>검증된 월별 중앙값/실제 거래점만 표시. 공백을 임의로 채우지 않음.</p></div></div>
     </section>
   </main>
   <footer class="footer"><div class="wrap"><strong>Apartment Radar</strong><p>공개 검증 자료 기반 참고용 대시보드. 투자 권유나 확정 시세를 의미하지 않습니다.</p><p>원자료 신고·정정 지연과 비교 타입의 차이를 확인하세요.</p></div></footer>
+  <script src="./review.js" defer></script>
+  <script src="./review.js" defer></script>
+  <script src="./family-scores.js" defer></script>
   <script src="./dashboard.js" defer></script>
 </body>
 </html>

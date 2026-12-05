@@ -1,0 +1,128 @@
+{
+  "gw-bellarte": {
+    "lot": "갈현동 824",
+    "households": 504,
+    "parking": 1.71,
+    "url": "https://kbland.kr/se/c/50172",
+    "checked": "2026-12-06"
+  },
+  "gw-central": {
+    "lot": "부림동 96",
+    "households": 1317,
+    "parking": 1.54,
+    "url": "https://kbland.kr/se/c/40395",
+    "checked": "2026-12-06"
+  },
+  "gw-raemian": {
+    "lot": "원문동 4",
+    "households": 2899,
+    "parking": 1.75,
+    "url": "https://kbland.kr/se/c/15555",
+    "checked": "2026-12-06"
+  },
+  "gw-prugio": {
+    "lot": "중앙동 101",
+    "households": 1571,
+    "parking": 1.77,
+    "url": "https://kbland.kr/se/c/46375",
+    "checked": "2026-12-06"
+  },
+  "bd-yangji2": {
+    "lot": "수내동 36",
+    "households": 896,
+    "parking": 1.39,
+    "url": "https://kbland.kr/se/c/4591",
+    "checked": "2026-12-06"
+  },
+  "bd-yangji1": {
+    "lot": "수내동 34",
+    "households": 1490,
+    "parking": 1.34,
+    "url": "https://kbland.kr/se/c/4592",
+    "checked": "2026-12-06"
+  },
+  "bd-parktown": {
+    "lot": "수내동 55",
+    "households": 842,
+    "parking": 2,
+    "url": "https://kbland.kr/se/c/4636",
+    "checked": "2026-12-06"
+  },
+  "bd-sibeom": {
+    "lot": "서현동 96",
+    "households": 1874,
+    "parking": 1.05,
+    "url": "https://kbland.kr/se/c/4599",
+    "checked": "2026-12-06"
+  },
+  "bd-sangrok": {
+    "lot": "정자동 121",
+    "households": 1762,
+    "parking": 1.16,
+    "url": "https://kbland.kr/se/c/4639",
+    "checked": "2026-12-06"
+  },
+  "bd-parkview": {
+    "lot": "정자동 6",
+    "households": 1829,
+    "parking": 1.65,
+    "url": "https://kbland.kr/se/c/12634",
+    "checked": "2026-12-06"
+  },
+  "bd-cheongsol": {
+    "lot": "금곡동 141",
+    "households": 820,
+    "parking": 1.45,
+    "url": "https://kbland.kr/se/c/4645",
+    "checked": "2026-12-06"
+  },
+  "bd-doosan": {
+    "lot": "금곡동 192",
+    "households": 656,
+    "parking": 1.7,
+    "url": "https://kbland.kr/se/c/12319",
+    "checked": "2026-12-06"
+  },
+  "su-clasiel": {
+    "lot": "성복동 819",
+    "households": 1094,
+    "parking": 1.41,
+    "url": "https://kbland.kr/se/c/42205",
+    "checked": "2026-12-06"
+  },
+  "su-gold": {
+    "lot": "성복동 789",
+    "households": 2356,
+    "parking": 1.19,
+    "url": "https://kbland.kr/se/c/32204",
+    "checked": "2026-12-06"
+  },
+  "su-parknine": {
+    "lot": "성복동 814",
+    "households": 534,
+    "parking": 1.35,
+    "url": "https://kbland.kr/se/c/40644",
+    "checked": "2026-12-06"
+  },
+  "se-hills": {
+    "lot": "우면동 773",
+    "households": 1082,
+    "parking": 1.17,
+    "url": "https://kbland.kr/se/c/24933",
+    "checked": "2026-12-06"
+  },
+  "se-nature": {
+    "lot": "우면동 717",
+    "households": 1251,
+    "parking": 1.13,
+    "url": "https://kbland.kr/se/c/26688",
+    "checked": "2026-12-06"
+  },
+  "gd-beneruce": {
+    "lot": "상일동 514",
+    "households": 1859,
+    "parking": 1.34,
+    "url": "https://kbland.kr/se/c/37606",
+    "checked": "2026-12-06"
+  }
+}

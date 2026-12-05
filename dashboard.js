@@ -4,19 +4,18 @@ Apartment Radar dashboard v0.5
 - Seoul 25 districts and configured Gyeonggi cities by official LAWD_CD.
 - Two independent min/max price and area slider pairs.
 - Source review boundary: provisional public filings are NOT independently verified.
-- Three evaluation criteria have NO scores until evidenced.
+- Preliminary scores are computed from observed inputs.
 */
 (()=>{
 const $=id=>document.getElementById(id);
-const S={registry:[],regions:[],meta:{},matches:null,history:null,discovery:null};
+const S={registry:[],regions:[],meta:{},matches:null,history:null,discovery:null,facts:{}};
 const ESC=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const meanMed=a=>{const s=a.slice().sort((x,y)=>x-y);if(!s.length)return null;const m=s.length>>1;return s.length%2?s[m]:Math.round((s[m-1]+s[m])*5000)/10000;};
 const won=v=>Number.isFinite(v)?v.toLocaleString("ko-KR",{maximumFractionDigits:2})+"억":"검증 필요";
 const range=a=>a.length?won(Math.min(...a))+" ~ "+won(Math.max(...a)):"표본 부족";
 const regionMapping={"과천":"41290","분당":"41135","판교":"41135","수지":"41465","서초":"11650","강동":"11740","광교":"41117","동탄":"41597","강남":"11680","송파":"11710"};
 const unitOK=(area,f)=>area>=f.areaMin&&area<=f.areaMax;
-const availableEvidence=a=>Array.isArray(a)&&new Set(a.filter(x=>x&&x.organization&&x.url).map(x=>x.organization)).size>=2;
-const approved=c=>c.verification?.status==="verified"&&c.households>=500&&availableEvidence(c.static_sources)&&availableEvidence(c.sales_sources)&&availableEvidence(c.lease_sources)&&c.verification.checked_at&&(c.sales||[]).filter(x=>x.verified===true&&x.type==="brokered"&&!x.cancelled).length>=3&&(c.leases||[]).filter(x=>x.verified===true&&x.type==="new"&&!x.cancelled).length>=3;
+const approved=c=>ApartmentReview.approvedTypes(c).length>0;
 function filters(){return {province:$("province-filter").value,code:$("district-filter").value,priceMin:+$("price-min").value,priceMax:+$("price-max").value,areaMin:+$("area-min").value,areaMax:+$("area-max").value,sort:$("sort-filter").value};}
 function provinceOK(region,province){return province==="seoul-south"?region.group==="서울 한강 이남":province==="seoul"?region.code.startsWith("11"):region.code.startsWith("41");}
 function regionOK(code,f){if(f.code!=="all")return code===f.code;const region=S.regions.find(r=>r.code===code);return !!region&&provinceOK(region,f.province);}
@@ -77,8 +76,16 @@ function candidateUnits(){
  }
  return results;
 }
+function evaluate(x){
+ return FamilyScores.evaluate(x,S.discovery?.entries||[],S.history?.months||[],S.facts[x.id]);
+}
+function scoreRows(x,detail=false){
+ const scores=x.scores||evaluate(x);
+ return '<dl class="family-scores">'+Object.entries(scores).map(([key,s])=>'<div><dt>'+FamilyScores.labels[key]+'</dt><dd><strong>'+(s.points===null?'산출 보류':s.points+'점')+'</strong>'+(detail?'<small>'+ESC(s.reason)+'</small>':'')+'</dd></div>').join("")+'</dl>';
+}
 function sortCandidates(rows,how){
  return rows.sort((a,b)=>{
+  if(Object.hasOwn(FamilyScores.labels,how))return (b.scores[how].points??-1)-(a.scores[how].points??-1)||b.date.localeCompare(a.date)||a.id.localeCompare(b.id)||a.area-b.area;
   if(how==="recent")return (b.date||"").localeCompare(a.date||"")||b.sales.length-a.sales.length;
   if(how==="cheapest")return (a.median??Infinity)-(b.median??Infinity)||b.sales.length-a.sales.length;
   return b.sales.length-a.sales.length||(b.date||"").localeCompare(a.date||"");
@@ -90,35 +97,41 @@ function candidateCard(x,num,full){
  '<div class="card-head"><span class="pill warning">'+(full?"국토부 1차 참고":"실거래 표본 부족")+'</span><small>'+(full?"비교 "+num:"순위 없음")+'</small></div>'+
  '<h3>'+ESC(x.complex.name)+' <span class="trial-area">'+ESC(x.area)+'㎡</span></h3>'+
  '<p>'+ESC(x.complex.neighborhood||"")+" · "+ESC(x.complex.households)+'세대 (정적정보 재검증 대기)</p>'+
+ (full?scoreRows(x):'')+
  '<div class="trial-price">'+range(x.sales.map(t=>t.price_100m))+'</div>'+
  '<p>중개 신고 '+x.sales.length+'건'+(x.date?" · 최신 "+ESC(x.date):"")+'</p>'+
  '<p>신규 전세 '+x.leases.length+'건 · '+(ratio!==null?"참고 전세가율 "+ratio.toFixed(1)+"%":"전세가율 미산정")+'</p>'+
- '<div class="card-foot"><small>독립 2차 확인 전</small><button type="button" class="text-btn" data-candidate="'+ESC(x.id)+'" data-unit="'+ESC(x.area)+'">거래내역 보기 →</button></div></article>';
+ '<div class="card-foot"><small>독립 2차 확인 전</small><button type="button" class="text-btn" data-candidate="'+ESC(x.id)+'" data-unit="'+ESC(x.area)+'">점수 근거·거래 보기 →</button></div></article>';
 }
 function approvedCard(c){
- return '<article class="complex-card"><span class="pill">검증 완료</span><h3>'+ESC(c.name)+'</h3><p>'+ESC(c.address||"")+'</p><div class="meta"><span>'+ESC(c.households)+'세대</span><span>승인일 '+ESC(c.verification.checked_at)+'</span></div><div class="card-foot"><small>건별 독립 확인 완료</small><button class="text-btn" data-approved="'+ESC(c.id)+'">상세 보기 →</button></div></article>';
+ return '<article class="complex-card"><span class="pill">검증 완료</span><h3>'+ESC(c.name)+'</h3><p>'+ESC(c.address||"")+'</p><div class="meta"><span>'+ESC(c.households)+'세대</span><span>승인일 '+ESC(c.verification.checked_at)+'</span></div><div class="card-foot"><small>건별 독립 확인 완료</small><button class="text-btn" data-reviewed="'+ESC(c.id)+'">상세 보기 →</button></div></article>';
 }
 function renderVerified(f){
- const list=S.registry.filter(c=>{
-  if(!approved(c)||!regionOK(registryCode(c),f))return false;
-  const units=(c.types||[]).filter(t=>t.status==="verified"&&unitOK(t.area_m2,f));
-  if(!units.length)return false;
-  const s=(c.sales||[]).filter(t=>t.verified===true&&t.type==="brokered"&&!t.cancelled).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5).map(t=>t.price_100m);
-  return s.length>=3&&meanMed(s)>=f.priceMin&&meanMed(s)<=f.priceMax&&Math.max(...s)<=f.priceMax;
- });
+ const list=[];
+ for (const c of S.registry) {
+  if (!regionOK(registryCode(c),f)) continue;
+  const eligible=ApartmentReview.approvedTypes(c).filter(t=>{
+   const prices=t.sales.slice(0,5).map(s=>s.price_100m);
+   return unitOK(t.area,f)&&meanMed(prices)>=f.priceMin&&Math.max(...prices)<=f.priceMax;
+  });
+  if (eligible.length) list.push(c);
+ }
  $("top-count").textContent=Math.min(list.length,5);
  $("top-title").textContent=currentRegionLabel(f)+" · 교차검증 완료 단지";
  $("top-results").innerHTML=list.length?'<div class="cards">'+list.slice(0,5).map(approvedCard).join("")+'</div>':'<div class="empty"><strong>이 조건에서 독립 2차 검증 완료 단지가 아직 없어.</strong><p>아래 국토부 1차 비교와 지역 확장 후보를 참고하되, 확정 추천으로 해석하지 말아줘.</p></div>';
 }
 function renderCandidates(f){
  const all=candidateUnits().filter(x=>regionOK(x.region,f)&&unitOK(x.area,f));
+ all.forEach(x=>{x.scores=evaluate(x);});
  const priceOK=x=>x.median!==null&&x.median>=f.priceMin&&x.median<=f.priceMax&&x.sales.every(s=>s.price_100m<=f.priceMax);
  const best=sortCandidates(all.filter(x=>x.sales.length>=3&&priceOK(x)),f.sort);
  const low=sortCandidates(all.filter(x=>x.sales.length>0&&x.sales.length<3&&priceOK(x)),f.sort);
  const missing=all.filter(x=>!x.sales.length);
- const n=best.slice(0,5);
+ const ranked=best.filter(x=>!Object.hasOwn(FamilyScores.labels,f.sort)||x.scores[f.sort].points!==null);
+ const seen=new Set();
+ const n=ranked.filter(x=>!seen.has(x.id)&&seen.add(x.id)).slice(0,5);
  $("preview-count").textContent=n.length+"개";
- $("preview-top").innerHTML=n.length?'<div class="cards">'+n.map((x,i)=>candidateCard(x,i+1,true)).join("")+'</div>':'<div class="empty"><strong>이 범위에 중개거래 3건 이상인 1차 후보가 없어.</strong><p>다른 가격이나 면적 범위를 선택하거나 표본 부족 목록을 살펴봐줘.</p></div>';
+ $("preview-top").innerHTML=n.length?'<div class="cards">'+n.map((x,i)=>candidateCard(x,i+1,true)).join("")+'</div>':'<div class="empty"><strong>선택한 기준과 조건을 충족하는 후보가 없습니다.</strong><p>정렬 기준이나 예산·면적을 변경해 보세요.</p></div>';
  $("preview-lower-count").textContent=(low.length+missing.length)+"개";
  const lesser=[...low.slice(0,8),...missing.slice(0,8)];
  $("preview-lower").innerHTML=lesser.length?'<div class="cards">'+lesser.map(x=>candidateCard(x,"",false)).join("")+'</div>':'<div class="empty">추가 조사 후보가 아직 없습니다.</div>';
@@ -185,7 +198,7 @@ function trialDetail(id,area){
  '<div class="detail-box"><h3>매매 계약일·층·가격</h3>'+table(sales,"price_100m")+'</div>'+
  '<div class="detail-box"><h3>신규 전세 계약일·층·가격</h3>'+table(leases,"deposit_100m")+'</div>'+
  '<div class="detail-box"><h3>24개월 공공 신고 추세</h3>'+chart(hist)+'<p class="subtext">'+(x.history?"24개월 수집 원장 기반, 독립 대조 전.":"최근 3개월 신고만 확보. 24개월 복원 전.")+" 월별 중앙값은 자료가 있는 달만 표시했어.</p></div>"+
- '<div class="detail-box"><h3>우리 가족의 아파트 평가 기준</h3><dl><dt>급지·장기 자산가치</dt><dd>미산정</dd><dt>가격 매력도</dt><dd>미산정</dd><dt>실거주 편의성</dt><dd>미산정</dd></dl></div></div>';
+ '<div class="detail-box"><h3>세 가지 점수의 근거</h3>'+scoreRows(x,true)+'<p><a href="https://rt.molit.go.kr/">국토부 실거래가 공개시스템</a></p>'+(S.facts[id]?'<p><a href="'+ESC(S.facts[id].url)+'">KB부동산 단지 정보</a> · '+ESC(S.facts[id].checked)+' 확인 · '+ESC(S.facts[id].households)+'세대</p>':'')+'</div></div>';
  $("trial-detail").hidden=false;$("trial-detail").scrollIntoView({behavior:"smooth",block:"start"});
 }
 function applyPreset(key){
@@ -197,7 +210,7 @@ function applyPreset(key){
 function reset(){
  $("province-filter").value="gyeonggi";setDistricts(false);$("district-filter").value="41135";
  [["price",20,30],["area",100,135]].forEach(([type,a,b])=>{$(type+"-min").value=a;$(type+"-max").value=b;syncSlider(type);});
- $("sort-filter").value="sample";render();
+ $("sort-filter").value="asset";render();
 }
 function setup(){
  $("province-filter").addEventListener("change",()=>{setDistricts(false);render();});
@@ -207,6 +220,14 @@ function setup(){
  $("reset-btn").addEventListener("click",reset);
  $("close-detail").addEventListener("click",()=>$("detail").hidden=true);
  document.addEventListener("click",e=>{
+  const reviewed=e.target.closest("[data-reviewed]");
+  if(reviewed){
+   const c=S.registry.find(c=>c.id===reviewed.dataset.reviewed);
+   const types=ApartmentReview.approvedTypes(c).filter(t=>unitOK(t.area,filters()));
+   $("detail").hidden=false;$("detail-title").textContent=c.name+" · 독립 검증 원장";
+   $("detail-content").innerHTML=types.map(t=>'<h3>'+ESC(t.area)+'㎡ · 중개매매</h3>'+table(t.sales,"price_100m")+'<h3>신규 전세</h3>'+table(t.leases,"price_100m")).join("");
+   $("detail").scrollIntoView({behavior:"smooth"});
+  }
   const preset=e.target.closest("[data-preset]");if(preset)applyPreset(preset.dataset.preset);
   const el=e.target.closest("[data-candidate]");if(el)trialDetail(el.dataset.candidate,el.dataset.unit);
   if(e.target.closest("#trial-close"))$("trial-detail").hidden=true;
@@ -218,11 +239,11 @@ async function fetchJSON(path,optional=false){
 }
 async function start(){
  setup();
- const [region,registry,meta,matches,history,discovery]=await Promise.all([
+ const [region,registry,meta,matches,history,discovery,facts]=await Promise.all([
   fetchJSON("./data/regions.json"),fetchJSON("./data/complexes.json"),fetchJSON("./data/site-meta.json"),
-  fetchJSON("./data/matches/latest.json",true),fetchJSON("./data/history/latest.json",true),fetchJSON("./data/discovery/summary.json",true)
+  fetchJSON("./data/matches/latest.json",true),fetchJSON("./data/history/latest.json",true),fetchJSON("./data/discovery/summary.json",true),fetchJSON("./data/family-facts.json")
  ]);
- S.regions=region.regions;S.registry=registry.complexes;S.meta=meta;S.matches=matches;S.history=history;S.discovery=discovery;
+ S.regions=region.regions;S.registry=registry.complexes;S.meta=meta;S.matches=matches;S.history=history;S.discovery=discovery;S.facts=facts;
  reset();
 }
 start().catch(e=>{console.error(e);$("status-text").textContent="데이터 로드 실패. GitHub 파일·배포를 확인하세요.";$("preview-top").innerHTML='<div class="empty">데이터 로드 오류. 새로고침 후 재시도해줘.</div>';});

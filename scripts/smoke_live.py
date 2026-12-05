@@ -36,6 +36,10 @@ def check():
     assert "discovery/summary.json" in js, "lightweight discovery index not used"
     assert "S.history" in js, "history graph integration absent"
     assert js.strip() == (ROOT / "dashboard.js").read_text(encoding="utf-8").strip(), "deployed dashboard differs from checked commit"
+    for filename in ("family-scores.js", "review.js"):
+        assert filename in index
+        assert get("/" + filename).decode().strip() == (ROOT / filename).read_text(encoding="utf-8").strip()
+    assert json.loads(get("/data/family-facts.json")) == json.loads((ROOT / "data/family-facts.json").read_text(encoding="utf-8"))
     assert index.count('data-preset="') == 4, "four budget/area presets missing"
     assert 'value="seoul-south"' in index, "south-of-Han filter missing"
 
