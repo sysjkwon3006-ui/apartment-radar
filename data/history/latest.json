@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at_utc": "2026-12-04T23:51:16+00:00",
+  "generated_at_utc": "2026-12-05T00:48:01+00:00",
   "months": [
     "202612",
     "202611",
@@ -30,7 +30,7 @@
   "data_scope": "24-month MOLIT first-source historical filings for currently registered candidate complexes and listed unit subtypes",
   "verification_status": "primary_only",
   "independent_source_verified": false,
-  "api_calls": 318,
+  "api_calls": 331,
   "matched_records": 2520,
   "pending_name_conflicts_excluded": 0,
   "units": [
