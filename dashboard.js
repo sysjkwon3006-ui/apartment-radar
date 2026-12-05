@@ -44,6 +44,13 @@ function syncSlider(type,source){
 }
 function currentRegionLabel(f){if(f.code==="all")return f.province==="seoul"?"서울 전체":f.province==="seoul-south"?"서울 한강 이남":"경기 남부 전체";return S.regions.find(x=>x.code===f.code)?.name||f.code;}
 function saleT(t){return t.method==="brokered"&&!t.cancelled&&Number.isFinite(t.price_100m);}
+function distinctTransactions(rows){
+ const seen=new Set();
+ return rows.filter(t=>{
+  const key=JSON.stringify([t.contract_date||t.date,t.area_m2,t.floor,t.price_100m,t.deposit_100m,t.monthly_rent_10k_krw,t.method,t.cancelled,t.lease_type,t.rent_category]);
+  if(seen.has(key))return false;seen.add(key);return true;
+ });
+}
 function leaseT(t){return t.lease_type==="new"&&t.rent_category==="jeonse"&&Number.isFinite(t.deposit_100m);}
 function candidateUnits(){
  const byID=new Map();
@@ -62,8 +69,8 @@ function candidateUnits(){
    const h=S.history?.units?.find(t=>t.complex_id===id&&String(t.registered_area_m2)===key);
    const rows=h?h.sales.filter(t=>saleT(t)&&t.date>=since).map(t=>({...t,contract_date:t.date})): (u.sales||[]).filter(t=>t.match_reason==="exact_lot_area_name"&&saleT(t));
    const rents=h?h.new_jeonse.filter(leaseT).map(t=>({...t,contract_date:t.date})):(u.new_jeonse||[]).filter(t=>t.match_reason==="exact_lot_area_name"&&leaseT(t));
-   const sales=rows.sort((a,b)=>b.contract_date.localeCompare(a.contract_date)).slice(0,5);
-   const leases=rents.sort((a,b)=>b.contract_date.localeCompare(a.contract_date)).slice(0,5);
+   const sales=distinctTransactions(rows).sort((a,b)=>b.contract_date.localeCompare(a.contract_date)).slice(0,5);
+   const leases=distinctTransactions(rents).sort((a,b)=>b.contract_date.localeCompare(a.contract_date)).slice(0,5);
    const median=meanMed(sales.map(t=>t.price_100m));
    results.push({id,complex:c,region:registryCode(c),area:u.registered_area_m2,sales,leases,median,date:sales[0]?.contract_date||"",history:h||null});
   }
@@ -169,10 +176,10 @@ function chart(pts){
 }
 function trialDetail(id,area){
  const x=candidateUnits().find(x=>x.id===id&&String(x.area)===String(area));if(!x)return;
- const sales=x.sales,leases=x.leases;const hist=x.history?.sales?.filter(saleT).map(y=>({...y,contract_date:y.date}))||sales;
+ const sales=x.sales,leases=x.leases;const hist=distinctTransactions(x.history?.sales?.filter(saleT).map(y=>({...y,contract_date:y.date}))||sales);
  const ratio=sales.length&&leases.length?100*meanMed(leases.map(y=>y.deposit_100m))/x.median:null;
  $("trial-detail-title").textContent=x.complex.name+" · 전용 "+x.area+"㎡";
- $("trial-detail-body").innerHTML='<div class="trial-alert"><strong>국토부 1차 신고자료 — 독립 2차 검증 전</strong><p>유사 단지와 혼동하지 않도록 지번·면적·신고명을 확인한 후 사용하세요. 거래지연·정정 가능성이 있어요.</p></div>'+
+ $("trial-detail-body").innerHTML='<div class="trial-alert"><strong>국토부 1차 신고자료 — 독립 2차 검증 전</strong><p>유사 단지와 혼동하지 않도록 지번·면적·신고명을 확인한 후 사용하세요. 거래지연·정정 가능성이 있어요. 동일 날짜·층·면적·금액과 계약조건의 중복 신고는 1개 표본으로 표시합니다.</p></div>'+
  '<div class="detail-grid"><div class="detail-box"><h3>등록 단지정보 (2차 확인 대기)</h3><dl><dt>주소</dt><dd>'+ESC(x.complex.address||"—")+'</dd><dt>지번</dt><dd>'+ESC(x.complex.lot_address||"—")+'</dd><dt>세대수</dt><dd>'+ESC(x.complex.households??"—")+'</dd><dt>준공연도</dt><dd>'+ESC(x.complex.built_year??"—")+'</dd></dl></div>'+
  '<div class="detail-box"><h3>최근 실거래 표본</h3><dl><dt>중개 매매 3~5건</dt><dd>'+range(sales.map(y=>y.price_100m))+'</dd><dt>신규 전세</dt><dd>'+range(leases.map(y=>y.deposit_100m))+'</dd><dt>참고 전세가율</dt><dd>'+(ratio===null?"산출 보류":ratio.toFixed(1)+"%")+'</dd><dt>관심·적정·추격가격</dt><dd>2차 교차검증 전 미산정</dd></dl></div>'+
  '<div class="detail-box"><h3>매매 계약일·층·가격</h3>'+table(sales,"price_100m")+'</div>'+
