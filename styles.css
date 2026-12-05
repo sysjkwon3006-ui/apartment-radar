@@ -59,3 +59,4 @@
 .discovery-table-wrap{overflow:auto;max-height:520px}
 .note-pill{padding:3px 7px;border:1px solid #ead7aa;background:#fff8e8;border-radius:5px;color:#946e28;font-size:10px;white-space:nowrap}
 @media(max-width:760px){.new-filters,.range-grid,.method-grid{grid-template-columns:1fr}.range-heading strong{font-size:19px}.sort-row{flex-direction:column;align-items:stretch}.sort-row .filter-field{min-width:0}}
+.preset-row{display:flex;flex-wrap:wrap;gap:.65rem;margin:1rem 0}.preset-row button{font-size:.95rem}

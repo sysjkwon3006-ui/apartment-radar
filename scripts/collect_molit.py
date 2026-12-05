@@ -43,6 +43,11 @@ class APIError(RuntimeError):
     pass
 
 
+class RetryableAPIError(APIError):
+    """A malformed or temporarily incomplete gateway response."""
+    pass
+
+
 def clean(s: str | None) -> str:
     return (s or "").strip()
 
@@ -96,15 +101,15 @@ def parse_page(payload: bytes) -> tuple[list[dict], int]:
     try:
         xml = ET.fromstring(payload)
     except ET.ParseError as exc:
-        raise APIError("Unparseable API XML response; no staged data written") from exc
+        raise RetryableAPIError("Unparseable API XML response; no staged data written") from exc
 
     code = xml.findtext(".//resultCode")
     message = xml.findtext(".//resultMsg") or "API response error"
     if code is not None and clean(code) not in ("00", "000", "0", "NORMAL_SERVICE"):
-        raise APIError(f"MOLIT response error {clean(code)}: {clean(message)[:90]}")
+        raise APIError(f"MOLIT response error {clean(code)[:20]}")
     body = xml.find(".//body")
     if body is None:
-        raise APIError("MOLIT API response has no body; refusing empty success")
+        raise RetryableAPIError("MOLIT API response has no body; refusing empty success")
     items_node = body.find("items")
     records = []
     if items_node is not None:
@@ -112,25 +117,36 @@ def parse_page(payload: bytes) -> tuple[list[dict], int]:
             records.append({node.tag.split("}")[-1]: clean(node.text) for node in item})
     total_str = body.findtext("totalCount")
     if total_str is None:
-        raise APIError("MOLIT API response has no totalCount; refusing partial result")
+        raise RetryableAPIError("MOLIT API response has no totalCount; refusing partial result")
     try:
         total = int(total_str)
     except ValueError as exc:
-        raise APIError("MOLIT totalCount is malformed") from exc
+        raise RetryableAPIError("MOLIT totalCount is malformed") from exc
+    if total < 0 or len(records) > total or (total > 0 and not records):
+        raise RetryableAPIError("MOLIT page count is inconsistent; refusing partial result")
     return records, total
 
 
-def fetch_xml(endpoint: str, params: dict) -> bytes:
+def fetch_xml(endpoint: str, params: dict, counter: list[int] | None = None) -> bytes:
     # serviceKey is included in the URL for the agency gateway. NEVER log URL.
     query = urlencode(params)
     req = Request(endpoint + "?" + query, headers={"User-Agent": "ApartmentRadar/0.2", "Accept": "application/xml"})
     for attempt in range(RETRY_COUNT):
+        if counter is not None:
+            counter[0] += 1
+            if counter[0] > MAX_CALLS:
+                raise APIError("API call safety limit exceeded")
         try:
             with urlopen(req, timeout=30) as response:
                 payload = response.read(15_000_000)
                 if len(payload) >= 15_000_000:
                     raise APIError("API response exceeds safety size cap")
+                # Validate inside the retry loop: HTTP 200 can be a broken gateway XML.
+                parse_page(payload)
                 return payload
+        except RetryableAPIError:
+            if attempt == RETRY_COUNT - 1:
+                raise
         except HTTPError as exc:
             if exc.code not in (429, 500, 502, 503, 504) or attempt == RETRY_COUNT - 1:
                 raise APIError(f"MOLIT HTTP status {exc.code}") from None
@@ -144,9 +160,6 @@ def fetch_xml(endpoint: str, params: dict) -> bytes:
 def fetch_all(kind: str, code: str, month: str, key: str, counter: list[int]) -> list[dict]:
     collected = []
     for page in range(1, MAX_PAGES + 1):
-        counter[0] += 1
-        if counter[0] > MAX_CALLS:
-            raise APIError("API call safety limit exceeded")
         params = {
             "serviceKey": key,
             "LAWD_CD": code,
@@ -154,7 +167,7 @@ def fetch_all(kind: str, code: str, month: str, key: str, counter: list[int]) ->
             "pageNo": page,
             "numOfRows": PAGE_SIZE,
         }
-        rows, total = parse_page(fetch_xml(ENDPOINTS[kind], params))
+        rows, total = parse_page(fetch_xml(ENDPOINTS[kind], params, counter))
         if total > 0 and not rows and len(collected) < total:
             raise APIError(f"{kind} {code} {month}: unexpectedly empty page {page}")
         collected.extend(rows)

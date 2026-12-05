@@ -30,12 +30,18 @@
       <div class="new-filters">
         <div class="filter-field">
           <label for="province-filter">지역 1 · 시·도</label>
-          <select id="province-filter"><option value="gyeonggi">경기 남부·주변</option><option value="seoul">서울 25개 구 전체</option></select>
+          <select id="province-filter"><option value="gyeonggi">경기 남부·주변</option><option value="seoul-south">서울 한강 이남</option><option value="seoul">서울 25개 구 전체</option></select>
         </div>
         <div class="filter-field">
           <label for="district-filter">지역 2 · 시·구</label>
           <select id="district-filter"><option value="all">전체 지역</option></select>
         </div>
+      </div>
+      <div class="preset-row" aria-label="예산·면적 프리셋">
+        <button type="button" class="secondary-button" data-preset="10-15-84">본인 · 10~15억 · 84㎡</button>
+        <button type="button" class="secondary-button" data-preset="15-20-84">본인 · 15~20억 · 84㎡</button>
+        <button type="button" class="secondary-button" data-preset="20-30-84">부모님 · 20~30억 · 84㎡</button>
+        <button type="button" class="secondary-button" data-preset="20-30-large">부모님 · 20~30억 · 100~135㎡</button>
       </div>
       <div class="range-grid">
         <fieldset class="range-card">

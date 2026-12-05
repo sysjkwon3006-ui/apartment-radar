@@ -5,13 +5,15 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/history.yml'
+      - 'scripts/collect_molit.py'
+      - 'scripts/backfill_history.py'
   schedule:
     # Saturday 07:45 Korea time (Friday 22:45 UTC)
     - cron: '45 22 * * 5'
 permissions:
   contents: write
 concurrency:
-  group: apartment-radar-publish
+  group: apartment-radar-history
   cancel-in-progress: false
 jobs:
   history:

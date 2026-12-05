@@ -8,6 +8,10 @@ on:
       - "data/**"
       - "scripts/smoke_live.py"
       - ".github/workflows/live-smoke.yml"
+  workflow_run:
+    workflows: ["Weekly MOLIT first-source collection", "24-month candidate history backfill", "Refresh provisional matching review queue"]
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
@@ -16,11 +20,14 @@ concurrency:
   cancel-in-progress: true
 jobs:
   verify-live:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 7
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          ref: main
       - name: Set up Python
         uses: actions/setup-python@v5
         with:

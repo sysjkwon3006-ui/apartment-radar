@@ -18,14 +18,15 @@ const unitOK=(area,f)=>area>=f.areaMin&&area<=f.areaMax;
 const availableEvidence=a=>Array.isArray(a)&&new Set(a.filter(x=>x&&x.organization&&x.url).map(x=>x.organization)).size>=2;
 const approved=c=>c.verification?.status==="verified"&&c.households>=500&&availableEvidence(c.static_sources)&&availableEvidence(c.sales_sources)&&availableEvidence(c.lease_sources)&&c.verification.checked_at&&(c.sales||[]).filter(x=>x.verified===true&&x.type==="brokered"&&!x.cancelled).length>=3&&(c.leases||[]).filter(x=>x.verified===true&&x.type==="new"&&!x.cancelled).length>=3;
 function filters(){return {province:$("province-filter").value,code:$("district-filter").value,priceMin:+$("price-min").value,priceMax:+$("price-max").value,areaMin:+$("area-min").value,areaMax:+$("area-max").value,sort:$("sort-filter").value};}
-function regionOK(code,f){if(f.code!=="all")return code===f.code;return f.province==="seoul"?code?.startsWith("11"):code?.startsWith("41");}
+function provinceOK(region,province){return province==="seoul-south"?region.group==="서울 한강 이남":province==="seoul"?region.code.startsWith("11"):region.code.startsWith("41");}
+function regionOK(code,f){if(f.code!=="all")return code===f.code;const region=S.regions.find(r=>r.code===code);return !!region&&provinceOK(region,f.province);}
 function registryCode(c){return c.region_code||regionMapping[c.region]||null;}
 function setDistricts(preserve=true){
  const current=$("district-filter").value;
  const province=$("province-filter").value;
- const list=S.regions.filter(x=>province==="seoul"?x.code.startsWith("11"):x.code.startsWith("41"));
+ const list=S.regions.filter(x=>provinceOK(x,province));
  const select=$("district-filter");
- select.innerHTML='<option value="all">'+(province==="seoul"?"서울 전체 (25개 구)":"경기 남부 전체")+'</option>'+
+ select.innerHTML='<option value="all">'+(province==="seoul"?"서울 전체 (25개 구)":province==="seoul-south"?"서울 한강 이남 전체":"경기 남부 전체")+'</option>'+
  list.slice().sort((a,b)=>a.name.localeCompare(b.name,"ko")).map(x=>'<option value="'+ESC(x.code)+'">'+ESC(x.name.replace(/^서울\s*/, "").replace(/^경기\s*/, ""))+'</option>').join("");
  select.value=preserve&&list.some(x=>x.code===current)?current:"all";
 }
@@ -41,7 +42,7 @@ function syncSlider(type,source){
  const fill=$(type+"-fill");fill.style.left=left+"%";fill.style.right=right+"%";
  if(source){(source==="min"?lo:hi).style.zIndex="3";(source==="min"?hi:lo).style.zIndex="2";}
 }
-function currentRegionLabel(f){if(f.code==="all")return f.province==="seoul"?"서울 전체":"경기 남부 전체";return S.regions.find(x=>x.code===f.code)?.name||f.code;}
+function currentRegionLabel(f){if(f.code==="all")return f.province==="seoul"?"서울 전체":f.province==="seoul-south"?"서울 한강 이남":"경기 남부 전체";return S.regions.find(x=>x.code===f.code)?.name||f.code;}
 function saleT(t){return t.method==="brokered"&&!t.cancelled&&Number.isFinite(t.price_100m);}
 function leaseT(t){return t.lease_type==="new"&&t.rent_category==="jeonse"&&Number.isFinite(t.deposit_100m);}
 function candidateUnits(){
@@ -98,7 +99,7 @@ function renderVerified(f){
   const s=(c.sales||[]).filter(t=>t.verified===true&&t.type==="brokered"&&!t.cancelled).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5).map(t=>t.price_100m);
   return s.length>=3&&meanMed(s)>=f.priceMin&&meanMed(s)<=f.priceMax&&Math.max(...s)<=f.priceMax;
  });
- $("top-count").textContent=list.length;
+ $("top-count").textContent=Math.min(list.length,5);
  $("top-title").textContent=currentRegionLabel(f)+" · 교차검증 완료 단지";
  $("top-results").innerHTML=list.length?'<div class="cards">'+list.slice(0,5).map(approvedCard).join("")+'</div>':'<div class="empty"><strong>이 조건에서 독립 2차 검증 완료 단지가 아직 없어.</strong><p>아래 국토부 1차 비교와 지역 확장 후보를 참고하되, 확정 추천으로 해석하지 말아줘.</p></div>';
 }
@@ -180,6 +181,12 @@ function trialDetail(id,area){
  '<div class="detail-box"><h3>장기 평가 점수</h3><p>급지·장기 가치: 미산정</p><p>가격 매력도: 미산정</p><p>동탄 출퇴근: 출입구·출근시각 경로 미확보</p><p>실거주 편의: 생활시설·경사·관리 검증 필요</p><p>현재는 1차 신고표본 비교일 뿐 투자 적정가를 계산하지 않아.</p></div></div>';
  $("trial-detail").hidden=false;$("trial-detail").scrollIntoView({behavior:"smooth",block:"start"});
 }
+function applyPreset(key){
+ const preset={"10-15-84":[10,15,80,90],"15-20-84":[15,20,80,90],"20-30-84":[20,30,80,90],"20-30-large":[20,30,100,135]}[key];
+ if(!preset)return;
+ [["price",preset[0],preset[1]],["area",preset[2],preset[3]]].forEach(([type,a,b])=>{$(type+"-min").value=a;$(type+"-max").value=b;syncSlider(type);});
+ render();
+}
 function reset(){
  $("province-filter").value="gyeonggi";setDistricts(false);$("district-filter").value="41135";
  [["price",20,30],["area",100,135]].forEach(([type,a,b])=>{$(type+"-min").value=a;$(type+"-max").value=b;syncSlider(type);});
@@ -193,6 +200,7 @@ function setup(){
  $("reset-btn").addEventListener("click",reset);
  $("close-detail").addEventListener("click",()=>$("detail").hidden=true);
  document.addEventListener("click",e=>{
+  const preset=e.target.closest("[data-preset]");if(preset)applyPreset(preset.dataset.preset);
   const el=e.target.closest("[data-candidate]");if(el)trialDetail(el.dataset.candidate,el.dataset.unit);
   if(e.target.closest("#trial-close"))$("trial-detail").hidden=true;
  });
