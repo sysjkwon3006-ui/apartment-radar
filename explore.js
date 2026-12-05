@@ -110,7 +110,7 @@ function detail(id,area){
  '<div class="detail-box"><h3>1차 신고가격</h3><dl><dt>중개매매</dt><dd>'+range(s.map(x=>x.price_100m))+'</dd><dt>매매 표본</dt><dd>'+s.length+'건</dd><dt>신규 전세</dt><dd>'+range(l.map(x=>x.deposit_100m))+'</dd><dt>전세 표본</dt><dd>'+l.length+'건</dd><dt>참고 전세가율</dt><dd>'+(ratio!==null?ratio.toFixed(1)+'%':"미산정")+'</dd><dt>관심·적정·추격가격</dt><dd>2차 검증 전 보류</dd></dl></div>'+
  '<div class="detail-box"><h3>중개매매 신고</h3>'+txTable(s,"sale")+'</div><div class="detail-box"><h3>신규 전세 신고</h3>'+txTable(l,"rent")+'</div>'+
  '<div class="detail-box"><h3>'+historyTitle+'</h3>'+plot(historyRows)+'<p class="subtext">'+historyNote+'</p></div>'+
- '<div class="detail-box"><h3>최종 검증에 필요한 것</h3><p>① 단지 정적정보 2개 독립 출처</p><p>② 매매 계약일·층·면적·가격의 2차 출처 대조</p><p>③ 신규 전세 건별 대조</p><p>④ 이상치·취소 및 동탄 출퇴근 검토</p><p><a href="./matches.html">1차 매칭 원장 보기 →</a></p></div></div>';
+ '<div class="detail-box"><h3>최종 검증에 필요한 것</h3><p>① 단지 정적정보 2개 독립 출처</p><p>② 매매 계약일·층·면적·가격의 2차 출처 대조</p><p>③ 신규 전세 건별 대조</p><p>④ 이상 거래·해제 신고 확인</p><p><a href="./matches.html">1차 매칭 원장 보기 →</a></p></div></div>';
  $("trial-detail").hidden=false;$("trial-detail").scrollIntoView({behavior:"smooth",block:"start"});
 }
 ["area-filter","budget-filter","sort-filter"].forEach(id=>$(id)?.addEventListener("change",render));

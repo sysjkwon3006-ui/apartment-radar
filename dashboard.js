@@ -4,7 +4,7 @@ Apartment Radar dashboard v0.5
 - Seoul 25 districts and configured Gyeonggi cities by official LAWD_CD.
 - Two independent min/max price and area slider pairs.
 - Source review boundary: provisional public filings are NOT independently verified.
-- Four future quality dimensions have NO scores until evidenced.
+- Three evaluation criteria have NO scores until evidenced.
 */
 (()=>{
 const $=id=>document.getElementById(id);
@@ -185,7 +185,7 @@ function trialDetail(id,area){
  '<div class="detail-box"><h3>매매 계약일·층·가격</h3>'+table(sales,"price_100m")+'</div>'+
  '<div class="detail-box"><h3>신규 전세 계약일·층·가격</h3>'+table(leases,"deposit_100m")+'</div>'+
  '<div class="detail-box"><h3>24개월 공공 신고 추세</h3>'+chart(hist)+'<p class="subtext">'+(x.history?"24개월 수집 원장 기반, 독립 대조 전.":"최근 3개월 신고만 확보. 24개월 복원 전.")+" 월별 중앙값은 자료가 있는 달만 표시했어.</p></div>"+
- '<div class="detail-box"><h3>장기 평가 점수</h3><p>급지·장기 가치: 미산정</p><p>가격 매력도: 미산정</p><p>동탄 출퇴근: 출입구·출근시각 경로 미확보</p><p>실거주 편의: 생활시설·경사·관리 검증 필요</p><p>현재는 1차 신고표본 비교일 뿐 투자 적정가를 계산하지 않아.</p></div></div>';
+ '<div class="detail-box"><h3>우리 가족의 아파트 평가 기준</h3><dl><dt>급지·장기 자산가치</dt><dd>미산정</dd><dt>가격 매력도</dt><dd>미산정</dd><dt>실거주 편의성</dt><dd>미산정</dd></dl></div></div>';
  $("trial-detail").hidden=false;$("trial-detail").scrollIntoView({behavior:"smooth",block:"start"});
 }
 function applyPreset(key){
