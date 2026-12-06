@@ -181,7 +181,7 @@ def normalize(kind: str, region: dict, month: str, raw: dict) -> dict | None:
     date = contract_date(raw)
     area = decimal(first(raw, "excluUseAr", "excluUseArea", "exclusiveArea"))
     apt = first(raw, "aptNm", "aptName")
-    if not date or not apt or area is None or not ((80 <= area <= 90) or (100 <= area <= 135)):
+    if not date or not apt or area is None or not 59 <= area <= 165:
         return None
     core = {
         "source": "MOLIT_OPEN_API",
@@ -272,6 +272,23 @@ def compact_staging(data: dict) -> dict:
     return result
 
 
+MAX_INLINE_BYTES = 24 * 1024 * 1024
+
+
+def read_staging(path: Path) -> dict:
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    if "record_parts" in doc:
+        rows = []
+        for name in doc["record_parts"]:
+            if not re.fullmatch(r"records-[a-f0-9]{16}\.json", name):
+                raise ValueError("Invalid staging part name")
+            rows.extend(json.loads((path.parent / name).read_text(encoding="utf-8")))
+        if len(rows) != doc["record_count"]:
+            raise ValueError("Incomplete staging snapshot")
+        doc["records"] = rows
+    return doc
+
+
 def atomic_json(path: Path, obj: dict) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     temp = path.with_suffix(path.suffix + ".tmp")
@@ -279,8 +296,27 @@ def atomic_json(path: Path, obj: dict) -> None:
     if path == STAGING_PATH:
         obj = compact_staging(obj)
     packed = json.dumps(obj, ensure_ascii=False, separators=(",", ":")) if path == STAGING_PATH else json.dumps(obj, ensure_ascii=False, indent=2)
+    if path == STAGING_PATH and len(packed.encode("utf-8")) > MAX_INLINE_BYTES:
+        manifest = dict(obj)
+        rows = manifest.pop("records")
+        names = []
+        for start in range(0, len(rows), 10000):
+            block = json.dumps(rows[start:start+10000], ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+            name = "records-" + hashlib.sha256(block).hexdigest()[:16] + ".json"
+            part = path.parent / name
+            scratch = part.with_suffix(".tmp")
+            scratch.write_bytes(block)
+            scratch.replace(part)
+            names.append(name)
+        manifest.update(record_parts=names, record_count=len(rows))
+        packed = json.dumps(manifest, ensure_ascii=False, separators=(",", ":"))
     temp.write_text(packed + "\n", encoding="utf-8")
     temp.replace(path)
+    if path == STAGING_PATH:
+        keep = set(json.loads(packed).get("record_parts", []))
+        for part in path.parent.glob("records-*.json"):
+            if part.name not in keep and re.fullmatch(r"records-[a-f0-9]{16}\.json", part.name):
+                part.unlink()
 
 
 def main() -> int:

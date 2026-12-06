@@ -18,6 +18,16 @@ async function init(){
   const response=await fetch("./data/molit/latest.json",{cache:"no-store"});
   if(!response.ok)throw new Error("staging file not available");
   staging=await response.json();
+  if(staging.record_parts){
+   const parts=await Promise.all(staging.record_parts.map(async name=>{
+    if(!/^records-[a-f0-9]{16}\.json$/.test(name))throw Error("invalid snapshot");
+    const r=await fetch("./data/molit/"+name);
+    if(!r.ok)throw Error("incomplete snapshot");
+    return r.json();
+   }));
+   staging.records=parts.flat();
+   if(staging.records.length!==staging.record_count)throw Error("incomplete snapshot");
+  }
   e("at").textContent=stamp(staging.generated_at_utc);
   e("sales").textContent=(staging.counts?.sale_in_scope??0).toLocaleString("ko-KR")+"건";
   e("rents").textContent=(staging.counts?.rent_in_scope??0).toLocaleString("ko-KR")+"건";

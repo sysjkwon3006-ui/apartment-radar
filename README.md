@@ -62,7 +62,7 @@ scripts/validate.py         # 저장소 데이터 스키마/검증상태 점검
 4. [Weekly MOLIT workflow](https://github.com/sysjkwon3006-ui/apartment-radar/actions/workflows/weekly.yml) → **Run workflow** → Branch `main`, `months=3` → **Run workflow**.
 5. 초록색 성공 표시 이후 [국토부 1차 수집 현황](https://apartment-radar.pages.dev/primary.html)에서 지역별 집계/신고내역 확인. 실패하면 GitHub Actions 실행 로그의 **어떤 단계에서 실패했는지** 확인.
 
-GitHub Actions는 **매주 토요일 07:15 KST(금요일 22:15 UTC)** 에 19개 시군구의 **최근 3개월(당월 포함)** 아파트 매매·전월세 자료를 조회하고, 80~90㎡ 및 100~135㎡만 `data/molit/latest.json`에 **1차 수집 상태**로 저장합니다. 마지막 수집 시각은 `data/site-meta.json`에 저장됩니다. 자동으로 `data/complexes.json`의 `verified` 값을 바꾸지 않습니다.
+GitHub Actions는 **매주 토요일 07:15 KST(금요일 22:15 UTC)** 에 설정된 시군구의 **최근 3개월(당월 포함)** 아파트 매매·전월세 자료를 조회하고, 전용 59~165㎡를 `data/molit/latest.json`에 **1차 수집 상태**로 저장합니다. 마지막 수집 시각은 `data/site-meta.json`에 저장됩니다. 자동으로 `data/complexes.json`의 `verified` 값을 바꾸지 않습니다.
 
 - API 오류, 권한 부족, 누락된 키 또는 페이지 조회 오류 때는 작업이 실패하며 이전 검증된 시세를 덮어쓰지 않습니다.
 - 신고 지연·해제·정정에 대비해 최근 3개월을 매번 재조회합니다.

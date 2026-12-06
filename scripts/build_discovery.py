@@ -12,6 +12,7 @@ from datetime import datetime, timezone
 import hashlib
 import json
 from pathlib import Path
+from collect_molit import read_staging
 
 ROOT = Path(__file__).resolve().parents[1]
 IN = ROOT / "data" / "molit" / "latest.json"
@@ -146,7 +147,7 @@ def main():
     ap.add_argument("--input",type=Path,default=IN)
     ap.add_argument("--output",type=Path,default=OUT)
     args=ap.parse_args()
-    staging=json.loads(args.input.read_text(encoding="utf-8"))
+    staging=read_staging(args.input)
     regions=json.loads(REGIONS.read_text(encoding="utf-8"))
     index=build(staging,regions)
     args.output.parent.mkdir(parents=True,exist_ok=True)

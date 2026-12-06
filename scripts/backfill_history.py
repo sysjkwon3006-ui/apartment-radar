@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Backfill 24 calendar contract months for known candidate subtypes.
+"""Backfill 24 calendar months for identified complexes across the searchable area range.
 
 This is a separate FIRST-SOURCE historical dataset, not a recommendation,
 valuation, independent verification, or replacement for current staging.
-Only strict region+legal lot+exact subtype area+normalized name is included.
+New reported areas are kept distinct when region, lot and normalized name identify one complex.
 """
 from __future__ import annotations
 
@@ -58,19 +58,15 @@ def build_history(months=24) -> dict:
                     r = molit.normalize(kind, region, month, raw)
                     if not r:
                         continue
-                    options = []
-                    for c in index.get(match.raw_key(r), []):
-                        unit_area = match.exact_area(c, r)
-                        if unit_area is not None:
-                            options.append((c, unit_area))
-                    if len(options) != 1:
+                    candidates = index.get(match.raw_key(r), [])
+                    if len(candidates) != 1:
                         continue
-                    c, area = options[0]
-                    # If name not equal, hold for human alias review instead
-                    # of silently assuming an identical complex.
+                    c = candidates[0]
                     if not match.name_matches(c, r):
                         name_conflicts += 1
                         continue
+                    registered = match.exact_area(c, r)
+                    area = registered if registered is not None else r["area_m2"]
                     record = {
                         "date": r["contract_date"],
                         "month": r["contract_date"][:7],
@@ -100,7 +96,8 @@ def build_history(months=24) -> dict:
                         "name": c["name"],
                         "region": c["region"],
                         "neighborhood": c.get("neighborhood"),
-                        "registered_area_m2": area,
+                        "registered_area_m2": registered,
+                        "reported_area_m2": area,
                         "sales": [],
                         "new_jeonse": [],
                         "other_rent": [],
@@ -128,12 +125,12 @@ def build_history(months=24) -> dict:
         x["counts"] = {"brokered_sales": len(current), "new_jeonse": len(x["new_jeonse"]),
                        "all_sales": len(x["sales"]), "other_rent": len(x["other_rent"])}
         units.append(x)
-    units.sort(key=lambda x: (x["region"], x["name"], x["registered_area_m2"]))
+    units.sort(key=lambda x: (x["region"], x["name"], x["reported_area_m2"]))
     return {
         "schema_version": "1.0",
         "generated_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "months": periods,
-        "data_scope": "24-month MOLIT first-source historical filings for currently registered candidate complexes and listed unit subtypes",
+        "data_scope": "24-month MOLIT first-source historical filings for registered candidate complexes, grouped by matched subtype or exact reported area",
         "verification_status": "primary_only",
         "independent_source_verified": False,
         "api_calls": counter[0],
@@ -152,7 +149,7 @@ def main():
     data = build_history(args.months)
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     path = OUTPUT.with_suffix(".tmp")
-    path.write_text(json.dumps(data, ensure_ascii=False, indent=2)+"\n",encoding="utf-8")
+    path.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":"))+"\n",encoding="utf-8")
     path.replace(OUTPUT)
     print(f"Backfill done: {data['api_calls']} API calls, {data['matched_records']} primary-only matched rows, {len(data['units'])} unit groups")
     print("No approved complex, TOP5 ranking or pricing fields were modified")

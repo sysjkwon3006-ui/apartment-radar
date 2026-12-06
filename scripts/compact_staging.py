@@ -6,12 +6,14 @@ from pathlib import Path
 import collect_molit as c
 
 path=Path(__file__).resolve().parents[1]/"data"/"molit"/"latest.json"
-source=json.loads(path.read_text(encoding="utf-8"))
+source=c.read_staging(path)
 before=path.stat().st_size
 count=len(source["records"])
+source.pop("record_parts", None)
+source.pop("record_count", None)
 c.atomic_json(path,source)
 after=path.stat().st_size
-check=json.loads(path.read_text(encoding="utf-8"))
+check=c.read_staging(path)
 assert len(check["records"])==count, "Unexpected record loss"
 assert check.get("independently_verified") is False, "Safety flag missing"
 assert after < 25*1024*1024, "Still above 25 MiB Cloudflare Pages asset limit"

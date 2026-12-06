@@ -14,6 +14,7 @@ from collections import Counter, defaultdict
 from datetime import datetime, timezone
 import json
 from pathlib import Path
+from collect_molit import read_staging
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -247,7 +248,7 @@ def main() -> None:
     args = ap.parse_args()
     if not args.input.exists():
         raise SystemExit("No collected MOLIT staging data; match queue not generated")
-    data = json.loads(args.input.read_text(encoding="utf-8"))
+    data = read_staging(args.input)
     candidates = json.loads(CANDIDATES.read_text(encoding="utf-8"))
     queue = build_queue(data, candidates)
     args.output.parent.mkdir(parents=True, exist_ok=True)

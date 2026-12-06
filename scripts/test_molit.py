@@ -69,8 +69,12 @@ class MolicCollectorTests(unittest.TestCase):
 
     def test_filter_other_area(self):
         raw, _ = m.parse_page(SALE_XML)
-        raw[0]["excluUseAr"] = "59.99"
-        self.assertIsNone(m.normalize("sale", self.region, "202610", raw[0]))
+        for area in ("59", "59.99", "75.2", "97.3", "150", "165"):
+            raw[0]["excluUseAr"] = area
+            self.assertEqual(m.normalize("sale", self.region, "202610", raw[0])["area_m2"], float(area))
+        for area in ("58.99", "165.01"):
+            raw[0]["excluUseAr"] = area
+            self.assertIsNone(m.normalize("sale", self.region, "202610", raw[0]))
 
     def test_number_currency(self):
         self.assertEqual(m.number(" 150,500 "), 150500)

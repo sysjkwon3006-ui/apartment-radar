@@ -13,7 +13,7 @@ const nameOK=t=>t.match_reason==="exact_lot_area_name";
 const broker=t=>t.record_kind==="sale"&&t.method==="brokered"&&!t.cancelled&&nameOK(t)&&Number.isFinite(t.price_100m);
 const newLease=t=>t.record_kind==="rent"&&t.lease_type==="new"&&t.rent_category==="jeonse"&&nameOK(t)&&Number.isFinite(t.deposit_100m);
 function historyUnitFor(id,area){
- return S.history?.units?.find(x=>x.complex_id===id&&String(x.registered_area_m2)===String(area));
+ return S.history?.units?.find(x=>x.complex_id===id&&String(x.registered_area_m2??x.reported_area_m2)===String(area));
 }
 function allGroups(){
  const groups=new Map((S.queue?.candidate_groups||[]).map(g=>[g.complex_id,{...g,units:[...g.units]}]));
@@ -21,8 +21,8 @@ function allGroups(){
   const c=S.complexes.find(t=>t.id===h.complex_id);if(!c)continue;
   let g=groups.get(h.complex_id);
   if(!g){g={complex_id:c.id,registered_name:c.name,region:c.region,neighborhood:c.neighborhood,units:[]};groups.set(c.id,g);}
-  if(!g.units.some(u=>String(u.registered_area_m2)===String(h.registered_area_m2)))
-   g.units.push({registered_area_m2:h.registered_area_m2,sales:[],new_jeonse:[]});
+  if(!g.units.some(u=>String(u.registered_area_m2)===String(h.registered_area_m2??h.reported_area_m2)))
+   g.units.push({registered_area_m2:h.registered_area_m2??h.reported_area_m2,sales:[],new_jeonse:[]});
  }
  return [...groups.values()];
 }
@@ -97,7 +97,7 @@ function plot(rows){
 }
 function detail(id,area){
  const g=allGroups().find(x=>x.complex_id===id);if(!g)return;
- const u=g.units.find(x=>String(x.registered_area_m2)===String(area));if(!u)return;
+ const u=g.units.find(x=>String(x.registered_area_m2??x.reported_area_m2)===String(area));if(!u)return;
  const c=S.complexes.find(x=>x.id===id),calculated=candidate(c,g,u,buckets[$("budget-filter")?.value]||buckets["20-30-large"]),s=calculated.sales,l=calculated.leases;
  const ratio=s.length&&l.length?100*med(l.map(x=>x.deposit_100m))/med(s.map(x=>x.price_100m)):null;
  const historyUnit=historyUnitFor(id,area);

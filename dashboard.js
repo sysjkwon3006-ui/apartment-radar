@@ -14,7 +14,7 @@ const meanMed=a=>{const s=a.slice().sort((x,y)=>x-y);if(!s.length)return null;co
 const won=v=>Number.isFinite(v)?v.toLocaleString("ko-KR",{maximumFractionDigits:2})+"억":"검증 필요";
 const range=a=>a.length?won(Math.min(...a))+" ~ "+won(Math.max(...a)):"표본 부족";
 const regionMapping={"과천":"41290","분당":"41135","판교":"41135","수지":"41465","서초":"11650","강동":"11740","광교":"41117","동탄":"41597","강남":"11680","송파":"11710"};
-const unitOK=(area,f)=>area>=f.areaMin&&area<=f.areaMax;
+const unitOK=(area,f)=>Number.isFinite(area)&&area>=f.areaMin&&area<=165&&Math.floor(area)<=f.areaMax;
 const approved=c=>ApartmentReview.approvedTypes(c).length>0;
 function filters(){return {province:$("province-filter").value,code:$("district-filter").value,priceMin:+$("price-min").value,priceMax:+$("price-max").value,areaMin:+$("area-min").value,areaMax:+$("area-max").value,sort:$("sort-filter").value};}
 function provinceOK(region,province){return province==="seoul-south"?region.group==="서울 한강 이남":province==="seoul"?region.code.startsWith("11"):region.code.startsWith("41");}
@@ -34,7 +34,7 @@ function syncSlider(type,source){
  let a=+lo.value,b=+hi.value;
  if(a>b){if(source==="min"){hi.value=String(a);b=a;}else{lo.value=String(b);a=b;}}
  const bounds={price:{min:+lo.min,max:+hi.max,unit:"억원",short:"억"},area:{min:59,max:165,unit:"㎡",short:"㎡"}}[type];
- $(type+"-label").textContent=a+" ~ "+b+bounds.unit;
+ $(type+"-label").textContent=a+" ~ "+b+bounds.unit+(type==="area"?" (전용 약 "+(a/3.3058).toFixed(1)+"~"+(b/3.3058).toFixed(1)+"평)":"");
  $(type+"-min-output").textContent=a+bounds.short;
  $(type+"-max-output").textContent=b+bounds.short;
  const left=100*(a-bounds.min)/(bounds.max-bounds.min),right=100*(bounds.max-b)/(bounds.max-bounds.min);
@@ -57,7 +57,9 @@ function candidateUnits(){
  for(const h of S.history?.units||[]){
   if(!byID.has(h.complex_id))byID.set(h.complex_id,{group:{complex_id:h.complex_id,region:h.region,neighborhood:h.neighborhood},units:new Map()});
   const item=byID.get(h.complex_id);
-  if(!item.units.has(String(h.registered_area_m2)))item.units.set(String(h.registered_area_m2),{registered_area_m2:h.registered_area_m2,sales:[],new_jeonse:[]});
+  const area=h.registered_area_m2??h.reported_area_m2;
+  if(!Number.isFinite(area))continue;
+  if(!item.units.has(String(area)))item.units.set(String(area),{registered_area_m2:area,sales:[],new_jeonse:[]});
  }
  const results=[];
  const cutoff=new Date();cutoff.setFullYear(cutoff.getFullYear()-1);
@@ -65,7 +67,7 @@ function candidateUnits(){
  for(const [id,obj] of byID){
   const c=S.registry.find(r=>r.id===id);if(!c||!(c.households>=500))continue;
   for(const [key,u] of obj.units){
-   const h=S.history?.units?.find(t=>t.complex_id===id&&String(t.registered_area_m2)===key);
+   const h=S.history?.units?.find(t=>t.complex_id===id&&String(t.registered_area_m2??t.reported_area_m2)===key);
    const rows=h?h.sales.filter(t=>saleT(t)&&t.date>=since).map(t=>({...t,contract_date:t.date})): (u.sales||[]).filter(t=>t.match_reason==="exact_lot_area_name"&&saleT(t));
    const rents=h?h.new_jeonse.filter(leaseT).map(t=>({...t,contract_date:t.date})):(u.new_jeonse||[]).filter(t=>t.match_reason==="exact_lot_area_name"&&leaseT(t));
    const sales=distinctTransactions(rows).sort((a,b)=>b.contract_date.localeCompare(a.contract_date)).slice(0,5);
@@ -124,10 +126,9 @@ function renderVerified(f){
 function renderCandidates(f){
  const all=candidateUnits().filter(x=>regionOK(x.region,f)&&unitOK(x.area,f));
  all.forEach(x=>{x.scores=evaluate(x);});
- const priceOK=x=>x.median!==null&&x.median>=f.priceMin&&x.median<=f.priceMax&&x.sales.every(s=>s.price_100m<=f.priceMax);
+ const priceOK=x=>x.median!==null&&x.median>=f.priceMin&&x.median<=f.priceMax;
  const best=sortCandidates(all.filter(x=>x.sales.length>=3&&priceOK(x)),f.sort);
  const low=sortCandidates(all.filter(x=>x.sales.length>0&&x.sales.length<3&&priceOK(x)),f.sort);
- const missing=all.filter(x=>!x.sales.length);
  const ranked=best.filter(x=>!Object.hasOwn(FamilyScores.labels,f.sort)||x.scores[f.sort].points!==null);
  const seen=new Set();
  const scorePending=ranked.length===0&&best.length>0;
@@ -136,8 +137,8 @@ function renderCandidates(f){
  $("top-count").textContent=n.length;
  $("preview-count").textContent=n.length+"개";
  $("preview-top").innerHTML=n.length?(scorePending?'<p class="subtext">조건에 맞는 단지는 있지만 선택한 점수의 근거가 부족해 거래 표본 수 순으로 표시합니다.</p>':'')+'<div class="cards">'+n.map((x,i)=>candidateCard(x,i+1,true)).join("")+'</div>':'<div class="empty"><strong>선택한 기준과 조건을 충족하는 후보가 없습니다.</strong><p>등록 단지 중 선택한 정렬에 필요한 자료와 거래 조건을 갖춘 곳이 없습니다. <a href="#discovery-section">같은 조건의 전체 실거래 검색 보기</a></p></div>';
- $("preview-lower-count").textContent=(low.length+missing.length)+"개";
- const lesser=[...low.slice(0,8),...missing.slice(0,8)];
+ $("preview-lower-count").textContent=low.length+"개";
+ const lesser=low.slice(0,8);
  $("preview-lower").innerHTML=lesser.length?'<div class="cards">'+lesser.map(x=>candidateCard(x,"",false)).join("")+'</div>':'<div class="empty">추가 조사 후보가 아직 없습니다.</div>';
  $("preview-source-date").textContent=(S.history?"최근 12개월 계약 중 마지막 5건 · 24개월 과거 신고 데이터 사용":"최근 3개월 1차 신고 · 24개월 이력 확보 전")+" · 독립 2차 검증은 별도";
 }
@@ -154,7 +155,7 @@ function renderDiscovery(f){
   note.textContent="기존 신고자료가 없는 구는 후보가 0개라고 판단하지 않아.";
   return;
  }
- const arr=(S.discovery.entries||[]).filter(x=>regionOK(x.region_code,f)&&unitOK(x.area_m2,f)&&x.sale_median>=f.priceMin&&x.sale_median<=f.priceMax&&x.sale_max<=f.priceMax);
+ const arr=(S.discovery.entries||[]).filter(x=>regionOK(x.region_code,f)&&unitOK(x.area_m2,f)&&x.sale_median>=f.priceMin&&x.sale_median<=f.priceMax);
  arr.sort((a,b)=>f.sort==="recent"?b.latest_sale_date.localeCompare(a.latest_sale_date):f.sort==="expensive"?b.sale_median-a.sale_median:f.sort==="cheapest"?a.sale_median-b.sale_median:b.sale_count_all_in_period-a.sale_count_all_in_period);
  const sample=arr.slice(0,30);
  $("discovery-count").textContent=arr.length+"개 발견";
@@ -162,6 +163,11 @@ function renderDiscovery(f){
  sample.map(x=>'<tr><td>'+ESC(x.apartment_name)+'</td><td>'+ESC(x.legal_dong)+" "+ESC(x.jibun)+'</td><td>'+ESC(x.area_m2)+'㎡</td><td class="numeric">'+won(x.sale_median)+'</td><td class="numeric">'+ESC(x.sale_count_all_in_period)+'건</td><td><span class="note-pill">500세대·2차 검증 전</span></td></tr>').join("")+'</tbody></table></div>':
  '<div class="empty">선택한 구·매수가·전용면적에 해당하는 1차 탐색 후보가 없어. 수집 기간과 단지 등록 범위를 확인해줘.</div>';
  note.textContent="현재 확보한 데이터 기준 · 총 "+(S.discovery.candidate_unit_count||0)+"개 세부타입 · 확대된 47개 구 중 기존 조회 범위에 거래 신고가 있는 구만 표시됨 · TOP5 추천과 별개";
+}
+function placeDiscovery(hasCandidates){
+ const section=$("discovery-section");
+ if(hasCandidates)document.querySelector(".guidelines").before(section);
+ else $("trial-section").after(section);
 }
 function render(){
  if(!S.regions.length||!S.registry.length)return;
@@ -172,6 +178,7 @@ function render(){
  $("last-verified").textContent=S.meta.last_verified_at||"아직 없음";
  $("status-text").textContent=(S.meta.message||"공공 자료 조회 상태 확인 중")+" · 확정 시세와 1차 신고는 분리";
  renderVerified(f);renderCandidates(f);renderPending(f);renderDiscovery(f);
+ placeDiscovery(Number($("top-count").textContent)>0);
  $("detail").hidden=true;
  $("trial-detail").hidden=true;
 }

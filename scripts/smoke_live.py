@@ -22,7 +22,7 @@ def get(path):
     with urlopen(req, timeout=35) as res:
         if res.status != 200:
             raise RuntimeError(f"{path}: HTTP {res.status}")
-        return res.read(12_000_000)
+        return res.read(25 * 1024 * 1024)
 
 
 def check():
