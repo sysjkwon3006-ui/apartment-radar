@@ -8,7 +8,7 @@ Apartment Radar dashboard v0.5
 */
 (()=>{
 const $=id=>document.getElementById(id);
-const S={registry:[],regions:[],meta:{},matches:null,history:null,discovery:null,facts:{}};
+const S={registry:[],regions:[],meta:{},matches:null,history:null,discovery:null,facts:{},units:null,unitsDate:null};
 const ESC=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const meanMed=a=>{const s=a.slice().sort((x,y)=>x-y);if(!s.length)return null;const m=s.length>>1;return s.length%2?s[m]:Math.round((s[m-1]+s[m])*5000)/10000;};
 const won=v=>Number.isFinite(v)?v.toLocaleString("ko-KR",{maximumFractionDigits:2})+"억":"검증 필요";
@@ -52,6 +52,9 @@ function distinctTransactions(rows){
 }
 function leaseT(t){return t.lease_type==="new"&&t.rent_category==="jeonse"&&Number.isFinite(t.deposit_100m);}
 function candidateUnits(){
+ const cutoff=new Date();cutoff.setFullYear(cutoff.getFullYear()-1);
+ const since=cutoff.toISOString().slice(0,10);
+ if(S.unitsDate===since && S.units)return S.units;
  const byID=new Map();
  for(const g of S.matches?.candidate_groups||[])byID.set(g.complex_id,{group:g,units:new Map(g.units.map(u=>[String(u.registered_area_m2),u]))});
  for(const h of S.history?.units||[]){
@@ -62,8 +65,6 @@ function candidateUnits(){
   if(!item.units.has(String(area)))item.units.set(String(area),{registered_area_m2:area,sales:[],new_jeonse:[]});
  }
  const results=[];
- const cutoff=new Date();cutoff.setFullYear(cutoff.getFullYear()-1);
- const since=cutoff.toISOString().slice(0,10);
  for(const [id,obj] of byID){
   const c=S.registry.find(r=>r.id===id);if(!c||!(c.households>=500))continue;
   for(const [key,u] of obj.units){
@@ -76,6 +77,7 @@ function candidateUnits(){
    results.push({id,complex:c,region:registryCode(c),area:u.registered_area_m2,sales,leases,median,date:sales[0]?.contract_date||"",history:h||null});
   }
  }
+ S.unitsDate=since;S.units=results;
  return results;
 }
 function evaluate(x){
@@ -125,7 +127,7 @@ function renderVerified(f){
 }
 function renderCandidates(f){
  const all=candidateUnits().filter(x=>regionOK(x.region,f)&&unitOK(x.area,f));
- all.forEach(x=>{x.scores=evaluate(x);});
+ all.forEach(x=>{x.scores??=evaluate(x);});
  const priceOK=x=>x.median!==null&&x.median>=f.priceMin&&x.median<=f.priceMax;
  const best=sortCandidates(all.filter(x=>x.sales.length>=3&&priceOK(x)),f.sort);
  const low=sortCandidates(all.filter(x=>x.sales.length>0&&x.sales.length<3&&priceOK(x)),f.sort);
@@ -151,6 +153,7 @@ function renderDiscovery(f){
  const box=$("discovery-results"),note=$("discovery-status");
  if(!S.discovery){
   $("discovery-count").textContent="수집 준비 중";
+  $("market-count").textContent="전체 실거래 수집 대기";
   box.innerHTML='<div class="empty"><strong>새로운 지역의 후보를 수집하는 단계야.</strong><p>서울 전체·경기 남부 지역을 데이터 수집 대상으로 등록했어. 확장 수집 후 단지별 결과가 표시돼.</p></div>';
   note.textContent="기존 신고자료가 없는 구는 후보가 0개라고 판단하지 않아.";
   return;
@@ -158,7 +161,8 @@ function renderDiscovery(f){
  const arr=(S.discovery.entries||[]).filter(x=>regionOK(x.region_code,f)&&unitOK(x.area_m2,f)&&x.sale_median>=f.priceMin&&x.sale_median<=f.priceMax);
  arr.sort((a,b)=>f.sort==="recent"?b.latest_sale_date.localeCompare(a.latest_sale_date):f.sort==="expensive"?b.sale_median-a.sale_median:f.sort==="cheapest"?a.sale_median-b.sale_median:b.sale_count_all_in_period-a.sale_count_all_in_period);
  const sample=arr.slice(0,30);
- $("discovery-count").textContent=arr.length+"개 발견";
+ $("discovery-count").textContent=arr.length+"개 타입";
+ $("market-count").textContent="전체 실거래 검색 · "+arr.length+"개 타입";
  box.innerHTML=sample.length?'<div class="discovery-table-wrap"><table class="discovery-table"><thead><tr><th>신고 단지명</th><th>법정동·지번</th><th>전용면적</th><th class="numeric">최근 중개 매매</th><th class="numeric">거래 건수</th><th>상태</th></tr></thead><tbody>'+
  sample.map(x=>'<tr><td>'+ESC(x.apartment_name)+'</td><td>'+ESC(x.legal_dong)+" "+ESC(x.jibun)+'</td><td>'+ESC(x.area_m2)+'㎡</td><td class="numeric">'+won(x.sale_median)+'</td><td class="numeric">'+ESC(x.sale_count_all_in_period)+'건</td><td><span class="note-pill">500세대·2차 검증 전</span></td></tr>').join("")+'</tbody></table></div>':
  '<div class="empty">선택한 구·매수가·전용면적에 해당하는 1차 탐색 후보가 없어. 수집 기간과 단지 등록 범위를 확인해줘.</div>';
