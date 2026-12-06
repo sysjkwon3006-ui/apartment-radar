@@ -18,11 +18,22 @@ jobs:
       - name: Build catalog and compare with the locally tested result
         run: |
           python scripts/build_household_catalog.py "$RUNNER_TEMP/reb.csv" --as-of 2026-08-31
-          echo "25c3f3486753e09c6348387a4434a06288db4a30c875da19fa2275aec9338d26  data/discovery/households.json" | sha256sum -c -
+          echo "3e38212262e032d81a7752f395167c9c0fc60b9f07f9db0d2cea2920e92d645b  data/discovery/households.json" | sha256sum -c -
       - name: Record the generated public catalog on this build branch
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add data/discovery/households.json
+          python - <<'PY'
+          from pathlib import Path
+          import json
+          full = json.loads(Path("data/discovery/latest.json").read_bytes())
+          path = Path("data/discovery/summary.json")
+          data = path.read_bytes()
+          key = b'"coverage_district_count":'
+          assert data.count(key) == 1 and "periods" not in json.loads(data)
+          path.write_bytes(data.replace(key, b'"periods":' + json.dumps(full["periods"], separators=(",", ":")).encode() + b',' + key))
+          PY
+          echo "673d9587dfd04b814a230f4b6f6c7e82df9400a459463448d06372ac3aaa4a35  data/discovery/summary.json" | sha256sum -c -
+          git add data/discovery/households.json data/discovery/summary.json
           git commit -m 'data: generate apartment household counts from the verified public CSV'
           git push origin HEAD:refs/heads/codex/region-search-catalog-202612
