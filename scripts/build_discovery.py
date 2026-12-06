@@ -163,6 +163,7 @@ def main():
         "schema_version": "1.0",
         "generated_at_utc": index["generated_at_utc"],
         "underlying_molit_run": index["underlying_molit_run"],
+        "periods": index["periods"],
         "coverage_district_count": index["coverage_district_count"],
         "candidate_unit_count": index["candidate_unit_count"],
         "disclaimer": "MOLIT FIRST SOURCE ONLY. Household count unknown, 500+ not confirmed; no independent transaction cross-check",

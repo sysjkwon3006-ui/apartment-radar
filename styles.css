@@ -52,11 +52,23 @@
 .method-grid summary{cursor:pointer;font-weight:800;font-size:13px;color:#283f5d}
 .method-grid summary span{display:inline;color:#a3772b;font-size:11px;margin-left:6px;font-weight:650}
 .method-grid p{color:#5b708c;font-size:12px;line-height:1.8;margin-bottom:0}
-.discovery-table{width:100%;border-collapse:collapse;font-size:12px;min-width:680px}
+.comparison-summary{background:#eff5fc;border-radius:8px;color:#294c73;font-size:13px;padding:10px 14px;margin:0 0 12px}
+.comparison-summary:empty{display:none}
+.discovery-table{width:100%;border-collapse:collapse;font-size:13px;min-width:720px}
 .discovery-table td,.discovery-table th{padding:11px 9px;border-bottom:1px solid #e8edf5;text-align:left}
-.discovery-table th{background:#f5f8fc;color:#657892;font-size:11px}
+.discovery-table thead th{background:#f5f8fc;color:#526984;font-size:12px;position:sticky;top:0;z-index:1}
+.discovery-table tbody tr:hover,.discovery-table tbody tr:focus-within{background:#f5f9ff}
+.discovery-table button{text-align:left;white-space:normal}
 .discovery-table .numeric{text-align:right;font-variant-numeric:tabular-nums}
-.discovery-table-wrap{overflow:auto;max-height:520px}
+.discovery-table-wrap{overflow:auto;max-height:640px;border:1px solid #e3ebf6;border-radius:10px}
+.discovery-table-wrap:focus-visible{outline:3px solid #5d94f0;outline-offset:2px}
+.history-table{min-width:525px}
+.rank-number{display:inline-block;min-width:2em;text-align:center;border-radius:5px;background:#e8f3ff;color:#155399;font-weight:800}
+.discovery-pagination{display:flex;justify-content:center;align-items:center;gap:12px;margin:12px 0;color:#48607c;font-size:12px}
+.discovery-pagination[hidden]{display:none}
+.discovery-pagination button:disabled{opacity:.5;cursor:default}
+.detail-wide{grid-column:1/-1}
+#primary-transactions{margin-top:18px}
 .note-pill{padding:3px 7px;border:1px solid #ead7aa;background:#fff8e8;border-radius:5px;color:#946e28;font-size:10px;white-space:nowrap}
 @media(max-width:760px){.new-filters,.range-grid,.method-grid{grid-template-columns:1fr}.range-heading strong{font-size:19px}.sort-row{flex-direction:column;align-items:stretch}.sort-row .filter-field{min-width:0}}
 .preset-row{display:flex;flex-wrap:wrap;gap:.65rem;margin:1rem 0}.preset-row button{font-size:.95rem}

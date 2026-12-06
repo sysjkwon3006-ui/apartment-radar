@@ -15,6 +15,7 @@ from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "https://apartment-radar.pages.dev"
+HOUSEHOLD_SOURCE = "https://www.data.go.kr/data/15106861/fileData.do"
 
 
 def get(path):
@@ -30,15 +31,22 @@ def check():
     assert 'id="price-min"' in index and 'id="price-max"' in index, "price range missing"
     assert 'id="area-min"' in index and 'id="area-max"' in index, "area range missing"
     assert 'id="province-filter"' in index and 'id="district-filter"' in index, "district filters missing"
+    province_options = index.split('id="province-filter"', 1)[1].split("</select>", 1)[0]
+    assert 'value="all"' in province_options, "combined regional scope missing"
+    for control in ("discovery-results", "discovery-pagination", "discovery-prev", "discovery-next",
+                    "primary-comparison", "primary-detail", "history-section", "history-results", "top-results"):
+        assert f'id="{control}"' in index, f"{control} missing"
     assert 'src="./dashboard.js"' in index, "dashboard.js is not linked"
 
     js = get("/dashboard.js").decode("utf-8")
     assert "discovery/summary.json" in js, "lightweight discovery index not used"
+    assert "discovery/households.json" in js, "official household catalog not used"
+    assert "discovery/latest.json" in js, "transaction details not used"
     assert "S.history" in js, "history graph integration absent"
-    assert js.strip() == (ROOT / "dashboard.js").read_text(encoding="utf-8").strip(), "deployed dashboard differs from checked commit"
+    assert js.splitlines() == (ROOT / "dashboard.js").read_text(encoding="utf-8").splitlines(), "deployed dashboard differs from checked commit"
     for filename in ("family-scores.js", "review.js"):
         assert filename in index
-        assert get("/" + filename).decode().strip() == (ROOT / filename).read_text(encoding="utf-8").strip()
+        assert get("/" + filename).decode().splitlines() == (ROOT / filename).read_text(encoding="utf-8").splitlines()
     assert json.loads(get("/data/family-facts.json")) == json.loads((ROOT / "data/family-facts.json").read_text(encoding="utf-8"))
     assert index.count('data-preset="') == 4, "four budget/area presets missing"
     assert 'value="seoul-south"' in index, "south-of-Han filter missing"
@@ -46,7 +54,14 @@ def check():
     regions = json.loads(get("/data/regions.json"))
     codes = {row["code"] for row in regions["regions"]}
     assert len([x for x in codes if x.startswith("11")]) == 25, "not all 25 Seoul gu registered"
-    assert len([x for x in codes if x.startswith("41")]) >= 20, "Gyeonggi coverage too small"
+    assert len([x for x in codes if x.startswith("41")]) == 22, "Gyeonggi coverage differs"
+
+    household_path = "data/discovery/households.json"
+    households = json.loads(get("/" + household_path))
+    expected_households = json.loads((ROOT / household_path).read_text(encoding="utf-8"))
+    assert households == expected_households, "deployed household catalog differs from checked commit"
+    assert households["source_url"] == HOUSEHOLD_SOURCE, "official household source identity differs"
+    assert {row[0] for row in households["entries"]} == codes, "incomplete household catalog regional coverage"
 
     source = json.loads(get("/data/site-meta.json"))
     expected_meta = json.loads((ROOT / "data/site-meta.json").read_text(encoding="utf-8"))
@@ -55,6 +70,8 @@ def check():
 
     discovery = json.loads(get("/data/discovery/summary.json"))
     assert discovery["underlying_molit_run"] == source["last_pipeline_run"], "discovery index is stale"
+    assert discovery["coverage_district_count"] == len(codes), "incomplete discovery jurisdiction coverage"
+    assert {row["region_code"] for row in discovery["entries"]} == codes, "search rows miss a jurisdiction"
     assert discovery["candidate_unit_count"] >= 1000, "extended discovery data missing"
     assert len(discovery["entries"]) >= 1000, "extended search rows missing"
     assert all(not e["verified"] and e["households"] is None for e in discovery["entries"]), "unsafe independent verification or households claim"

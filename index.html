@@ -22,15 +22,15 @@
     <section class="metrics" aria-label="대시보드 요약">
       <div class="metric"><span>등록 관심 후보</span><strong id="total-count">—</strong><small>검증대기 포함</small></div>
       <div class="metric"><span>검증 완료 단지</span><strong id="verified-count">—</strong><small>추천 자격 충족</small></div>
-      <div class="metric"><span>현재 조건의 비교 후보</span><strong id="top-count">—</strong><small><a href="#discovery-section" id="market-count">전체 실거래 검색</a></small></div>
+      <div class="metric"><span>현재 조건의 거래 타입</span><strong id="top-count">—</strong><small><a href="#discovery-section">지역 후보 보기</a></small></div>
       <div class="metric"><span>마지막 검증 완료</span><strong class="metric-date" id="last-verified">—</strong><small>승인 거래 기준</small></div>
     </section>
     <section id="search-panel" inert class="filter-panel" aria-label="아파트 검색 조건">
-      <div class="section-top"><div><div class="eyebrow">CUSTOM SEARCH · SEOUL 25 GU + GYEONGGI</div><h2>원하는 지역과 가격, 면적을 직접 선택</h2><p class="subtext">예산은 같은 타입의 최근 중개매매 최대 5건의 중앙값 기준입니다. 전용면적은 정수 ㎡ 단위로 선택합니다. 예를 들어 84~84㎡는 84.0㎡부터 85.0㎡ 미만까지입니다.</p></div><button id="reset-btn" class="secondary-button" type="button">조건 초기화</button></div>
+      <div class="section-top"><div><h2>지역·예산·전용면적 선택</h2><p class="subtext">예산은 같은 타입의 최근 중개매매 최대 5건의 중앙값 기준입니다. 84~84㎡를 선택하면 84.0㎡ 이상 85.0㎡ 미만이 포함됩니다.</p></div><button id="reset-btn" class="secondary-button" type="button">조건 초기화</button></div>
       <div class="new-filters">
         <div class="filter-field">
           <label for="province-filter">지역 1 · 시·도</label>
-          <select id="province-filter"><option value="gyeonggi">경기 남부·주변</option><option value="seoul-south">서울 한강 이남</option><option value="seoul">서울 25개 구 전체</option></select>
+          <select id="province-filter"><option value="all">서울·경기 남부 전체</option><option value="gyeonggi">경기 남부·주변</option><option value="seoul-south">서울 한강 이남</option><option value="seoul">서울 25개 구 전체</option></select>
         </div>
         <div class="filter-field">
           <label for="district-filter">지역 2 · 시·구</label>
@@ -38,61 +38,71 @@
         </div>
       </div>
       <div class="preset-row" aria-label="예산·면적 프리셋">
-        <button type="button" class="secondary-button" data-preset="10-15-84">10~15억 · 84㎡</button>
-        <button type="button" class="secondary-button" data-preset="15-20-84">15~20억 · 84㎡</button>
-        <button type="button" class="secondary-button" data-preset="20-30-84">20~30억 · 84㎡</button>
+        <button type="button" class="secondary-button" data-preset="10-15-84">10~15억 · 84㎡급 (80~90㎡)</button>
+        <button type="button" class="secondary-button" data-preset="15-20-84">15~20억 · 84㎡급 (80~90㎡)</button>
+        <button type="button" class="secondary-button" data-preset="20-30-84">20~30억 · 84㎡급 (80~90㎡)</button>
         <button type="button" class="secondary-button" data-preset="20-30-large">20~30억 · 100~135㎡</button>
       </div>
       <div class="range-grid">
         <fieldset class="range-card">
           <legend>매수 예산 <span>억원</span></legend>
-          <div class="range-heading"><strong id="price-label">20 ~ 30억원</strong><span>5억부터 100억까지</span></div>
+          <div class="range-heading"><strong id="price-label">5 ~ 100억원</strong><span>5억부터 100억까지</span></div>
           <div class="double-range" id="price-range" aria-label="매수가 범위">
             <div class="range-track"></div><div class="range-fill" id="price-fill"></div>
-            <input id="price-min" aria-label="최소 매수가 (억원)" type="range" min="5" max="100" step="0.5" value="20">
-            <input id="price-max" aria-label="최대 매수가 (억원)" type="range" min="5" max="100" step="0.5" value="30">
+            <input id="price-min" aria-label="최소 매수가 (억원)" type="range" min="5" max="100" step="0.5" value="5">
+            <input id="price-max" aria-label="최대 매수가 (억원)" type="range" min="5" max="100" step="0.5" value="100">
           </div>
-          <div class="range-values"><span>최소 <output id="price-min-output">20억</output></span><span>최대 <output id="price-max-output">30억</output></span></div>
+          <div class="range-values"><span>최소 <output id="price-min-output">5억</output></span><span>최대 <output id="price-max-output">100억</output></span></div>
         </fieldset>
         <fieldset class="range-card">
           <legend>전용면적 <span>㎡</span></legend>
-          <div class="range-heading"><strong id="area-label">100 ~ 135㎡</strong><span>59㎡부터 165㎡까지</span></div>
+          <div class="range-heading"><strong id="area-label">59 ~ 165㎡</strong><span>59㎡부터 165㎡까지</span></div>
           <div class="double-range" id="area-range" aria-label="전용면적 범위">
             <div class="range-track"></div><div class="range-fill" id="area-fill"></div>
-            <input id="area-min" aria-label="최소 전용면적 (제곱미터)" type="range" min="59" max="165" step="1" value="100">
-            <input id="area-max" aria-label="최대 전용면적 (제곱미터)" type="range" min="59" max="165" step="1" value="135">
+            <input id="area-min" aria-label="최소 전용면적 (제곱미터)" type="range" min="59" max="165" step="1" value="59">
+            <input id="area-max" aria-label="최대 전용면적 (제곱미터)" type="range" min="59" max="165" step="1" value="165">
           </div>
-          <div class="range-values"><span>최소 <output id="area-min-output">100㎡</output></span><span>최대 <output id="area-max-output">135㎡</output></span></div>
+          <div class="range-values"><span>최소 <output id="area-min-output">59㎡</output></span><span>최대 <output id="area-max-output">165㎡</output></span></div>
         </fieldset>
       </div>
       <div class="sort-row">
         <div class="filter-field"><label for="sort-filter">후보 정렬 기준</label>
-          <select id="sort-filter"><option value="asset">급지·장기 자산가치 점수순</option><option value="value">가격 매력도 점수순</option><option value="living">실거주 편의성 점수순</option><option value="sample">동일 타입 중개거래 표본 많은 순</option><option value="recent">가장 최근 중개거래 순</option><option value="expensive">중개거래 중앙값 높은 순 (1차)</option><option value="cheapest">중개거래 중앙값 낮은 순 (1차)</option></select>
+          <select id="sort-filter"><option value="value">가격 매력도 점수순</option><option value="asset">급지·장기 자산가치 점수순</option><option value="living">실거주 편의성 점수순</option><option value="sample">동일 타입 중개거래 표본 많은 순</option><option value="recent">가장 최근 중개거래 순</option><option value="expensive">중개거래 중앙값 높은 순 (1차)</option><option value="cheapest">중개거래 중앙값 낮은 순 (1차)</option></select>
         </div>
         <p id="filter-summary" class="subtext">지역·매수가·전용면적을 선택하면 아래 비교 결과가 바뀝니다.</p>
       </div>
     </section>
-    <section class="result-section" id="trial-section">
-      <div class="section-top"><div><div class="eyebrow">LIVE RESEARCH · MOLIT FIRST SOURCE ONLY</div><h2>우리 가족의 조건에 맞는 후보</h2><p class="subtext">등록 500세대 이상, 동일 타입 중개매매 3건 이상인 단지 중 선택한 기준 상위 5곳입니다. 점수는 100점 만점이며 독립 거래 검증은 별도입니다.</p></div><span id="preview-count" class="pill warning">로딩 중</span></div>
-      <div class="trial-alert"><strong>잠정 자료와 확정 추천을 분리했어.</strong> 단지명·법정동·지번·면적 일치, 중개 여부만 1차 확인한 신고가격이야. 독립 서비스 건별 대조, 전세 신규계약 재검증, 재건축·적정가격 평가를 마치기 전이므로 투자 결론으로 사용하지 마.</div>
-      <div id="preview-top" aria-live="polite"><div class="empty">잠정 실거래 불러오는 중…</div></div>
-      <p id="preview-source-date" class="subtext"></p>
+    <section class="result-section" id="discovery-section" aria-labelledby="discovery-title">
+      <div class="section-top"><div><h2 id="discovery-title">지역별 아파트 후보</h2><p class="subtext">국토부 1차 중개매매 신고를 전용 타입별로 보여줍니다. 단지명을 눌러 지도, 거래 이력, 점수 근거를 확인하세요.</p></div><span id="discovery-count" class="pill muted">데이터 확인 중</span></div>
+      <p id="discovery-status" class="subtext"></p>
+      <p id="primary-comparison" class="comparison-summary" aria-live="polite"></p>
+      <div id="discovery-results"><div class="empty">지역별 실거래를 불러오는 중…</div></div>
+      <nav id="discovery-pagination" class="discovery-pagination" aria-label="후보 목록 페이지" hidden>
+        <button type="button" class="secondary-button" id="discovery-prev">이전</button>
+        <span id="discovery-page" aria-live="polite"></span>
+        <button type="button" class="secondary-button" id="discovery-next">다음</button>
+      </nav>
+    </section>
+    <section id="primary-detail" class="detail" hidden>
+      <div class="section-top"><div><h2 id="primary-detail-title">후보 상세</h2></div><button class="secondary-button" id="primary-close" type="button">닫기</button></div>
+      <div id="primary-detail-body"></div>
+    </section>
+    <section class="result-section" id="history-section" aria-labelledby="history-title" hidden>
+      <div class="section-top"><div><h2 id="history-title">최근 12개월 보충 후보</h2><p class="subtext">지역별 신고 목록의 수집 기간 밖에서도 찾아본 500세대 이상 등록 단지입니다.</p></div><span id="history-count" class="pill muted"></span></div>
+      <p id="history-period" class="subtext"></p>
+      <div id="history-results"></div>
     </section>
     <section id="methodology-section" class="result-section">
       <h2>점수를 읽는 법</h2>
       <div class="method-grid">
         <details><summary>급지·장기 자산가치</summary><p>같은 구·전용면적 ±10% 비교 지번에서 ㎡당 가격의 백분위에 60점, 최근 24개월 중 중개매매가 있었던 달의 비율에 40점을 배분합니다. 관측된 가격 수준과 거래 지속성을 요약한 잠정 지표입니다. 미래 수익률이나 정비사업성은 평가하지 않습니다.</p></details>
-        <details><summary>가격 매력도</summary><p>같은 구·유사 면적에서 ㎡당 가격이 낮을수록 높습니다. 100에서 가격 백분위를 뺍니다. 후보 가격은 최근 12개월 중 최신 중개매매 최대 5건의 중앙값입니다. 비교군은 최근 3개월의 거래를 지번별로 묶으며, 해당 단지를 제외한 5개 지번 이상이 필요합니다. 층·연식 차이는 보정하지 않았습니다.</p></details>
+        <details><summary>가격 매력도</summary><p>같은 수집 기간, 시·구 및 전용면적 ±10%의 ㎡당 가격을 비교합니다. 각 타입의 최신 중개매매 최대 5건 중앙값을 사용하고 지번마다 하나의 중앙값으로 묶습니다. 해당 지번을 제외한 5개 지번 이상이 필요합니다. 가격이 낮을수록 점수가 높습니다.</p></details>
         <details><summary>실거주 편의성</summary><p>가족이 쓸 전용공간과 주차 여건을 각각 50점으로 비교합니다. 전용 135㎡, 세대당 주차 2대에서 각 항목이 만점에 도달합니다. 학교·병원·대중교통 접근성은 이 점수에 포함되지 않습니다. KB 단지 지번·세대수가 등록 정보와 일치할 때 산출합니다.</p></details>
       </div>
       <details><summary>독립 2차 검증은 어떻게 하나요?</summary><p>먼저 지번·단지 범위·세대수·전용 타입을 확인합니다. 같은 타입의 정상 중개 매매와 신규 순수 전세를 각각 3건 이상 골라, 계약일·층·전용면적·금액을 독립적으로 작성된 계약 증빙과 건별 대조합니다. 공개 원장에는 개인정보 없는 증빙 식별자와 원천만 기록합니다. 국토부 신고를 다시 보여주는 포털은 같은 원천으로 셉니다. 증빙 누락이나 불일치가 있으면 검증 완료 목록에서 제외합니다.</p></details>
     </section>
 
 
-    <section class="result-section">
-      <div class="section-top"><div><div class="eyebrow">MORE OPTIONS</div><h2>표본 부족 · 추가 조사 후보</h2><p class="subtext">선택한 예산·면적에 맞지만 매매 표본이 1~2건인 단지입니다.</p></div><span class="pill muted" id="preview-lower-count">—</span></div>
-      <div id="preview-lower"></div>
-    </section>
     <section id="trial-detail" class="detail" hidden>
       <div class="section-top"><div><div class="eyebrow">PUBLIC FILINGS · PRELIMINARY</div><h2 id="trial-detail-title">잠정 거래 상세</h2></div><button class="secondary-button" id="trial-close" type="button">닫기</button></div>
       <div id="trial-detail-body"></div>
@@ -109,18 +119,12 @@
       <div class="section-top"><div><div class="eyebrow">COMPLEX DETAIL</div><h2 id="detail-title">단지 상세</h2></div><button id="close-detail" type="button" class="secondary-button">닫기</button></div>
       <div id="detail-content"></div>
     </section>
-        <section class="result-section" id="discovery-section">
-      <div class="section-top"><div><div class="eyebrow">EXPANDED SEARCH · PUBLIC DATA</div><h2>선택한 구의 추가 아파트 발견</h2><p class="subtext">등록 관심단지 밖에서도 실거래 신고가 있는 단지를 검색해. 다만 <strong>500세대 이상 여부·독립 2차 검증이 안 된 후보</strong>라 확정 TOP5와 분리해.</p></div><span id="discovery-count" class="pill muted">데이터 확인 중</span></div>
-      <div id="discovery-results"><div class="empty">지역 확장 신고자료를 불러오는 중…</div></div>
-      <p id="discovery-status" class="subtext"></p>
-    </section>
     <section class="guidelines">
       <div class="section-top"><div><div class="eyebrow">DATA POLICY</div><h2>데이터 검증 원칙</h2></div></div>
       <div class="rule-grid"><div><strong>01 · 단지 식별</strong><p>도로명·지번·단지 ID·전용면적 타입 대조. 총 500세대 이상.</p></div><div><strong>02 · 2중 확인</strong><p>공공 실거래 기반 정보와 독립 출처의 계약일·층·가격을 대조.</p></div><div><strong>03 · 거래 필터</strong><p>직거래·해제·확인 부족 거래는 정상거래 범위에서 제외.</p></div><div><strong>04 · 24개월 추세</strong><p>검증된 월별 중앙값/실제 거래점만 표시. 공백을 임의로 채우지 않음.</p></div></div>
     </section>
   </main>
   <footer class="footer"><div class="wrap"><strong>Apartment Radar</strong><p>공개 검증 자료 기반 참고용 대시보드. 투자 권유나 확정 시세를 의미하지 않습니다.</p><p>원자료 신고·정정 지연과 비교 타입의 차이를 확인하세요.</p></div></footer>
-  <script src="./review.js" defer></script>
   <script src="./review.js" defer></script>
   <script src="./family-scores.js" defer></script>
   <script src="./dashboard.js" defer></script>

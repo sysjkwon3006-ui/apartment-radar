@@ -9,20 +9,26 @@ const FamilyScores = (() => {
   const score = (points, reason) => ({points, reason});
   function evaluate(unit, discovery, months, fact) {
     const missing = reason => score(null, reason);
-    const result = {asset:missing("비교 표본 부족"), value:missing("비교 표본 부족"), living:missing("단지 정보 대조 대기")};
-    if (fact && fact.lot === unit.complex.lot_address) {
+    const window = new Set(months.filter(month=>typeof month==="string"&&/^\d{6}$/.test(month)));
+    const hasHistory = window.size===24 && Array.isArray(unit.history?.sales);
+    const result = {
+      asset:missing(hasHistory?"비교 표본 부족":"동일 타입 24개월 거래 이력 확인 전"),
+      value:missing("동일 타입 중개매매 3건 이상과 비교 지번 5곳 이상 필요"),
+      living:missing("지번·세대수·주차 자료 확인 전")
+    };
+    if (fact?.lot && fact.lot === unit.complex.lot_address && Number.isInteger(fact.households) && fact.households>0) {
       if (fact.households !== unit.complex.households) {
-        result.living = missing("세대수 불일치 · 등록 "+unit.complex.households+" / KB "+fact.households);
-      } else {
+        result.living = missing("지번의 세대수 자료 불일치");
+      } else if (Number.isFinite(fact.parking) && fact.parking>=0 && unit.area>0) {
         const space = Math.min(1,unit.area/135);
         const parking = Math.min(1,fact.parking/2);
         result.living = score(Math.round(50*space+50*parking), "전용 "+unit.area+"㎡ · 세대당 주차 "+fact.parking+"대");
       }
     }
-    if (!(unit.sales.length >= 3 && unit.median > 0)) return result;
+    if (!((unit.saleCount ?? unit.sales?.length ?? 0) >= 3 && Number.isFinite(unit.median) && unit.median>0 && unit.area>0)) return result;
     const lots = new Map();
     for (const row of discovery) {
-      if (row.region_code !== unit.region || !(row.area_m2 > 0 && row.sale_median > 0) ||
+      if (row.region_code !== unit.region || !(row.area_m2 > 0 && Number.isFinite(row.sale_median) && row.sale_median > 0) ||
           Math.abs(row.area_m2-unit.area)>unit.area*0.1 || !row.jibun || !row.legal_dong) continue;
       const lot = row.legal_dong+" "+row.jibun;
       if (lot === unit.complex.lot_address) continue;
@@ -35,11 +41,10 @@ const FamilyScores = (() => {
     const rank = peers.reduce((n,p)=>n+(p<price?1:p===price?0.5:0),0)/peers.length;
     const reason = "㎡당 "+Math.round(price*10000)+"만원 · 비교 "+peers.length+"개 지번 중앙값 "+Math.round(median(peers)*10000)+"만원/㎡";
     result.value = score(Math.round(100*(1-rank)),reason);
-    if (unit.history && months.length===24) {
-      const window = new Set(months);
-      const active = new Set(unit.history.sales.filter(t=>t.method==="brokered" && !t.cancelled && t.price_100m>0)
+    if (hasHistory) {
+      const active = new Set(unit.history.sales.filter(t=>typeof t.date==="string" && t.method==="brokered" && !t.cancelled && t.price_100m>0)
         .map(t=>t.date.slice(0,7).replace("-","")).filter(m=>window.has(m))).size;
-      result.asset = score(Math.round(60*rank+40*active/24), reason+" · 24개월 중 거래 "+active+"개월");
+      if (active) result.asset = score(Math.round(60*rank+40*active/24), reason+" · 24개월 중 거래 "+active+"개월");
     }
     return result;
   }

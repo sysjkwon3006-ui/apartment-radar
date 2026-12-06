@@ -1,0 +1,254 @@
+"use strict";
+
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const vm = require("node:vm");
+
+const root = path.resolve(__dirname, "..");
+const dataRoot = process.argv[2] ? path.resolve(process.argv[2]) : root;
+const read = (name, base = root) => fs.readFileSync(path.join(base, name), "utf8");
+const regions = JSON.parse(read("data/regions.json", dataRoot)).regions;
+const summary = JSON.parse(read("data/discovery/summary.json", dataRoot));
+
+// Run the dashboard's real event handlers against a small offline DOM adapter.
+function controls(markup, nodes = new Map()) {
+  for (const match of markup.matchAll(/<([a-z][\w-]*)\b([^<>]*\sid="([^"]+)"[^<>]*)>/gi)) {
+    const [, tag, attributes, id] = match;
+    const attr = key => attributes.match(new RegExp('(?:^|\\s)' + key + '="([^"]*)"'))?.[1];
+    const end = markup.indexOf("</select>", match.index);
+    const options = tag === "select" ? markup.slice(match.index + match[0].length, end) : "";
+    const handlers = new Map();
+    let html = options;
+    nodes.set(id, {
+      value: attr("value") ?? options.match(/value="([^"]*)"/)?.[1] ?? "",
+      min: attr("min"),
+      max: attr("max"),
+      get innerHTML() { return html; },
+      set innerHTML(value) {
+        html = value;
+        controls(value, nodes);
+      },
+      textContent: "",
+      style: { setProperty() {} },
+      get selectedOptions() { return [{ text: this.value }]; },
+      addEventListener(event, handler) { handlers.set(event, handler); },
+      fire(event) {
+        assert.ok(handlers.has(event), `#${id} listens for ${event}`);
+        handlers.get(event)({ target: this, preventDefault() {} });
+      },
+      scrollIntoView() {},
+    });
+  }
+  return nodes;
+}
+
+async function dashboard(discovery, households, fullDiscovery) {
+  const markup = read("index.html");
+  const nodes = controls(markup);
+  const byId = id => nodes.get(id);
+  const set = (id, value, event = "change") => {
+    const node = byId(id);
+    node.value = String(value);
+    node.fire(event);
+  };
+  const errors = [];
+  const events = new Map();
+  const fixtures = {
+    "./data/regions.json": { regions },
+    "./data/discovery/summary.json": discovery,
+    "./data/discovery/households.json": households,
+    "./data/discovery/latest.json": fullDiscovery,
+    "./data/complexes.json": { complexes: [{ id: "offline-test", types: [] }] },
+    "./data/site-meta.json": {},
+    "./data/family-facts.json": {},
+  };
+  const context = vm.createContext({
+    document: {
+      getElementById: byId,
+      addEventListener(event, handler) { events.set(event, handler); },
+      querySelectorAll() { return []; },
+    },
+    fetch: async url => ({ ok: fixtures[url] !== undefined, json: async () => fixtures[url] }),
+    console: { error: error => errors.push(error) },
+  });
+  const scripts = [...markup.matchAll(/<script src="\.\/([^"/]+\.js)"/g)].map(match => match[1]);
+  for (const script of scripts) {
+    const base = fs.existsSync(path.join(root, script)) ? root : dataRoot;
+    vm.runInContext(read(script, base), context, { filename: script });
+  }
+  await new Promise(resolve => setImmediate(resolve));
+  assert.deepEqual(errors, [], "Dashboard starts with an available discovery index");
+
+  const click = (attribute, dataset) => {
+    const handler = events.get("click");
+    assert.ok(handler, "Dashboard handles delegated clicks");
+    handler({ target: { closest: selector => selector === `[${attribute}]` ? { dataset } : null } });
+  };
+  return { byId, set, click };
+}
+
+async function checkSearch() {
+  assert.equal(regions.length, 47);
+  const householdPath = "data/discovery/households.json";
+  const households = JSON.parse(read(householdPath, fs.existsSync(path.join(root, householdPath)) ? root : dataRoot));
+  const { byId, set } = await dashboard(summary, households);
+
+  const filter = (priceMin, priceMax, areaMin, areaMax) => {
+    for (const [type, min, max] of [["price", priceMin, priceMax], ["area", areaMin, areaMax]]) {
+      set(type + "-max", max, "input");
+      set(type + "-min", min, "input");
+    }
+  };
+  const count = () => {
+    const display = byId("discovery-count").textContent.replaceAll(",", "");
+    assert.match(display, /^\d+/, "Search displays a numeric result count");
+    return Number.parseInt(display, 10);
+  };
+  const expected = (codes, priceMin, priceMax, areaMin, areaMax) => summary.entries.filter(row =>
+    codes.has(row.region_code) && row.sale_median >= priceMin && row.sale_median <= priceMax &&
+    Math.floor(row.area_m2) >= areaMin && Math.floor(row.area_m2) <= areaMax
+  );
+  const table = () => byId("discovery-results").innerHTML;
+  const rows = () => (table().match(/<tr[\s>]/g) || []).length - Number(table().includes("<thead"));
+
+  // Check both province menus and every configured district with two practical ranges.
+  for (const [province, provinceRegions] of [
+    ["seoul", regions.filter(region => region.code.startsWith("11"))],
+    ["gyeonggi", regions.filter(region => region.code.startsWith("41"))],
+  ]) {
+    set("province-filter", province);
+    const options = [...byId("district-filter").innerHTML.matchAll(/value="(\d+)"/g)].map(match => match[1]);
+    assert.deepEqual(options.sort(), provinceRegions.map(region => region.code).sort(), province);
+    for (const range of [[5, 100, 59, 165], [10, 15, 84, 84]]) {
+      set("district-filter", "all");
+      filter(...range);
+      assert.equal(count(), expected(new Set(provinceRegions.map(region => region.code)), ...range).length);
+      for (const region of provinceRegions) {
+        set("district-filter", region.code);
+        const matches = expected(new Set([region.code]), ...range);
+        assert.equal(count(), matches.length, region.name + " " + range.join("/"));
+        assert.equal(rows() > 0, matches.length > 0, region.name);
+      }
+    }
+  }
+
+  const range = [10, 20, 84, 84];
+  filter(...range);
+  assert.match(byId("province-filter").innerHTML, /<option value="all">/);
+  set("province-filter", "all");
+  assert.equal(byId("district-filter").value, "all");
+  assert.deepEqual(
+    [...byId("district-filter").innerHTML.matchAll(/value="(\d+)"/g)].map(match => match[1]).sort(),
+    regions.map(region => region.code).sort(),
+  );
+  const total = expected(new Set(regions.map(region => region.code)), ...range).length;
+  assert.equal(count(), total);
+
+  // Traverse the full result set, including the final partial page.
+  if (total > 0) {
+    let displayed = rows();
+    const next = byId("discovery-next");
+    while (displayed < total) {
+      assert.equal(next.disabled, false, "Next stays available through the last page");
+      const prior = byId("discovery-page").textContent;
+      next.fire("click");
+      assert.notEqual(byId("discovery-page").textContent, prior);
+      assert.ok(rows() > 0);
+      displayed += rows();
+    }
+    assert.equal(displayed, total);
+    assert.equal(next.disabled, true);
+  }
+  console.log(`Regional discovery controls match the public index across ${regions.length} regions.`);
+}
+
+async function checkEvidence() {
+  const code = "41117";
+  const dong = "테스트동";
+  const sample = (lot, name, count, median = 12) => ({
+    region_code: code, legal_dong: dong, jibun: lot, apartment_name: name,
+    area_m2: 84.75, sale_median: median, sale_max: median,
+    sale_count_all_in_period: count, latest_sale_date: "2026-11-24", verified: false,
+  });
+  const entries = [
+    sample("10", "규모확인단지", 3),
+    sample("10", "다른신고이름", 19),
+    sample("11", "표본부족단지", 2),
+    sample("12", "소규모단지", 18),
+  ];
+  const peers = Array.from({ length: 6 }, (_, i) => sample(String(20 + i), `비교단지${i}`, 9, 13 + i));
+  entries.push(...peers, { ...entries[0], area_m2: 84.5 });
+  const source = "https://example.com/households";
+  const period = "2026-11-25T00:00:00Z";
+  const full = {
+    underlying_molit_run: period,
+    entries: entries.map(row => ({
+      ...row,
+      sale_sample: [{ date: "2026-11-24", floor: 9, area_m2: row.area_m2, price_100m: 12 }],
+      new_jeonse_sample: [{ date: "2026-11-23", floor: 8, area_m2: row.area_m2, deposit_100m: 7 }],
+    })),
+  };
+  const { byId, set, click } = await dashboard({ entries, coverage_district_count: 47, underlying_molit_run: period }, {
+    source_url: source, as_of: "2026-11-25",
+    entries: [[code, dong, "10", "규모확인단지", 500],
+      [code, dong, "11", "표본부족단지", 800], [code, dong, "12", "소규모단지", 499],
+      ...peers.map(row => [code, dong, row.jibun, row.apartment_name, 600])],
+  }, full);
+  set("province-filter", "gyeonggi");
+  set("district-filter", code);
+  set("price-min", 10, "input");
+  set("price-max", 20, "input");
+  set("area-min", 84, "input");
+  set("area-max", 84, "input");
+  set("sort-filter", "value");
+
+  assert.doesNotMatch(byId("top-results").innerHTML, /규모확인단지/);
+  assert.match(byId("top-results").innerHTML, /독립 2차 검증/);
+  const search = byId("discovery-results").innerHTML;
+  const rankable = row => row.includes('class="rank-number"');
+  const results = [...search.matchAll(/<tr>(.*?)<\/tr>/g)].map(match => match[1]);
+  const target = name => results.find(row => row.includes(`>${name}</button>`));
+  assert.equal(rankable(target("규모확인단지")), true);
+  for (const name of ["다른신고이름", "표본부족단지", "소규모단지"]) {
+    assert.equal(rankable(target(name)), false, name);
+  }
+  const button = search.match(/data-primary="([^"]+)">규모확인단지<\/button>/);
+  assert.ok(button, "The first-source result has a detail action");
+  assert.ok(button.index < search.indexOf("다른신고이름"), "The scored eligible candidate appears first");
+  click("data-primary", { primary: button[1] });
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(byId("primary-detail").hidden, false);
+  const detail = byId("primary-detail-body").innerHTML;
+  assert.ok(detail.includes(source), "The detail links to the household source");
+  const mapAddress = encodeURIComponent("경기 수원시 영통구 테스트동 10");
+  assert.ok(detail.includes("https://map.kakao.com/link/search/" + mapAddress), "The address excludes display-only regional annotations");
+  const transactions = byId("primary-transactions").innerHTML;
+  assert.match(transactions, /2026-11-24<\/td><td>9<\/td><td>84\.\d+㎡<\/td><td>12억/);
+  assert.match(transactions, /2026-11-23<\/td><td>8<\/td><td>84\.\d+㎡<\/td><td>7억/);
+  const points = [...detail.matchAll(/<strong>(\d+)점<\/strong>/g)].map(match => Number(match[1]));
+  assert.equal(points.length, 1, "Only price attractiveness has supporting evidence");
+  assert.ok(points[0] >= 0 && points[0] <= 100);
+  assert.equal((detail.match(/<strong>산출 보류<\/strong>/g) || []).length, 2);
+  for (const [name, reason] of [
+    ["다른신고이름", "세대수 확인 전"],
+    ["표본부족단지", "동일 타입 중개매매 3건 미만"],
+    ["소규모단지", "500세대 미만"],
+  ]) {
+    const index = target(name).match(/data-primary="([^"]+)"/)[1];
+    click("data-primary", { primary: index });
+    await new Promise(resolve => setImmediate(resolve));
+    const pendingDetail = byId("primary-detail-body").innerHTML;
+    assert.ok(pendingDetail.includes("산출 보류 · " + reason), name);
+    assert.doesNotMatch(pendingDetail, /<strong>\d+점<\/strong>/, name);
+  }
+  set("sort-filter", "living");
+  assert.doesNotMatch(byId("discovery-results").innerHTML, /class="rank-number"/);
+  assert.match(byId("discovery-results").innerHTML, /규모확인단지/);
+  console.log("Household evidence, score support, and independent approval stay separate.");
+}
+
+checkSearch().then(checkEvidence).catch(error => {
+  console.error(error);
+  process.exitCode = 1;
+});
