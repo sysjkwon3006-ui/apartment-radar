@@ -100,7 +100,7 @@ function candidateCard(x,num,full){
  '<p>'+ESC(x.complex.neighborhood||"")+" · "+ESC(x.complex.households)+'세대 (정적정보 재검증 대기)</p>'+
  (full?scoreRows(x):'')+
  '<div class="trial-price">'+range(x.sales.map(t=>t.price_100m))+'</div>'+
- '<p>중개 신고 '+x.sales.length+'건'+(x.date?" · 최신 "+ESC(x.date):"")+'</p>'+
+ '<p>'+(x.median!==null?'중앙값 '+won(x.median)+' · ':'')+'중개 신고 '+x.sales.length+'건'+(x.date?" · 최신 "+ESC(x.date):"")+'</p>'+
  '<p>신규 전세 '+x.leases.length+'건 · '+(ratio!==null?"참고 전세가율 "+ratio.toFixed(1)+"%":"전세가율 미산정")+'</p>'+
  '<div class="card-foot"><small>독립 2차 확인 전</small><button type="button" class="text-btn" data-candidate="'+ESC(x.id)+'" data-unit="'+ESC(x.area)+'">위치·점수·거래 보기 →</button></div></article>';
 }
@@ -130,10 +130,12 @@ function renderCandidates(f){
  const missing=all.filter(x=>!x.sales.length);
  const ranked=best.filter(x=>!Object.hasOwn(FamilyScores.labels,f.sort)||x.scores[f.sort].points!==null);
  const seen=new Set();
- const n=ranked.filter(x=>!seen.has(x.id)&&seen.add(x.id)).slice(0,5);
+ const scorePending=ranked.length===0&&best.length>0;
+ const displayed=scorePending?sortCandidates(best,"sample"):ranked;
+ const n=displayed.filter(x=>!seen.has(x.id)&&seen.add(x.id)).slice(0,5);
  $("top-count").textContent=n.length;
  $("preview-count").textContent=n.length+"개";
- $("preview-top").innerHTML=n.length?'<div class="cards">'+n.map((x,i)=>candidateCard(x,i+1,true)).join("")+'</div>':'<div class="empty"><strong>선택한 기준과 조건을 충족하는 후보가 없습니다.</strong><p>등록 단지 중 선택한 정렬에 필요한 자료와 거래 조건을 갖춘 곳이 없습니다. <a href="#discovery-section">같은 조건의 전체 실거래 검색 보기</a></p></div>';
+ $("preview-top").innerHTML=n.length?(scorePending?'<p class="subtext">조건에 맞는 단지는 있지만 선택한 점수의 근거가 부족해 거래 표본 수 순으로 표시합니다.</p>':'')+'<div class="cards">'+n.map((x,i)=>candidateCard(x,i+1,true)).join("")+'</div>':'<div class="empty"><strong>선택한 기준과 조건을 충족하는 후보가 없습니다.</strong><p>등록 단지 중 선택한 정렬에 필요한 자료와 거래 조건을 갖춘 곳이 없습니다. <a href="#discovery-section">같은 조건의 전체 실거래 검색 보기</a></p></div>';
  $("preview-lower-count").textContent=(low.length+missing.length)+"개";
  const lesser=[...low.slice(0,8),...missing.slice(0,8)];
  $("preview-lower").innerHTML=lesser.length?'<div class="cards">'+lesser.map(x=>candidateCard(x,"",false)).join("")+'</div>':'<div class="empty">추가 조사 후보가 아직 없습니다.</div>';
@@ -162,7 +164,7 @@ function renderDiscovery(f){
  note.textContent="현재 확보한 데이터 기준 · 총 "+(S.discovery.candidate_unit_count||0)+"개 세부타입 · 확대된 47개 구 중 기존 조회 범위에 거래 신고가 있는 구만 표시됨 · TOP5 추천과 별개";
 }
 function render(){
- if(!S.regions.length)return;
+ if(!S.regions.length||!S.registry.length)return;
  const f=filters();
  $("filter-summary").textContent=currentRegionLabel(f)+" · "+f.priceMin+"~"+f.priceMax+"억원 · "+f.areaMin+"~"+f.areaMax+"㎡ · 현재는 "+$("sort-filter").selectedOptions[0].text;
  $("total-count").textContent=S.registry.length;
@@ -256,12 +258,19 @@ async function fetchJSON(path,optional=false){
 }
 async function start(){
  setup();
- const [region,registry,meta,matches,history,discovery,facts]=await Promise.all([
-  fetchJSON("./data/regions.json"),fetchJSON("./data/complexes.json"),fetchJSON("./data/site-meta.json"),
-  fetchJSON("./data/matches/latest.json",true),fetchJSON("./data/history/latest.json",true),fetchJSON("./data/discovery/summary.json",true),fetchJSON("./data/family-facts.json")
+ const mainData=Promise.all([
+  fetchJSON("./data/complexes.json"),fetchJSON("./data/site-meta.json"),fetchJSON("./data/matches/latest.json",true),
+  fetchJSON("./data/history/latest.json",true),fetchJSON("./data/discovery/summary.json",true),fetchJSON("./data/family-facts.json")
  ]);
- S.regions=region.regions;S.registry=registry.complexes;S.meta=meta;S.matches=matches;S.history=history;S.discovery=discovery;S.facts=facts;
- reset();
+ const regionReady=fetchJSON("./data/regions.json").then(region=>{
+  S.regions=region.regions;
+  setDistricts(false);$("district-filter").value="41135";
+  syncSlider("price");syncSlider("area");$("search-panel").inert=false;
+ });
+ const [data]=await Promise.all([mainData,regionReady]);
+ const [registry,meta,matches,history,discovery,facts]=data;
+ S.registry=registry.complexes;S.meta=meta;S.matches=matches;S.history=history;S.discovery=discovery;S.facts=facts;
+ render();
 }
 start().catch(e=>{console.error(e);$("status-text").textContent="데이터 로드 실패. GitHub 파일·배포를 확인하세요.";$("preview-top").innerHTML='<div class="empty">데이터 로드 오류. 새로고침 후 재시도해줘.</div>';});
 })();
