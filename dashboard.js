@@ -33,7 +33,7 @@ function syncSlider(type,source){
  const lo=$(type+"-min"),hi=$(type+"-max");
  let a=+lo.value,b=+hi.value;
  if(a>b){if(source==="min"){hi.value=String(a);b=a;}else{lo.value=String(b);a=b;}}
- const bounds={price:{min:5,max:50,unit:"억원",short:"억"},area:{min:59,max:165,unit:"㎡",short:"㎡"}}[type];
+ const bounds={price:{min:+lo.min,max:+hi.max,unit:"억원",short:"억"},area:{min:59,max:165,unit:"㎡",short:"㎡"}}[type];
  $(type+"-label").textContent=a+" ~ "+b+bounds.unit;
  $(type+"-min-output").textContent=a+bounds.short;
  $(type+"-max-output").textContent=b+bounds.short;
@@ -87,6 +87,7 @@ function sortCandidates(rows,how){
  return rows.sort((a,b)=>{
   if(Object.hasOwn(FamilyScores.labels,how))return (b.scores[how].points??-1)-(a.scores[how].points??-1)||b.date.localeCompare(a.date)||a.id.localeCompare(b.id)||a.area-b.area;
   if(how==="recent")return (b.date||"").localeCompare(a.date||"")||b.sales.length-a.sales.length;
+  if(how==="expensive")return (b.median??-Infinity)-(a.median??-Infinity)||b.date.localeCompare(a.date);
   if(how==="cheapest")return (a.median??Infinity)-(b.median??Infinity)||b.sales.length-a.sales.length;
   return b.sales.length-a.sales.length||(b.date||"").localeCompare(a.date||"");
  });
@@ -116,7 +117,7 @@ function renderVerified(f){
   });
   if (eligible.length) list.push(c);
  }
- $("top-count").textContent=Math.min(list.length,5);
+
  $("top-title").textContent=currentRegionLabel(f)+" · 교차검증 완료 단지";
  $("top-results").innerHTML=list.length?'<div class="cards">'+list.slice(0,5).map(approvedCard).join("")+'</div>':'<div class="empty"><strong>이 조건에서 독립 2차 검증 완료 단지가 아직 없어.</strong><p>아래 국토부 1차 비교와 지역 확장 후보를 참고하되, 확정 추천으로 해석하지 말아줘.</p></div>';
 }
@@ -130,8 +131,9 @@ function renderCandidates(f){
  const ranked=best.filter(x=>!Object.hasOwn(FamilyScores.labels,f.sort)||x.scores[f.sort].points!==null);
  const seen=new Set();
  const n=ranked.filter(x=>!seen.has(x.id)&&seen.add(x.id)).slice(0,5);
+ $("top-count").textContent=n.length;
  $("preview-count").textContent=n.length+"개";
- $("preview-top").innerHTML=n.length?'<div class="cards">'+n.map((x,i)=>candidateCard(x,i+1,true)).join("")+'</div>':'<div class="empty"><strong>선택한 기준과 조건을 충족하는 후보가 없습니다.</strong><p>정렬 기준이나 예산·면적을 변경해 보세요.</p></div>';
+ $("preview-top").innerHTML=n.length?'<div class="cards">'+n.map((x,i)=>candidateCard(x,i+1,true)).join("")+'</div>':'<div class="empty"><strong>선택한 기준과 조건을 충족하는 후보가 없습니다.</strong><p>등록 단지 중 선택한 정렬에 필요한 자료와 거래 조건을 갖춘 곳이 없습니다. <a href="#discovery-section">같은 조건의 전체 실거래 검색 보기</a></p></div>';
  $("preview-lower-count").textContent=(low.length+missing.length)+"개";
  const lesser=[...low.slice(0,8),...missing.slice(0,8)];
  $("preview-lower").innerHTML=lesser.length?'<div class="cards">'+lesser.map(x=>candidateCard(x,"",false)).join("")+'</div>':'<div class="empty">추가 조사 후보가 아직 없습니다.</div>';
@@ -151,7 +153,7 @@ function renderDiscovery(f){
   return;
  }
  const arr=(S.discovery.entries||[]).filter(x=>regionOK(x.region_code,f)&&unitOK(x.area_m2,f)&&x.sale_median>=f.priceMin&&x.sale_median<=f.priceMax&&x.sale_max<=f.priceMax);
- arr.sort((a,b)=>f.sort==="recent"?b.latest_sale_date.localeCompare(a.latest_sale_date):f.sort==="cheapest"?a.sale_median-b.sale_median:b.sale_count_all_in_period-a.sale_count_all_in_period);
+ arr.sort((a,b)=>f.sort==="recent"?b.latest_sale_date.localeCompare(a.latest_sale_date):f.sort==="expensive"?b.sale_median-a.sale_median:f.sort==="cheapest"?a.sale_median-b.sale_median:b.sale_count_all_in_period-a.sale_count_all_in_period);
  const sample=arr.slice(0,30);
  $("discovery-count").textContent=arr.length+"개 발견";
  box.innerHTML=sample.length?'<div class="discovery-table-wrap"><table class="discovery-table"><thead><tr><th>신고 단지명</th><th>법정동·지번</th><th>전용면적</th><th class="numeric">최근 중개 매매</th><th class="numeric">거래 건수</th><th>상태</th></tr></thead><tbody>'+

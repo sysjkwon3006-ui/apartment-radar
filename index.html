@@ -22,7 +22,7 @@
     <section class="metrics" aria-label="대시보드 요약">
       <div class="metric"><span>등록 관심 후보</span><strong id="total-count">—</strong><small>검증대기 포함</small></div>
       <div class="metric"><span>검증 완료 단지</span><strong id="verified-count">—</strong><small>추천 자격 충족</small></div>
-      <div class="metric"><span>지역별 추천</span><strong id="top-count">—</strong><small>선택 조건 기준</small></div>
+      <div class="metric"><span>현재 조건의 비교 후보</span><strong id="top-count">—</strong><small>화면에 표시된 단지</small></div>
       <div class="metric"><span>마지막 검증 완료</span><strong class="metric-date" id="last-verified">—</strong><small>승인 거래 기준</small></div>
     </section>
     <section class="filter-panel" aria-label="아파트 검색 조건">
@@ -46,11 +46,11 @@
       <div class="range-grid">
         <fieldset class="range-card">
           <legend>매수 예산 <span>억원</span></legend>
-          <div class="range-heading"><strong id="price-label">20 ~ 30억원</strong><span>5억부터 50억까지</span></div>
+          <div class="range-heading"><strong id="price-label">20 ~ 30억원</strong><span>5억부터 100억까지</span></div>
           <div class="double-range" id="price-range" aria-label="매수가 범위">
             <div class="range-track"></div><div class="range-fill" id="price-fill"></div>
-            <input id="price-min" aria-label="최소 매수가 (억원)" type="range" min="5" max="50" step="0.5" value="20">
-            <input id="price-max" aria-label="최대 매수가 (억원)" type="range" min="5" max="50" step="0.5" value="30">
+            <input id="price-min" aria-label="최소 매수가 (억원)" type="range" min="5" max="100" step="0.5" value="20">
+            <input id="price-max" aria-label="최대 매수가 (억원)" type="range" min="5" max="100" step="0.5" value="30">
           </div>
           <div class="range-values"><span>최소 <output id="price-min-output">20억</output></span><span>최대 <output id="price-max-output">30억</output></span></div>
         </fieldset>
@@ -67,7 +67,7 @@
       </div>
       <div class="sort-row">
         <div class="filter-field"><label for="sort-filter">후보 정렬 기준</label>
-          <select id="sort-filter"><option value="asset">급지·장기 자산가치 점수순</option><option value="value">가격 매력도 점수순</option><option value="living">실거주 편의성 점수순</option><option value="sample">동일 타입 중개거래 표본 많은 순</option><option value="recent">가장 최근 중개거래 순</option><option value="cheapest">중개거래 중앙값 낮은 순 (1차)</option></select>
+          <select id="sort-filter"><option value="asset">급지·장기 자산가치 점수순</option><option value="value">가격 매력도 점수순</option><option value="living">실거주 편의성 점수순</option><option value="sample">동일 타입 중개거래 표본 많은 순</option><option value="recent">가장 최근 중개거래 순</option><option value="expensive">중개거래 중앙값 높은 순 (1차)</option><option value="cheapest">중개거래 중앙값 낮은 순 (1차)</option></select>
         </div>
         <p id="filter-summary" class="subtext">지역·매수가·전용면적을 선택하면 아래 비교 결과가 바뀝니다.</p>
       </div>
@@ -110,7 +110,7 @@
       <div id="detail-content"></div>
     </section>
         <section class="result-section" id="discovery-section">
-      <div class="section-top"><div><div class="eyebrow">EXPANDED SEARCH · PUBLIC DATA</div><h2>선택한 구의 추가 아파트 발견</h2><p class="subtext">등록된 18개 관심단지 밖에서도 실거래 신고가 있는 단지를 검색해. 다만 <strong>500세대 이상 여부·독립 2차 검증이 안 된 후보</strong>라 확정 TOP5와 분리해.</p></div><span id="discovery-count" class="pill muted">데이터 확인 중</span></div>
+      <div class="section-top"><div><div class="eyebrow">EXPANDED SEARCH · PUBLIC DATA</div><h2>선택한 구의 추가 아파트 발견</h2><p class="subtext">등록 관심단지 밖에서도 실거래 신고가 있는 단지를 검색해. 다만 <strong>500세대 이상 여부·독립 2차 검증이 안 된 후보</strong>라 확정 TOP5와 분리해.</p></div><span id="discovery-count" class="pill muted">데이터 확인 중</span></div>
       <div id="discovery-results"><div class="empty">지역 확장 신고자료를 불러오는 중…</div></div>
       <p id="discovery-status" class="subtext"></p>
     </section>

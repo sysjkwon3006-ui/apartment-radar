@@ -7,6 +7,7 @@ on:
       - '.github/workflows/history.yml'
       - 'scripts/collect_molit.py'
       - 'scripts/backfill_history.py'
+      - 'data/complexes.json'
   schedule:
     # Saturday 07:45 Korea time (Friday 22:45 UTC)
     - cron: '45 22 * * 5'

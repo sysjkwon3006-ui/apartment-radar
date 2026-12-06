@@ -943,6 +943,510 @@
       },
       "pros": "검증 후 추가",
       "cons": "동/층/향, 유지보수, 거래 조건 등 추가 검증 필요"
+    },
+    {
+      "id": "gn-eunma",
+      "name": "은마",
+      "region": "강남",
+      "district": "강남",
+      "neighborhood": "대치동",
+      "tags": [
+        "강남",
+        "대치동"
+      ],
+      "address": "서울특별시 강남구 삼성로 212",
+      "lot_address": "대치동 316",
+      "households": 4424,
+      "built_year": 1979,
+      "types": [
+        {
+          "area_m2": 84.43,
+          "status": "pending"
+        }
+      ],
+      "verification": {
+        "status": "pending",
+        "checked_at": null,
+        "notes": "공개 단지정보와 신고 지번 일치. 건별 독립 거래 확인 대기."
+      },
+      "static_sources": [
+        {
+          "organization": "KB부동산",
+          "url": "https://kbland.kr/se/c/186",
+          "origin": "KB_LAND"
+        }
+      ],
+      "sales_sources": [],
+      "lease_sources": [],
+      "sales": [],
+      "leases": [],
+      "trend": [],
+      "pricing": {
+        "interest": null,
+        "fair_min": null,
+        "fair_max": null,
+        "chase": null
+      },
+      "score": {
+        "asset": null,
+        "value": null,
+        "living": null
+      },
+      "pros": "검증 후 추가",
+      "cons": "동/층/향, 유지보수, 거래 조건 등 추가 검증 필요",
+      "region_code": "11680"
+    },
+    {
+      "id": "gn-rexle",
+      "name": "도곡렉슬",
+      "region": "강남",
+      "district": "강남",
+      "neighborhood": "도곡동",
+      "tags": [
+        "강남",
+        "도곡동"
+      ],
+      "address": "서울특별시 강남구 선릉로 221",
+      "lot_address": "도곡동 527",
+      "households": 3002,
+      "built_year": 2006,
+      "types": [
+        {
+          "area_m2": 84.9984,
+          "status": "pending"
+        },
+        {
+          "area_m2": 84.9231,
+          "status": "pending"
+        }
+      ],
+      "verification": {
+        "status": "pending",
+        "checked_at": null,
+        "notes": "공개 단지정보와 신고 지번 일치. 건별 독립 거래 확인 대기."
+      },
+      "static_sources": [
+        {
+          "organization": "KB부동산",
+          "url": "https://kbland.kr/se/c/13886",
+          "origin": "KB_LAND"
+        }
+      ],
+      "sales_sources": [],
+      "lease_sources": [],
+      "sales": [],
+      "leases": [],
+      "trend": [],
+      "pricing": {
+        "interest": null,
+        "fair_min": null,
+        "fair_max": null,
+        "chase": null
+      },
+      "score": {
+        "asset": null,
+        "value": null,
+        "living": null
+      },
+      "pros": "검증 후 추가",
+      "cons": "동/층/향, 유지보수, 거래 조건 등 추가 검증 필요",
+      "region_code": "11680"
+    },
+    {
+      "id": "gn-bless",
+      "name": "래미안블레스티지",
+      "region": "강남",
+      "district": "강남",
+      "neighborhood": "개포동",
+      "tags": [
+        "강남",
+        "개포동"
+      ],
+      "address": "서울특별시 강남구 선릉로 8",
+      "lot_address": "개포동 1280",
+      "households": 1957,
+      "built_year": 2019,
+      "types": [
+        {
+          "area_m2": 84.94,
+          "status": "pending"
+        },
+        {
+          "area_m2": 84.95,
+          "status": "pending"
+        }
+      ],
+      "verification": {
+        "status": "pending",
+        "checked_at": null,
+        "notes": "공개 단지정보와 신고 지번 일치. 건별 독립 거래 확인 대기."
+      },
+      "static_sources": [
+        {
+          "organization": "KB부동산",
+          "url": "https://kbland.kr/se/c/32909",
+          "origin": "KB_LAND"
+        }
+      ],
+      "sales_sources": [],
+      "lease_sources": [],
+      "sales": [],
+      "leases": [],
+      "trend": [],
+      "pricing": {
+        "interest": null,
+        "fair_min": null,
+        "fair_max": null,
+        "chase": null
+      },
+      "score": {
+        "asset": null,
+        "value": null,
+        "living": null
+      },
+      "pros": "검증 후 추가",
+      "cons": "동/층/향, 유지보수, 거래 조건 등 추가 검증 필요",
+      "region_code": "11680"
+    },
+    {
+      "id": "sc-firstige",
+      "name": "래미안퍼스티지",
+      "region": "서초",
+      "district": "서초",
+      "neighborhood": "반포동",
+      "tags": [
+        "서초",
+        "반포동"
+      ],
+      "address": "서울특별시 서초구 반포대로 275",
+      "lot_address": "반포동 18-1",
+      "households": 2444,
+      "built_year": 2009,
+      "types": [
+        {
+          "area_m2": 84.93,
+          "status": "pending"
+        }
+      ],
+      "verification": {
+        "status": "pending",
+        "checked_at": null,
+        "notes": "공개 단지정보와 신고 지번 일치. 건별 독립 거래 확인 대기."
+      },
+      "static_sources": [
+        {
+          "organization": "KB부동산",
+          "url": "https://kbland.kr/se/c/21363",
+          "origin": "KB_LAND"
+        }
+      ],
+      "sales_sources": [],
+      "lease_sources": [],
+      "sales": [],
+      "leases": [],
+      "trend": [],
+      "pricing": {
+        "interest": null,
+        "fair_min": null,
+        "fair_max": null,
+        "chase": null
+      },
+      "score": {
+        "asset": null,
+        "value": null,
+        "living": null
+      },
+      "pros": "검증 후 추가",
+      "cons": "동/층/향, 유지보수, 거래 조건 등 추가 검증 필요",
+      "region_code": "11650"
+    },
+    {
+      "id": "sc-onebailey",
+      "name": "래미안원베일리",
+      "region": "서초",
+      "district": "서초",
+      "neighborhood": "반포동",
+      "tags": [
+        "서초",
+        "반포동"
+      ],
+      "address": "서울특별시 서초구 반포대로 333",
+      "lot_address": "반포동 1",
+      "households": 2990,
+      "built_year": 2023,
+      "types": [
+        {
+          "area_m2": 84.98,
+          "status": "pending"
+        },
+        {
+          "area_m2": 84.93,
+          "status": "pending"
+        },
+        {
+          "area_m2": 133.91,
+          "status": "pending"
+        },
+        {
+          "area_m2": 101.97,
+          "status": "pending"
+        }
+      ],
+      "verification": {
+        "status": "pending",
+        "checked_at": null,
+        "notes": "공개 단지정보와 신고 지번 일치. 건별 독립 거래 확인 대기."
+      },
+      "static_sources": [
+        {
+          "organization": "KB부동산",
+          "url": "https://kbland.kr/se/c/381587",
+          "origin": "KB_LAND"
+        }
+      ],
+      "sales_sources": [],
+      "lease_sources": [],
+      "sales": [],
+      "leases": [],
+      "trend": [],
+      "pricing": {
+        "interest": null,
+        "fair_min": null,
+        "fair_max": null,
+        "chase": null
+      },
+      "score": {
+        "asset": null,
+        "value": null,
+        "living": null
+      },
+      "pros": "검증 후 추가",
+      "cons": "동/층/향, 유지보수, 거래 조건 등 추가 검증 필요",
+      "region_code": "11650"
+    },
+    {
+      "id": "sp-ricenz",
+      "name": "리센츠",
+      "region": "송파",
+      "district": "송파",
+      "neighborhood": "잠실동",
+      "tags": [
+        "송파",
+        "잠실동"
+      ],
+      "address": "서울특별시 송파구 올림픽로 135",
+      "lot_address": "잠실동 22",
+      "households": 5563,
+      "built_year": 2008,
+      "types": [
+        {
+          "area_m2": 84.99,
+          "status": "pending"
+        },
+        {
+          "area_m2": 124.22,
+          "status": "pending"
+        }
+      ],
+      "verification": {
+        "status": "pending",
+        "checked_at": null,
+        "notes": "공개 단지정보와 신고 지번 일치. 건별 독립 거래 확인 대기."
+      },
+      "static_sources": [
+        {
+          "organization": "KB부동산",
+          "url": "https://kbland.kr/se/c/15524",
+          "origin": "KB_LAND"
+        }
+      ],
+      "sales_sources": [],
+      "lease_sources": [],
+      "sales": [],
+      "leases": [],
+      "trend": [],
+      "pricing": {
+        "interest": null,
+        "fair_min": null,
+        "fair_max": null,
+        "chase": null
+      },
+      "score": {
+        "asset": null,
+        "value": null,
+        "living": null
+      },
+      "pros": "검증 후 추가",
+      "cons": "동/층/향, 유지보수, 거래 조건 등 추가 검증 필요",
+      "region_code": "11710"
+    },
+    {
+      "id": "sp-els",
+      "name": "잠실엘스",
+      "region": "송파",
+      "district": "송파",
+      "neighborhood": "잠실동",
+      "tags": [
+        "송파",
+        "잠실동"
+      ],
+      "address": "서울특별시 송파구 올림픽로 99",
+      "lot_address": "잠실동 19",
+      "households": 5678,
+      "built_year": 2008,
+      "types": [
+        {
+          "area_m2": 84.8,
+          "status": "pending"
+        },
+        {
+          "area_m2": 84.88,
+          "status": "pending"
+        },
+        {
+          "area_m2": 84.97,
+          "status": "pending"
+        },
+        {
+          "area_m2": 119.93,
+          "status": "pending"
+        }
+      ],
+      "verification": {
+        "status": "pending",
+        "checked_at": null,
+        "notes": "공개 단지정보와 신고 지번 일치. 건별 독립 거래 확인 대기."
+      },
+      "static_sources": [
+        {
+          "organization": "KB부동산",
+          "url": "https://kbland.kr/se/c/15617",
+          "origin": "KB_LAND"
+        }
+      ],
+      "sales_sources": [],
+      "lease_sources": [],
+      "sales": [],
+      "leases": [],
+      "trend": [],
+      "pricing": {
+        "interest": null,
+        "fair_min": null,
+        "fair_max": null,
+        "chase": null
+      },
+      "score": {
+        "asset": null,
+        "value": null,
+        "living": null
+      },
+      "pros": "검증 후 추가",
+      "cons": "동/층/향, 유지보수, 거래 조건 등 추가 검증 필요",
+      "region_code": "11710"
+    },
+    {
+      "id": "bd-grand",
+      "name": "판교푸르지오그랑블",
+      "region": "판교",
+      "district": "판교",
+      "neighborhood": "백현동",
+      "tags": [
+        "판교",
+        "백현동"
+      ],
+      "address": "성남시 분당구 동판교로 123",
+      "lot_address": "백현동 542",
+      "households": 948,
+      "built_year": 2011,
+      "types": [
+        {
+          "area_m2": 117.5193,
+          "status": "pending"
+        }
+      ],
+      "verification": {
+        "status": "pending",
+        "checked_at": null,
+        "notes": "공개 단지정보와 신고 지번 일치. 건별 독립 거래 확인 대기."
+      },
+      "static_sources": [
+        {
+          "organization": "KB부동산",
+          "url": "https://kbland.kr/se/c/22053",
+          "origin": "KB_LAND"
+        }
+      ],
+      "sales_sources": [],
+      "lease_sources": [],
+      "sales": [],
+      "leases": [],
+      "trend": [],
+      "pricing": {
+        "interest": null,
+        "fair_min": null,
+        "fair_max": null,
+        "chase": null
+      },
+      "score": {
+        "asset": null,
+        "value": null,
+        "living": null
+      },
+      "pros": "검증 후 추가",
+      "cons": "동/층/향, 유지보수, 거래 조건 등 추가 검증 필요",
+      "region_code": "41135"
+    },
+    {
+      "id": "bd-baekhyeon",
+      "name": "백현마을2단지",
+      "region": "판교",
+      "district": "판교",
+      "neighborhood": "백현동",
+      "tags": [
+        "판교",
+        "백현동"
+      ],
+      "address": "성남시 분당구 동판교로 122",
+      "lot_address": "백현동 545",
+      "households": 772,
+      "built_year": 2009,
+      "types": [
+        {
+          "area_m2": 101.25,
+          "status": "pending"
+        }
+      ],
+      "verification": {
+        "status": "pending",
+        "checked_at": null,
+        "notes": "공개 단지정보와 신고 지번 일치. 건별 독립 거래 확인 대기."
+      },
+      "static_sources": [
+        {
+          "organization": "KB부동산",
+          "url": "https://kbland.kr/se/c/21190",
+          "origin": "KB_LAND"
+        }
+      ],
+      "sales_sources": [],
+      "lease_sources": [],
+      "sales": [],
+      "leases": [],
+      "trend": [],
+      "pricing": {
+        "interest": null,
+        "fair_min": null,
+        "fair_max": null,
+        "chase": null
+      },
+      "score": {
+        "asset": null,
+        "value": null,
+        "living": null
+      },
+      "pros": "검증 후 추가",
+      "cons": "동/층/향, 유지보수, 거래 조건 등 추가 검증 필요",
+      "region_code": "41135"
     }
   ]
 }

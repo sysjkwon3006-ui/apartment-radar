@@ -232,5 +232,122 @@
       "lot": "상일동 514",
       "source": "https://jusoga.com/b/1174010300101870000020687/%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C-%EA%B0%95%EB%8F%99%EA%B5%AC-%EC%83%81%EC%95%94%EB%A1%9C79%EA%B8%B8-88-%EC%83%81%EC%9D%BC%EB%8F%99-%EA%B3%A0%EB%8D%95%EB%A1%AF%EB%8D%B0%EC%BA%90%EC%8A%AC%EB%B2%A0%EB%84%A4%EB%A3%A8%EC%B2%B4"
     }
+  },
+  "gn-eunma": {
+    "lot": "대치동 316",
+    "households": 4424,
+    "parking": 0.68,
+    "url": "https://kbland.kr/se/c/186",
+    "checked": "2026-12-06",
+    "location": {
+      "lat": 37.4977414,
+      "lng": 127.0650701,
+      "lot": "대치동 316",
+      "source": "https://findby.co.kr/details/06284-116803122005-st-652b04478c641f9e3882f7c8"
+    }
+  },
+  "gn-rexle": {
+    "lot": "도곡동 527",
+    "households": 3002,
+    "parking": 1.48,
+    "url": "https://kbland.kr/se/c/13886",
+    "checked": "2026-12-06",
+    "location": {
+      "lat": 37.4938546,
+      "lng": 127.0509144,
+      "lot": "도곡동 527",
+      "source": "https://findby.co.kr/details/06276-116803122006-st-652b04618c641f9e38833b38"
+    }
+  },
+  "gn-bless": {
+    "lot": "개포동 1280",
+    "households": 1957,
+    "parking": 1.61,
+    "url": "https://kbland.kr/se/c/32909",
+    "checked": "2026-12-06",
+    "location": {
+      "lat": 37.481056,
+      "lng": 127.0641829,
+      "lot": "개포동 1280",
+      "source": "https://ko.findby.co.kr/details/06326-116803122006-st-652b03a68c641f9e388127a8"
+    }
+  },
+  "sc-firstige": {
+    "lot": "반포동 18-1",
+    "households": 2444,
+    "parking": 1.78,
+    "url": "https://kbland.kr/se/c/21363",
+    "checked": "2026-12-06",
+    "location": {
+      "lat": 37.502999,
+      "lng": 126.9997222,
+      "lot": "반포동 18-1",
+      "source": "https://findby.co.kr/details/06547-116502121003-st-652bef374e0223ae18031dab"
+    }
+  },
+  "sc-onebailey": {
+    "lot": "반포동 1",
+    "households": 2990,
+    "parking": 1.82,
+    "url": "https://kbland.kr/se/c/381587",
+    "checked": "2026-12-06",
+    "location": {
+      "lat": 37.5068043,
+      "lng": 126.9981866,
+      "lot": "반포동 1",
+      "source": "https://findby.co.kr/details/06506-116502121003-st-652bef374e0223ae18031da8"
+    }
+  },
+  "sp-ricenz": {
+    "lot": "잠실동 22",
+    "households": 5563,
+    "parking": 1.41,
+    "url": "https://kbland.kr/se/c/15524",
+    "checked": "2026-12-06",
+    "location": {
+      "lat": 37.5133934,
+      "lng": 127.086817,
+      "lot": "잠실동 22",
+      "source": "https://findby.co.kr/details/05502-117103123023-st-652c086ff27008be2c4a89d7"
+    }
+  },
+  "sp-els": {
+    "lot": "잠실동 19",
+    "households": 5678,
+    "parking": 1.35,
+    "url": "https://kbland.kr/se/c/15617",
+    "checked": "2026-12-06",
+    "location": {
+      "lat": 37.5133051,
+      "lng": 127.0815962,
+      "lot": "잠실동 19",
+      "source": "https://findby.co.kr/details/05501-117103123023-st-652c0878f27008be2c4aa2bc"
+    }
+  },
+  "bd-grand": {
+    "lot": "백현동 542",
+    "households": 948,
+    "parking": 1.81,
+    "url": "https://kbland.kr/se/c/22053",
+    "checked": "2026-12-06",
+    "location": {
+      "lat": 37.3933867,
+      "lng": 127.1142119,
+      "lot": "백현동 542",
+      "source": "https://findby.co.kr/details/13528-411353178016-st-652beecb4e0223ae1802442d"
+    }
+  },
+  "bd-baekhyeon": {
+    "lot": "백현동 545",
+    "households": 772,
+    "parking": 1.5,
+    "url": "https://kbland.kr/se/c/21190",
+    "checked": "2026-12-06",
+    "location": {
+      "lat": 37.3932738,
+      "lng": 127.1184656,
+      "lot": "백현동 545",
+      "source": "https://findby.co.kr/details/13527-411353178016-st-652beecb4e0223ae1802442e"
+    }
   }
 }
