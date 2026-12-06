@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
-  "generated_at_utc": "2026-12-06T05:03:02+00:00",
-  "underlying_molit_run": "2026-12-05T00:39:03+00:00",
+  "generated_at_utc": "2026-12-06T05:15:01+00:00",
+  "underlying_molit_run": "2026-12-06T05:15:00+00:00",
   "basis": "STAGING ONLY: exact region + legal lot + subtype area; name must also match for exact-name class",
   "disclaimer": "NOT INDEPENDENTLY VERIFIED. No ranking, valuation, or approved transactions derived from this file.",
   "totals": {
@@ -9,10 +9,10 @@
     "name_needs_review": 0,
     "address_area_name_exact": 534,
     "ambiguous_registry_match": 0,
-    "registered_lot_but_area_unlisted": 235,
-    "not_in_registry": 27957,
-    "staged_rows": 30541,
-    "raw_missing_lot": 1815,
+    "registered_lot_but_area_unlisted": 547,
+    "not_in_registry": 52236,
+    "staged_rows": 56765,
+    "raw_missing_lot": 3448,
     "registry_candidates": 27,
     "registry_without_exact_lot": 0,
     "provisional_complexes_with_rows": 25,
@@ -38,9 +38,37 @@
     {
       "reason": "registered_lot_but_area_unlisted",
       "region_code": "41135",
+      "lot": "백현동 542",
+      "raw_apartment": "판교푸르지오그랑블",
+      "raw_area": 98.986
+    },
+    {
+      "reason": "registered_lot_but_area_unlisted",
+      "region_code": "11710",
+      "lot": "잠실동 19",
+      "raw_apartment": "잠실엘스",
+      "raw_area": 59.96
+    },
+    {
+      "reason": "registered_lot_but_area_unlisted",
+      "region_code": "41290",
+      "lot": "부림동 96",
+      "raw_apartment": "센트럴파크푸르지오써밋",
+      "raw_area": 59.92
+    },
+    {
+      "reason": "registered_lot_but_area_unlisted",
+      "region_code": "41135",
       "lot": "수내동 55",
       "raw_apartment": "파크타운(롯데)",
       "raw_area": 131.49
+    },
+    {
+      "reason": "registered_lot_but_area_unlisted",
+      "region_code": "11710",
+      "lot": "잠실동 19",
+      "raw_apartment": "잠실엘스",
+      "raw_area": 59.96
     },
     {
       "reason": "registered_lot_but_area_unlisted",
@@ -48,6 +76,13 @@
       "lot": "개포동 1280",
       "raw_apartment": "래미안블레스티지",
       "raw_area": 84.943
+    },
+    {
+      "reason": "registered_lot_but_area_unlisted",
+      "region_code": "11650",
+      "lot": "우면동 717",
+      "raw_apartment": "서초네이처힐3단지",
+      "raw_area": 59.99
     },
     {
       "reason": "registered_lot_but_area_unlisted",
@@ -61,7 +96,35 @@
       "region_code": "11740",
       "lot": "상일동 514",
       "raw_apartment": "고덕롯데캐슬베네루체",
+      "raw_area": 59.981
+    },
+    {
+      "reason": "registered_lot_but_area_unlisted",
+      "region_code": "11740",
+      "lot": "상일동 514",
+      "raw_apartment": "고덕롯데캐슬베네루체",
       "raw_area": 84.146
+    },
+    {
+      "reason": "registered_lot_but_area_unlisted",
+      "region_code": "11710",
+      "lot": "잠실동 19",
+      "raw_apartment": "잠실엘스",
+      "raw_area": 59.96
+    },
+    {
+      "reason": "registered_lot_but_area_unlisted",
+      "region_code": "11650",
+      "lot": "우면동 773",
+      "raw_apartment": "서초힐스",
+      "raw_area": 74.97
+    },
+    {
+      "reason": "registered_lot_but_area_unlisted",
+      "region_code": "11650",
+      "lot": "우면동 717",
+      "raw_apartment": "서초네이처힐3단지",
+      "raw_area": 59.99
     },
     {
       "reason": "registered_lot_but_area_unlisted",
@@ -69,6 +132,20 @@
       "lot": "수내동 34",
       "raw_apartment": "양지마을(금호1)",
       "raw_area": 84.9
+    },
+    {
+      "reason": "registered_lot_but_area_unlisted",
+      "region_code": "11710",
+      "lot": "잠실동 19",
+      "raw_apartment": "잠실엘스",
+      "raw_area": 59.96
+    },
+    {
+      "reason": "registered_lot_but_area_unlisted",
+      "region_code": "11680",
+      "lot": "개포동 1280",
+      "raw_apartment": "래미안블레스티지",
+      "raw_area": 59.967
     },
     {
       "reason": "registered_lot_but_area_unlisted",
@@ -79,6 +156,27 @@
     },
     {
       "reason": "registered_lot_but_area_unlisted",
+      "region_code": "41290",
+      "lot": "부림동 96",
+      "raw_apartment": "센트럴파크푸르지오써밋",
+      "raw_area": 59.92
+    },
+    {
+      "reason": "registered_lot_but_area_unlisted",
+      "region_code": "41290",
+      "lot": "갈현동 824",
+      "raw_apartment": "과천푸르지오벨라르테",
+      "raw_area": 74.9912
+    },
+    {
+      "reason": "registered_lot_but_area_unlisted",
+      "region_code": "11710",
+      "lot": "잠실동 19",
+      "raw_apartment": "잠실엘스",
+      "raw_area": 59.96
+    },
+    {
+      "reason": "registered_lot_but_area_unlisted",
       "region_code": "11680",
       "lot": "도곡동 527",
       "raw_apartment": "도곡렉슬",
@@ -90,6 +188,27 @@
       "lot": "도곡동 527",
       "raw_apartment": "도곡렉슬",
       "raw_area": 119.8906
+    },
+    {
+      "reason": "registered_lot_but_area_unlisted",
+      "region_code": "11650",
+      "lot": "우면동 773",
+      "raw_apartment": "서초힐스",
+      "raw_area": 74.95
+    },
+    {
+      "reason": "registered_lot_but_area_unlisted",
+      "region_code": "41290",
+      "lot": "부림동 96",
+      "raw_apartment": "센트럴파크푸르지오써밋",
+      "raw_area": 59.92
+    },
+    {
+      "reason": "registered_lot_but_area_unlisted",
+      "region_code": "41135",
+      "lot": "백현동 542",
+      "raw_apartment": "판교푸르지오그랑블",
+      "raw_area": 98.986
     },
     {
       "reason": "registered_lot_but_area_unlisted",
@@ -100,6 +219,20 @@
     },
     {
       "reason": "registered_lot_but_area_unlisted",
+      "region_code": "41135",
+      "lot": "금곡동 192",
+      "raw_apartment": "두산위브트레지움",
+      "raw_area": 147.52
+    },
+    {
+      "reason": "registered_lot_but_area_unlisted",
+      "region_code": "11710",
+      "lot": "잠실동 19",
+      "raw_apartment": "잠실엘스",
+      "raw_area": 59.96
+    },
+    {
+      "reason": "registered_lot_but_area_unlisted",
       "region_code": "11680",
       "lot": "도곡동 527",
       "raw_apartment": "도곡렉슬",
@@ -111,6 +244,48 @@
       "lot": "도곡동 527",
       "raw_apartment": "도곡렉슬",
       "raw_area": 120.8233
+    },
+    {
+      "reason": "registered_lot_but_area_unlisted",
+      "region_code": "41290",
+      "lot": "부림동 96",
+      "raw_apartment": "센트럴파크푸르지오써밋",
+      "raw_area": 59.92
+    },
+    {
+      "reason": "registered_lot_but_area_unlisted",
+      "region_code": "41290",
+      "lot": "갈현동 824",
+      "raw_apartment": "과천푸르지오벨라르테",
+      "raw_area": 99.9941
+    },
+    {
+      "reason": "registered_lot_but_area_unlisted",
+      "region_code": "41290",
+      "lot": "원문동 4",
+      "raw_apartment": "래미안슈르",
+      "raw_area": 59.973
+    },
+    {
+      "reason": "registered_lot_but_area_unlisted",
+      "region_code": "11710",
+      "lot": "잠실동 19",
+      "raw_apartment": "잠실엘스",
+      "raw_area": 59.96
+    },
+    {
+      "reason": "registered_lot_but_area_unlisted",
+      "region_code": "11650",
+      "lot": "우면동 773",
+      "raw_apartment": "서초힐스",
+      "raw_area": 59.89
+    },
+    {
+      "reason": "registered_lot_but_area_unlisted",
+      "region_code": "11650",
+      "lot": "우면동 773",
+      "raw_apartment": "서초힐스",
+      "raw_area": 74.96
     },
     {
       "reason": "registered_lot_but_area_unlisted",
@@ -121,10 +296,31 @@
     },
     {
       "reason": "registered_lot_but_area_unlisted",
+      "region_code": "11710",
+      "lot": "잠실동 19",
+      "raw_apartment": "잠실엘스",
+      "raw_area": 59.96
+    },
+    {
+      "reason": "registered_lot_but_area_unlisted",
       "region_code": "11680",
       "lot": "도곡동 527",
       "raw_apartment": "도곡렉슬",
       "raw_area": 134.9023
+    },
+    {
+      "reason": "registered_lot_but_area_unlisted",
+      "region_code": "11650",
+      "lot": "우면동 717",
+      "raw_apartment": "서초네이처힐3단지",
+      "raw_area": 59.99
+    },
+    {
+      "reason": "registered_lot_but_area_unlisted",
+      "region_code": "41290",
+      "lot": "원문동 4",
+      "raw_apartment": "래미안슈르",
+      "raw_area": 59.973
     },
     {
       "reason": "registered_lot_but_area_unlisted",
@@ -156,6 +352,34 @@
     },
     {
       "reason": "registered_lot_but_area_unlisted",
+      "region_code": "41135",
+      "lot": "백현동 542",
+      "raw_apartment": "판교푸르지오그랑블",
+      "raw_area": 97.7136
+    },
+    {
+      "reason": "registered_lot_but_area_unlisted",
+      "region_code": "41135",
+      "lot": "서현동 96",
+      "raw_apartment": "시범우성",
+      "raw_area": 64.8
+    },
+    {
+      "reason": "registered_lot_but_area_unlisted",
+      "region_code": "11710",
+      "lot": "잠실동 19",
+      "raw_apartment": "잠실엘스",
+      "raw_area": 59.96
+    },
+    {
+      "reason": "registered_lot_but_area_unlisted",
+      "region_code": "11710",
+      "lot": "잠실동 19",
+      "raw_apartment": "잠실엘스",
+      "raw_area": 59.96
+    },
+    {
+      "reason": "registered_lot_but_area_unlisted",
       "region_code": "11680",
       "lot": "도곡동 527",
       "raw_apartment": "도곡렉슬",
@@ -163,10 +387,10 @@
     },
     {
       "reason": "registered_lot_but_area_unlisted",
-      "region_code": "41465",
-      "lot": "성복동 789",
-      "raw_apartment": "성복역롯데캐슬골드타운",
-      "raw_area": 84.9979
+      "region_code": "11650",
+      "lot": "반포동 1",
+      "raw_apartment": "래미안원베일리",
+      "raw_area": 59.96
     },
     {
       "reason": "registered_lot_but_area_unlisted",
@@ -181,6 +405,27 @@
       "lot": "성복동 789",
       "raw_apartment": "성복역롯데캐슬골드타운",
       "raw_area": 84.9979
+    },
+    {
+      "reason": "registered_lot_but_area_unlisted",
+      "region_code": "41465",
+      "lot": "성복동 789",
+      "raw_apartment": "성복역롯데캐슬골드타운",
+      "raw_area": 84.9979
+    },
+    {
+      "reason": "registered_lot_but_area_unlisted",
+      "region_code": "41290",
+      "lot": "원문동 4",
+      "raw_apartment": "래미안슈르",
+      "raw_area": 59.973
+    },
+    {
+      "reason": "registered_lot_but_area_unlisted",
+      "region_code": "41290",
+      "lot": "부림동 96",
+      "raw_apartment": "센트럴파크푸르지오써밋",
+      "raw_area": 59.92
     },
     {
       "reason": "registered_lot_but_area_unlisted",
@@ -195,251 +440,6 @@
       "lot": "백현동 545",
       "raw_apartment": "백현마을2단지",
       "raw_area": 118.41
-    },
-    {
-      "reason": "registered_lot_but_area_unlisted",
-      "region_code": "11740",
-      "lot": "상일동 514",
-      "raw_apartment": "고덕롯데캐슬베네루체",
-      "raw_area": 84.146
-    },
-    {
-      "reason": "registered_lot_but_area_unlisted",
-      "region_code": "11680",
-      "lot": "개포동 1280",
-      "raw_apartment": "래미안블레스티지",
-      "raw_area": 84.943
-    },
-    {
-      "reason": "registered_lot_but_area_unlisted",
-      "region_code": "11650",
-      "lot": "우면동 773",
-      "raw_apartment": "서초힐스",
-      "raw_area": 84.93
-    },
-    {
-      "reason": "registered_lot_but_area_unlisted",
-      "region_code": "41465",
-      "lot": "성복동 789",
-      "raw_apartment": "성복역롯데캐슬골드타운",
-      "raw_area": 84.9979
-    },
-    {
-      "reason": "registered_lot_but_area_unlisted",
-      "region_code": "41290",
-      "lot": "원문동 4",
-      "raw_apartment": "래미안슈르",
-      "raw_area": 84.961
-    },
-    {
-      "reason": "registered_lot_but_area_unlisted",
-      "region_code": "41135",
-      "lot": "서현동 96",
-      "raw_apartment": "시범우성",
-      "raw_area": 84.6
-    },
-    {
-      "reason": "registered_lot_but_area_unlisted",
-      "region_code": "41135",
-      "lot": "금곡동 141",
-      "raw_apartment": "청솔마을(대원)",
-      "raw_area": 101.67
-    },
-    {
-      "reason": "registered_lot_but_area_unlisted",
-      "region_code": "41135",
-      "lot": "서현동 96",
-      "raw_apartment": "시범우성",
-      "raw_area": 134.04
-    },
-    {
-      "reason": "registered_lot_but_area_unlisted",
-      "region_code": "11680",
-      "lot": "도곡동 527",
-      "raw_apartment": "도곡렉슬",
-      "raw_area": 120.8233
-    },
-    {
-      "reason": "registered_lot_but_area_unlisted",
-      "region_code": "11680",
-      "lot": "개포동 1280",
-      "raw_apartment": "래미안블레스티지",
-      "raw_area": 84.943
-    },
-    {
-      "reason": "registered_lot_but_area_unlisted",
-      "region_code": "11650",
-      "lot": "우면동 773",
-      "raw_apartment": "서초힐스",
-      "raw_area": 84.95
-    },
-    {
-      "reason": "registered_lot_but_area_unlisted",
-      "region_code": "41135",
-      "lot": "백현동 545",
-      "raw_apartment": "백현마을2단지",
-      "raw_area": 84.82
-    },
-    {
-      "reason": "registered_lot_but_area_unlisted",
-      "region_code": "41135",
-      "lot": "금곡동 141",
-      "raw_apartment": "청솔마을(대원)",
-      "raw_area": 101.67
-    },
-    {
-      "reason": "registered_lot_but_area_unlisted",
-      "region_code": "11740",
-      "lot": "상일동 514",
-      "raw_apartment": "고덕롯데캐슬베네루체",
-      "raw_area": 122.082
-    },
-    {
-      "reason": "registered_lot_but_area_unlisted",
-      "region_code": "11680",
-      "lot": "개포동 1280",
-      "raw_apartment": "래미안블레스티지",
-      "raw_area": 126.971
-    },
-    {
-      "reason": "registered_lot_but_area_unlisted",
-      "region_code": "11650",
-      "lot": "반포동 1",
-      "raw_apartment": "래미안원베일리",
-      "raw_area": 84.97
-    },
-    {
-      "reason": "registered_lot_but_area_unlisted",
-      "region_code": "11650",
-      "lot": "우면동 717",
-      "raw_apartment": "서초네이처힐3단지",
-      "raw_area": 84.84
-    },
-    {
-      "reason": "registered_lot_but_area_unlisted",
-      "region_code": "41135",
-      "lot": "서현동 96",
-      "raw_apartment": "시범우성",
-      "raw_area": 84.6
-    },
-    {
-      "reason": "registered_lot_but_area_unlisted",
-      "region_code": "41135",
-      "lot": "서현동 96",
-      "raw_apartment": "시범우성",
-      "raw_area": 129.0
-    },
-    {
-      "reason": "registered_lot_but_area_unlisted",
-      "region_code": "11680",
-      "lot": "도곡동 527",
-      "raw_apartment": "도곡렉슬",
-      "raw_area": 119.8906
-    },
-    {
-      "reason": "registered_lot_but_area_unlisted",
-      "region_code": "11680",
-      "lot": "개포동 1280",
-      "raw_apartment": "래미안블레스티지",
-      "raw_area": 113.808
-    },
-    {
-      "reason": "registered_lot_but_area_unlisted",
-      "region_code": "11680",
-      "lot": "도곡동 527",
-      "raw_apartment": "도곡렉슬",
-      "raw_area": 120.8233
-    },
-    {
-      "reason": "registered_lot_but_area_unlisted",
-      "region_code": "11650",
-      "lot": "우면동 773",
-      "raw_apartment": "서초힐스",
-      "raw_area": 84.95
-    },
-    {
-      "reason": "registered_lot_but_area_unlisted",
-      "region_code": "11650",
-      "lot": "우면동 717",
-      "raw_apartment": "서초네이처힐3단지",
-      "raw_area": 84.84
-    },
-    {
-      "reason": "registered_lot_but_area_unlisted",
-      "region_code": "41135",
-      "lot": "수내동 36",
-      "raw_apartment": "양지마을(2단지)(청구)",
-      "raw_area": 84.6
-    },
-    {
-      "reason": "registered_lot_but_area_unlisted",
-      "region_code": "11680",
-      "lot": "개포동 1280",
-      "raw_apartment": "래미안블레스티지",
-      "raw_area": 126.928
-    },
-    {
-      "reason": "registered_lot_but_area_unlisted",
-      "region_code": "41290",
-      "lot": "원문동 4",
-      "raw_apartment": "래미안슈르",
-      "raw_area": 84.961
-    },
-    {
-      "reason": "registered_lot_but_area_unlisted",
-      "region_code": "41465",
-      "lot": "성복동 814",
-      "raw_apartment": "성복역롯데캐슬파크나인",
-      "raw_area": 101.82
-    },
-    {
-      "reason": "registered_lot_but_area_unlisted",
-      "region_code": "41290",
-      "lot": "갈현동 824",
-      "raw_apartment": "과천푸르지오벨라르테",
-      "raw_area": 84.0
-    },
-    {
-      "reason": "registered_lot_but_area_unlisted",
-      "region_code": "41135",
-      "lot": "수내동 55",
-      "raw_apartment": "파크타운(롯데)",
-      "raw_area": 131.49
-    },
-    {
-      "reason": "registered_lot_but_area_unlisted",
-      "region_code": "11680",
-      "lot": "도곡동 527",
-      "raw_apartment": "도곡렉슬",
-      "raw_area": 114.9931
-    },
-    {
-      "reason": "registered_lot_but_area_unlisted",
-      "region_code": "11680",
-      "lot": "도곡동 527",
-      "raw_apartment": "도곡렉슬",
-      "raw_area": 119.8906
-    },
-    {
-      "reason": "registered_lot_but_area_unlisted",
-      "region_code": "11680",
-      "lot": "도곡동 527",
-      "raw_apartment": "도곡렉슬",
-      "raw_area": 119.8906
-    },
-    {
-      "reason": "registered_lot_but_area_unlisted",
-      "region_code": "11680",
-      "lot": "도곡동 527",
-      "raw_apartment": "도곡렉슬",
-      "raw_area": 120.8233
-    },
-    {
-      "reason": "registered_lot_but_area_unlisted",
-      "region_code": "11650",
-      "lot": "반포동 1",
-      "raw_apartment": "래미안원베일리",
-      "raw_area": 84.99
     }
   ],
   "candidate_groups": [
