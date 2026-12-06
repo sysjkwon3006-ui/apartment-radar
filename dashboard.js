@@ -192,11 +192,15 @@ function locationPanel(c){
  const lot=region && c.lot_address ? region.name+" "+c.lot_address : "";
  const address=lot || c.address;
  if(!address)return '<section class="detail-box"><h3>단지 위치</h3><p>주소 확인 중</p></section>';
- const query=encodeURIComponent(address);
+ const pin=S.facts[c.id]?.location;
+ const located=pin && pin.lot===c.lot_address && Number.isFinite(pin.lat) && Number.isFinite(pin.lng);
+ const coords=located ? pin.lat+","+pin.lng : "";
+ const kakao=located ? "map/"+encodeURIComponent(c.name)+","+coords : "search/"+encodeURIComponent(address);
+ const bounds=located ? [pin.lng-0.006,pin.lat-0.003,pin.lng+0.006,pin.lat+0.003].join(",") : "";
+ const map=located ? '<iframe title="'+ESC(c.name)+' 위치 지도" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox='+bounds+'&amp;layer=mapnik&amp;marker='+coords+'"></iframe>' : "";
  return '<section class="detail-box location-panel"><div class="location-head"><h3>단지 위치</h3>'+
-  '<a class="text-btn" target="_blank" rel="noopener noreferrer" href="https://map.kakao.com/link/search/'+ESC(query)+'">카카오맵에서 열기 ↗</a></div>'+
-  '<p>'+ESC(address)+'</p>'+
-  '<iframe title="'+ESC(c.name)+' 위치 지도" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?hl=ko&amp;q='+ESC(query)+'&amp;z=16&amp;output=embed"></iframe></section>';
+  '<a class="text-btn" target="_blank" rel="noopener noreferrer" href="https://map.kakao.com/link/'+ESC(kakao)+'">카카오맵에서 열기 ↗</a></div>'+
+  '<p>'+ESC(address)+'</p>'+map+'</section>';
 }
 function trialDetail(id,area){
  const x=candidateUnits().find(x=>x.id===id&&String(x.area)===String(area));if(!x)return;

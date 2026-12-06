@@ -4,125 +4,233 @@
     "households": 504,
     "parking": 1.71,
     "url": "https://kbland.kr/se/c/50172",
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "location": {
+      "lat": 37.4108669,
+      "lng": 126.9890872,
+      "lot": "갈현동 824",
+      "source": "https://findby.co.kr/details/13824-412903353554-st-652b1f938c641f9e38941dfa"
+    }
   },
   "gw-central": {
     "lot": "부림동 96",
     "households": 1317,
     "parking": 1.54,
     "url": "https://kbland.kr/se/c/40395",
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "location": {
+      "lat": 37.431655,
+      "lng": 127.0011124,
+      "lot": "부림동 96",
+      "source": "https://findby.co.kr/details/13832-412903195020-st-652b20fb8c641f9e38949b8d"
+    }
   },
   "gw-raemian": {
     "lot": "원문동 4",
     "households": 2899,
     "parking": 1.75,
     "url": "https://kbland.kr/se/c/15555",
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "location": {
+      "lat": 37.4209137,
+      "lng": 126.9921741,
+      "lot": "원문동 4",
+      "source": "https://findby.co.kr/details/13835-412903195020-st-652b20fd8c641f9e38949c55"
+    }
   },
   "gw-prugio": {
     "lot": "중앙동 101",
     "households": 1571,
     "parking": 1.77,
     "url": "https://kbland.kr/se/c/46375",
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "location": {
+      "lat": 37.4314031,
+      "lng": 126.9928895,
+      "lot": "중앙동 101",
+      "source": "https://findby.co.kr/details/13804-412903195003-st-652b21ad8c641f9e3894d9bf"
+    }
   },
   "bd-yangji2": {
     "lot": "수내동 36",
     "households": 896,
     "parking": 1.39,
     "url": "https://kbland.kr/se/c/4591",
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "location": {
+      "lat": 37.3754083,
+      "lng": 127.1203243,
+      "lot": "수내동 36",
+      "source": "https://findby.co.kr/details/13597-411353180003-st-652beef04e0223ae18029298"
+    }
   },
   "bd-yangji1": {
     "lot": "수내동 34",
     "households": 1490,
     "parking": 1.34,
     "url": "https://kbland.kr/se/c/4592",
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "location": {
+      "lat": 37.3788694,
+      "lng": 127.1184705,
+      "lot": "수내동 34",
+      "source": "https://findby.co.kr/details/13597-411353180039-st-652beef04e0223ae18029297"
+    }
   },
   "bd-parktown": {
     "lot": "수내동 55",
     "households": 842,
     "parking": 2,
     "url": "https://kbland.kr/se/c/4636",
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "location": {
+      "lat": 37.3721171,
+      "lng": 127.1183466,
+      "lot": "수내동 55",
+      "source": "https://findby.co.kr/details/13599-411353180003-st-652beef04e0223ae180292c3"
+    }
   },
   "bd-sibeom": {
     "lot": "서현동 96",
     "households": 1874,
     "parking": 1.05,
     "url": "https://kbland.kr/se/c/4599",
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "location": {
+      "lat": 37.3798328,
+      "lng": 127.1328794,
+      "lot": "서현동 96",
+      "source": "https://findby.co.kr/details/13589-411353180049-st-652beedd4e0223ae18026df9"
+    }
   },
   "bd-sangrok": {
     "lot": "정자동 121",
     "households": 1762,
     "parking": 1.16,
     "url": "https://kbland.kr/se/c/4639",
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "location": {
+      "lat": 37.364187,
+      "lng": 127.1120963,
+      "lot": "정자동 121",
+      "source": "https://findby.co.kr/details/13611-411353180003-st-652bef284e0223ae18030721"
+    }
   },
   "bd-parkview": {
     "lot": "정자동 6",
     "households": 1829,
     "parking": 1.65,
     "url": "https://kbland.kr/se/c/12634",
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "location": {
+      "lat": 37.3750981,
+      "lng": 127.1069816,
+      "lot": "정자동 6",
+      "source": "https://ko.findby.co.kr/details/13554-411353180021-st-652bef284e0223ae1803074a"
+    }
   },
   "bd-cheongsol": {
     "lot": "금곡동 141",
     "households": 820,
     "parking": 1.45,
     "url": "https://kbland.kr/se/c/4645",
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "location": {
+      "lat": 37.351725489407,
+      "lng": 127.1136605263,
+      "lot": "금곡동 141",
+      "source": "https://jusoga.com/b/4113511100101410000011594/%EA%B2%BD%EA%B8%B0%EB%8F%84-%EC%84%B1%EB%82%A8%EC%8B%9C-%EB%B6%84%EB%8B%B9%EA%B5%AC-%EB%AF%B8%EA%B8%88%EB%A1%9C-215-%EA%B8%88%EA%B3%A1%EB%8F%99-%EC%B2%AD%EC%86%94%EB%A7%88%EC%9D%84"
+    }
   },
   "bd-doosan": {
     "lot": "금곡동 192",
     "households": 656,
     "parking": 1.7,
     "url": "https://kbland.kr/se/c/12319",
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "location": {
+      "lat": 37.3553132,
+      "lng": 127.1052581,
+      "lot": "금곡동 192",
+      "source": "https://findby.co.kr/details/13613-411353180021-st-652beeb94e0223ae18021f7d"
+    }
   },
   "su-clasiel": {
     "lot": "성복동 819",
     "households": 1094,
     "parking": 1.41,
     "url": "https://kbland.kr/se/c/42205",
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "location": {
+      "lat": 37.3139052,
+      "lng": 127.0729317,
+      "lot": "성복동 819",
+      "source": "https://findby.co.kr/details/16856-414653205009-st-652c0fbcf27008be2c603f5f"
+    }
   },
   "su-gold": {
     "lot": "성복동 789",
     "households": 2356,
     "parking": 1.19,
     "url": "https://kbland.kr/se/c/32204",
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "location": {
+      "lat": 37.3125615,
+      "lng": 127.0832314,
+      "lot": "성복동 789",
+      "source": "https://findby.co.kr/details/16847-414653205010-st-652c0fbcf27008be2c603f5e"
+    }
   },
   "su-parknine": {
     "lot": "성복동 814",
     "households": 534,
     "parking": 1.35,
     "url": "https://kbland.kr/se/c/40644",
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "location": {
+      "lat": 37.3112818,
+      "lng": 127.074614,
+      "lot": "성복동 814",
+      "source": "https://findby.co.kr/details/16856-414653205009-st-652c0fbcf27008be2c603f60"
+    }
   },
   "se-hills": {
     "lot": "우면동 773",
     "households": 1082,
     "parking": 1.17,
     "url": "https://kbland.kr/se/c/24933",
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "location": {
+      "lat": 37.456290586215,
+      "lng": 127.01765758278,
+      "lot": "우면동 773",
+      "source": "https://jusoga.com/b/1165010300105330000000001/%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C-%EC%84%9C%EC%B4%88%EA%B5%AC-%EC%96%91%EC%9E%AC%EB%8C%80%EB%A1%9C2%EA%B8%B8-90-%EC%9A%B0%EB%A9%B4%EB%8F%99-%EC%84%9C%EC%B4%88%ED%9E%90%EC%8A%A4"
+    }
   },
   "se-nature": {
     "lot": "우면동 717",
     "households": 1251,
     "parking": 1.13,
     "url": "https://kbland.kr/se/c/26688",
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "location": {
+      "lat": 37.464692,
+      "lng": 127.027889,
+      "lot": "우면동 717",
+      "source": "https://findby.co.kr/details/06764-116504163582-st-652bf02d4e0223ae1804ff52"
+    }
   },
   "gd-beneruce": {
     "lot": "상일동 514",
     "households": 1859,
     "parking": 1.34,
     "url": "https://kbland.kr/se/c/37606",
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "location": {
+      "lat": 37.549134779258,
+      "lng": 127.16610085959,
+      "lot": "상일동 514",
+      "source": "https://jusoga.com/b/1174010300101870000020687/%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C-%EA%B0%95%EB%8F%99%EA%B5%AC-%EC%83%81%EC%95%94%EB%A1%9C79%EA%B8%B8-88-%EC%83%81%EC%9D%BC%EB%8F%99-%EA%B3%A0%EB%8D%95%EB%A1%AF%EB%8D%B0%EC%BA%90%EC%8A%AC%EB%B2%A0%EB%84%A4%EB%A3%A8%EC%B2%B4"
+    }
   }
 }
