@@ -93,7 +93,7 @@ function sortCandidates(rows,how){
 }
 function candidateCard(x,num,full){
  const ratio=x.sales.length&&x.leases.length?100*meanMed(x.leases.map(t=>t.deposit_100m))/x.median:null;
- return '<article class="complex-card trial-card">'+
+ return '<article class="complex-card trial-card location-card">'+
  '<div class="card-head"><span class="pill warning">'+(full?"국토부 1차 참고":"실거래 표본 부족")+'</span><small>'+(full?"비교 "+num:"순위 없음")+'</small></div>'+
  '<h3>'+ESC(x.complex.name)+' <span class="trial-area">'+ESC(x.area)+'㎡</span></h3>'+
  '<p>'+ESC(x.complex.neighborhood||"")+" · "+ESC(x.complex.households)+'세대 (정적정보 재검증 대기)</p>'+
@@ -101,10 +101,10 @@ function candidateCard(x,num,full){
  '<div class="trial-price">'+range(x.sales.map(t=>t.price_100m))+'</div>'+
  '<p>중개 신고 '+x.sales.length+'건'+(x.date?" · 최신 "+ESC(x.date):"")+'</p>'+
  '<p>신규 전세 '+x.leases.length+'건 · '+(ratio!==null?"참고 전세가율 "+ratio.toFixed(1)+"%":"전세가율 미산정")+'</p>'+
- '<div class="card-foot"><small>독립 2차 확인 전</small><button type="button" class="text-btn" data-candidate="'+ESC(x.id)+'" data-unit="'+ESC(x.area)+'">점수 근거·거래 보기 →</button></div></article>';
+ '<div class="card-foot"><small>독립 2차 확인 전</small><button type="button" class="text-btn" data-candidate="'+ESC(x.id)+'" data-unit="'+ESC(x.area)+'">위치·점수·거래 보기 →</button></div></article>';
 }
 function approvedCard(c){
- return '<article class="complex-card"><span class="pill">검증 완료</span><h3>'+ESC(c.name)+'</h3><p>'+ESC(c.address||"")+'</p><div class="meta"><span>'+ESC(c.households)+'세대</span><span>승인일 '+ESC(c.verification.checked_at)+'</span></div><div class="card-foot"><small>건별 독립 확인 완료</small><button class="text-btn" data-reviewed="'+ESC(c.id)+'">상세 보기 →</button></div></article>';
+ return '<article class="complex-card location-card"><span class="pill">검증 완료</span><h3>'+ESC(c.name)+'</h3><p>'+ESC(c.address||"")+'</p><div class="meta"><span>'+ESC(c.households)+'세대</span><span>승인일 '+ESC(c.verification.checked_at)+'</span></div><div class="card-foot"><small>건별 독립 확인 완료</small><button class="text-btn" data-reviewed="'+ESC(c.id)+'">위치·상세 보기 →</button></div></article>';
 }
 function renderVerified(f){
  const list=[];
@@ -187,12 +187,23 @@ function chart(pts){
  return'<circle cx="'+cx.toFixed(2)+'" cy="'+cy.toFixed(2)+'" r="5.5" fill="#2465ad"><title>'+ESC(pt.month)+": "+ESC(pt.median)+"억 ("+ESC(pt.count)+"건)</title></circle>";}).join("");
  return'<svg role="img" aria-label="최근 24개월 거래가 있는 달만 찍은 산점도. 빈 달 보간 없음" viewBox="0 0 660 210" width="100%"><line x1="43" y1="183" x2="613" y2="183" stroke="#b9c8da"/><text x="2" y="30" fill="#64748b" font-size="11">'+max+'억</text><text x="2" y="183" fill="#64748b" font-size="11">'+min+'억</text>'+marks+'</svg>';
 }
+function locationPanel(c){
+ const region=S.regions.find(r=>r.code===registryCode(c));
+ const lot=region && c.lot_address ? region.name+" "+c.lot_address : "";
+ const address=lot || c.address;
+ if(!address)return '<section class="detail-box"><h3>단지 위치</h3><p>주소 확인 중</p></section>';
+ const query=encodeURIComponent(address);
+ return '<section class="detail-box location-panel"><div class="location-head"><h3>단지 위치</h3>'+
+  '<a class="text-btn" target="_blank" rel="noopener noreferrer" href="https://map.kakao.com/link/search/'+ESC(query)+'">카카오맵에서 열기 ↗</a></div>'+
+  '<p>'+ESC(address)+'</p>'+
+  '<iframe title="'+ESC(c.name)+' 위치 지도" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?hl=ko&amp;q='+ESC(query)+'&amp;z=16&amp;output=embed"></iframe></section>';
+}
 function trialDetail(id,area){
  const x=candidateUnits().find(x=>x.id===id&&String(x.area)===String(area));if(!x)return;
  const sales=x.sales,leases=x.leases;const hist=distinctTransactions(x.history?.sales?.filter(saleT).map(y=>({...y,contract_date:y.date}))||sales);
  const ratio=sales.length&&leases.length?100*meanMed(leases.map(y=>y.deposit_100m))/x.median:null;
  $("trial-detail-title").textContent=x.complex.name+" · 전용 "+x.area+"㎡";
- $("trial-detail-body").innerHTML='<div class="trial-alert"><strong>국토부 1차 신고자료 — 독립 2차 검증 전</strong><p>유사 단지와 혼동하지 않도록 지번·면적·신고명을 확인한 후 사용하세요. 거래지연·정정 가능성이 있어요. 동일 날짜·층·면적·금액과 계약조건의 중복 신고는 1개 표본으로 표시합니다.</p></div>'+
+ $("trial-detail-body").innerHTML=locationPanel(x.complex)+'<div class="trial-alert"><strong>국토부 1차 신고자료 — 독립 2차 검증 전</strong><p>유사 단지와 혼동하지 않도록 지번·면적·신고명을 확인한 후 사용하세요. 거래지연·정정 가능성이 있어요. 동일 날짜·층·면적·금액과 계약조건의 중복 신고는 1개 표본으로 표시합니다.</p></div>'+
  '<div class="detail-grid"><div class="detail-box"><h3>등록 단지정보 (2차 확인 대기)</h3><dl><dt>주소</dt><dd>'+ESC(x.complex.address||"—")+'</dd><dt>지번</dt><dd>'+ESC(x.complex.lot_address||"—")+'</dd><dt>세대수</dt><dd>'+ESC(x.complex.households??"—")+'</dd><dt>준공연도</dt><dd>'+ESC(x.complex.built_year??"—")+'</dd></dl></div>'+
  '<div class="detail-box"><h3>최근 실거래 표본</h3><dl><dt>중개 매매 3~5건</dt><dd>'+range(sales.map(y=>y.price_100m))+'</dd><dt>신규 전세</dt><dd>'+range(leases.map(y=>y.deposit_100m))+'</dd><dt>참고 전세가율</dt><dd>'+(ratio===null?"산출 보류":ratio.toFixed(1)+"%")+'</dd><dt>관심·적정·추격가격</dt><dd>2차 교차검증 전 미산정</dd></dl></div>'+
  '<div class="detail-box"><h3>매매 계약일·층·가격</h3>'+table(sales,"price_100m")+'</div>'+
@@ -225,7 +236,7 @@ function setup(){
    const c=S.registry.find(c=>c.id===reviewed.dataset.reviewed);
    const types=ApartmentReview.approvedTypes(c).filter(t=>unitOK(t.area,filters()));
    $("detail").hidden=false;$("detail-title").textContent=c.name+" · 독립 검증 원장";
-   $("detail-content").innerHTML=types.map(t=>'<h3>'+ESC(t.area)+'㎡ · 중개매매</h3>'+table(t.sales,"price_100m")+'<h3>신규 전세</h3>'+table(t.leases,"price_100m")).join("");
+   $("detail-content").innerHTML=locationPanel(c)+types.map(t=>'<h3>'+ESC(t.area)+'㎡ · 중개매매</h3>'+table(t.sales,"price_100m")+'<h3>신규 전세</h3>'+table(t.leases,"price_100m")).join("");
    $("detail").scrollIntoView({behavior:"smooth"});
   }
   const preset=e.target.closest("[data-preset]");if(preset)applyPreset(preset.dataset.preset);

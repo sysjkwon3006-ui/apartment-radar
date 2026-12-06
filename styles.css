@@ -65,3 +65,11 @@
 .family-scores div {display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:4px 0}
 .family-scores dt {font-size:.85rem}.family-scores dd {margin:0;text-align:right;color:#194c73}
 .family-scores small {display:block;color:#48576a}
+
+.location-card {position:relative}
+.location-card .card-foot button::after {content:"";position:absolute;inset:0;border-radius:12px;cursor:pointer}
+.location-card:focus-within {outline:2px solid #2465ad;outline-offset:2px}
+.location-panel {margin-bottom:16px}
+.location-head {display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.location-panel p {margin:4px 0 12px}
+.location-panel iframe {display:block;width:100%;height:clamp(220px,32vh,340px);border:0;border-radius:8px;background:#f0f5fa}
