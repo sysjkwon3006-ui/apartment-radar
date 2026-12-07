@@ -46,13 +46,13 @@
       <div class="range-grid">
         <fieldset class="range-card">
           <legend>매수 예산 <span>억원</span></legend>
-          <div class="range-heading"><strong id="price-label">5 ~ 100억원</strong><span>5억부터 100억까지</span></div>
+          <div class="range-heading"><strong id="price-label">0.5 ~ 100억원</strong><span>5천만원부터 100억원까지</span></div>
           <div class="double-range" id="price-range" aria-label="매수가 범위">
             <div class="range-track"></div><div class="range-fill" id="price-fill"></div>
-            <input id="price-min" aria-label="최소 매수가 (억원)" type="range" min="5" max="100" step="0.5" value="5">
-            <input id="price-max" aria-label="최대 매수가 (억원)" type="range" min="5" max="100" step="0.5" value="100">
+            <input id="price-min" aria-label="최소 매수가 (억원)" type="range" min="0.5" max="100" step="0.1" value="0.5">
+            <input id="price-max" aria-label="최대 매수가 (억원)" type="range" min="0.5" max="100" step="0.1" value="100">
           </div>
-          <div class="range-values"><span>최소 <output id="price-min-output">5억</output></span><span>최대 <output id="price-max-output">100억</output></span></div>
+          <div class="range-values"><span>최소 <output id="price-min-output">0.5억</output></span><span>최대 <output id="price-max-output">100억</output></span></div>
         </fieldset>
         <fieldset class="range-card">
           <legend>전용면적 <span>㎡</span></legend>
@@ -73,10 +73,11 @@
       </div>
     </section>
     <section class="result-section" id="discovery-section" aria-labelledby="discovery-title">
-      <div class="section-top"><div><h2 id="discovery-title">지역별 아파트 후보</h2><p class="subtext">국토부 1차 중개매매 신고를 전용 타입별로 보여줍니다. 단지명을 눌러 지도, 거래 이력, 점수 근거를 확인하세요.</p></div><span id="discovery-count" class="pill muted">데이터 확인 중</span></div>
+      <div class="section-top"><div><h2 id="discovery-title" tabindex="-1">지역별 아파트 후보</h2><p class="subtext">국토부 1차 중개매매 신고를 전용 타입별로 보여줍니다. 단지명을 눌러 지도, 거래 이력, 점수 근거를 확인하세요.</p></div><span id="discovery-count" class="pill muted" role="status">데이터 확인 중</span></div>
       <p id="discovery-status" class="subtext"></p>
       <p id="primary-comparison" class="comparison-summary" aria-live="polite"></p>
       <div id="discovery-results"><div class="empty">지역별 실거래를 불러오는 중…</div></div>
+      <div id="search-alternatives" hidden></div>
       <nav id="discovery-pagination" class="discovery-pagination" aria-label="후보 목록 페이지" hidden>
         <button type="button" class="secondary-button" id="discovery-prev">이전</button>
         <span id="discovery-page" aria-live="polite"></span>

@@ -33,7 +33,7 @@ def check():
     assert 'id="province-filter"' in index and 'id="district-filter"' in index, "district filters missing"
     province_options = index.split('id="province-filter"', 1)[1].split("</select>", 1)[0]
     assert 'value="all"' in province_options, "combined regional scope missing"
-    for control in ("discovery-results", "discovery-pagination", "discovery-prev", "discovery-next",
+    for control in ("discovery-results", "discovery-pagination", "discovery-prev", "discovery-next", "search-alternatives",
                     "primary-comparison", "primary-detail", "history-section", "history-results", "top-results"):
         assert f'id="{control}"' in index, f"{control} missing"
     assert 'src="./dashboard.js"' in index, "dashboard.js is not linked"

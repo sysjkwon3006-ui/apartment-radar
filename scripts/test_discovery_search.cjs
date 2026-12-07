@@ -24,6 +24,7 @@ function controls(markup, nodes = new Map()) {
       value: attr("value") ?? options.match(/value="([^"]*)"/)?.[1] ?? "",
       min: attr("min"),
       max: attr("max"),
+      step: attr("step"),
       get innerHTML() { return html; },
       set innerHTML(value) {
         html = value;
@@ -38,6 +39,7 @@ function controls(markup, nodes = new Map()) {
         handlers.get(event)({ target: this, preventDefault() {} });
       },
       scrollIntoView() {},
+      focus() {},
     });
   }
   return nodes;
@@ -120,7 +122,7 @@ async function checkSearch() {
     set("province-filter", province);
     const options = [...byId("district-filter").innerHTML.matchAll(/value="(\d+)"/g)].map(match => match[1]);
     assert.deepEqual(options.sort(), provinceRegions.map(region => region.code).sort(), province);
-    for (const range of [[5, 100, 59, 165], [10, 15, 84, 84]]) {
+    for (const range of [[0.5, 100, 59, 165], [10, 15, 84, 84]]) {
       set("district-filter", "all");
       filter(...range);
       assert.equal(count(), expected(new Set(provinceRegions.map(region => region.code)), ...range).length);
@@ -248,7 +250,47 @@ async function checkEvidence() {
   console.log("Household evidence, score support, and independent approval stay separate.");
 }
 
-checkSearch().then(checkEvidence).catch(error => {
+async function checkAlternatives() {
+  const row = (code, name, price, area) => ({
+    region_code: code, legal_dong: "테스트동", jibun: "5", apartment_name: name,
+    area_m2: area, sale_median: price, sale_count_all_in_period: 3,
+  });
+  const entries = [
+    row("11230", "예산 조정 단지", 4.511, 84.8),
+    row("11230", "면적 조정 단지", 4.1, 83.99),
+    row("11170", "다른 지역", 4.1, 84.7),
+  ];
+  const { byId, set, click } = await dashboard({ entries, coverage_district_count: 47 });
+  set("district-filter", "11230");
+  set("price-min", 4, "input");
+  set("price-max", 4.2, "input");
+  set("area-min", 84, "input");
+  set("area-max", 84, "input");
+  const alt = byId("search-alternatives");
+  assert.equal(byId("discovery-count").textContent, "0개 타입");
+  assert.equal(alt.hidden, false);
+  assert.match(alt.innerHTML, /예산 4~4.6억 적용/);
+  assert.match(alt.innerHTML, /4\.511억/);
+  assert.match(alt.innerHTML, /전용 83~84㎡ 적용/);
+  assert.doesNotMatch(alt.innerHTML, /다른 지역/);
+  assert.equal(Number(byId("price-max").value), 4.2);
+  click("data-search-alternative", { searchAlternative: "0" });
+  assert.equal(byId("discovery-count").textContent, "1개 타입");
+  assert.match(byId("discovery-results").innerHTML, /예산 조정 단지/);
+  assert.equal(alt.hidden, true);
+  assert.equal(byId("district-filter").value, "11230");
+  assert.equal(Number(byId("price-max").value), 4.6);
+  assert.equal(Number(byId("area-min").value), 84);
+
+  set("price-max", 4, "input");
+  set("area-min", 85, "input");
+  assert.match(alt.innerHTML, /예산 .*억 · 전용 .*㎡ 적용/);
+  set("district-filter", "11710");
+  assert.equal(alt.hidden, true, "No cross-district fallback");
+  console.log("Empty searches offer nearby ranges without changing the selected district.");
+}
+
+checkSearch().then(checkEvidence).then(checkAlternatives).catch(error => {
   console.error(error);
   process.exitCode = 1;
 });

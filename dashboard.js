@@ -12,7 +12,7 @@ const S={registry:[],regions:[],meta:{},matches:null,history:null,discovery:null
 const SEARCH_PAGE_SIZE=20;
 const ESC=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const meanMed=a=>{const s=a.slice().sort((x,y)=>x-y);if(!s.length)return null;const m=s.length>>1;return s.length%2?s[m]:Math.round((s[m-1]+s[m])*5000)/10000;};
-const won=v=>Number.isFinite(v)?v.toLocaleString("ko-KR",{maximumFractionDigits:2})+"억":"검증 필요";
+const won=v=>Number.isFinite(v)?v.toLocaleString("ko-KR",{maximumFractionDigits:4})+"억":"검증 필요";
 const range=a=>a.length?won(Math.min(...a))+" ~ "+won(Math.max(...a)):"표본 부족";
 const regionMapping={"과천":"41290","분당":"41135","판교":"41135","수지":"41465","서초":"11650","강동":"11740","광교":"41117","동탄":"41597","강남":"11680","송파":"11710"};
 const unitOK=(area,f)=>Number.isFinite(area)&&area>=f.areaMin&&Math.floor(area)<=f.areaMax;
@@ -254,6 +254,45 @@ function renderSearchPage(){
    '<td>'+ESC(householdLabel(x))+'</td>'+(scoreLabel?'<td>'+(Number.isFinite(points)?points+'점':'산출 보류')+'</td>':'')+'</tr>';
  }).join("")+'</tbody></table></div>';
 }
+function nearestAlternatives(rows,f){
+ const priceInput=$("price-min"),scale=1/Number(priceInput.step);
+ const options=[];
+ for(const row of rows){
+  const area=Math.floor(row.area);
+  if(row.median<Number(priceInput.min)||row.median>Number(priceInput.max)||area<Number($("area-min").min)||area>Number($("area-max").max))continue;
+  const priceMin=row.median<f.priceMin?Math.floor(row.median*scale+1e-9)/scale:f.priceMin;
+  const priceMax=row.median>f.priceMax?Math.ceil(row.median*scale-1e-9)/scale:f.priceMax;
+  const areaMin=Math.min(f.areaMin,area),areaMax=Math.max(f.areaMax,area);
+  const priceGap=priceMax-f.priceMax+f.priceMin-priceMin;
+  const areaGap=areaMax-f.areaMax+f.areaMin-areaMin;
+  options.push({row,priceMin,priceMax,areaMin,areaMax,priceGap,areaGap});
+ }
+ options.sort((a,b)=>(a.priceGap-b.priceGap)/f.priceMax+(a.areaGap-b.areaGap)/f.areaMax||
+  Number(comparisonEligible(b.row))-Number(comparisonEligible(a.row))||b.row.saleCount-a.row.saleCount);
+ const priceOnly=options.find(x=>x.areaGap===0);
+ const areaOnly=options.find(x=>x.priceGap===0);
+ return priceOnly||areaOnly?[priceOnly,areaOnly].filter(Boolean):options.slice(0,1);
+}
+function renderAlternatives(rows,f){
+ const box=$("search-alternatives");
+ S.alternatives=S.searchRows.length?[]:nearestAlternatives(rows,f);
+ box.hidden=!S.alternatives.length;
+ if(box.hidden){box.innerHTML="";return;}
+ box.innerHTML='<h3>같은 지역에서 찾은 인접 조건</h3><p class="subtext">아래 범위를 적용하면 해당 거래를 포함해 다시 검색합니다.</p><ul>'+
+  S.alternatives.map(({row,priceMin,priceMax,areaMin,areaMax,priceGap,areaGap},index)=>{
+   const changes=[];
+   if(priceGap)changes.push("예산 "+priceMin+"~"+priceMax+"억");
+   if(areaGap)changes.push("전용 "+areaMin+"~"+areaMax+"㎡");
+   return '<li><div><strong>'+ESC(row.row.apartment_name)+'</strong><small>'+ESC(row.regionLabel)+' · 전용 '+ESC(row.area)+'㎡ · '+won(row.median)+'</small></div>'+
+    '<button type="button" class="secondary-button" data-search-alternative="'+index+'">'+changes.join(" · ")+' 적용</button></li>';
+  }).join("")+'</ul>';
+}
+function applySearchRanges(priceMin,priceMax,areaMin,areaMax){
+ for(const [type,min,max] of [["price",priceMin,priceMax],["area",areaMin,areaMax]]){
+  $(type+"-min").value=min;$(type+"-max").value=max;syncSlider(type);
+ }
+ render();
+}
 function renderDiscovery(f){
  const box=$("discovery-results"),note=$("discovery-status"),rank=$("primary-comparison");
  S.searchPage=0;
@@ -265,9 +304,11 @@ function renderDiscovery(f){
   box.innerHTML='<div class="empty"><strong>전체 실거래 검색 자료를 불러오지 못했습니다.</strong><p>새로고침해 다시 시도해 주세요.</p></div>';
   note.textContent="";
   rank.innerHTML="";
+  renderAlternatives([],f);
   return;
  }
- S.searchRows=S.primary.filter(x=>regionOK(x.region,f)&&unitOK(x.area,f)&&Number.isFinite(x.median)&&x.median>=f.priceMin&&x.median<=f.priceMax);
+ const regional=S.primary.filter(x=>regionOK(x.region,f)&&Number.isFinite(x.median)&&Number.isFinite(x.area));
+ S.searchRows=regional.filter(x=>unitOK(x.area,f)&&x.median>=f.priceMin&&x.median<=f.priceMax);
  const eligible=S.searchRows.filter(comparisonEligible);
  const scored=Object.hasOwn(FamilyScores.labels,f.sort);
  if(scored)eligible.forEach(x=>{x.scores??=evaluate(x);});
@@ -277,7 +318,9 @@ function renderDiscovery(f){
  $("discovery-count").textContent=S.searchRows.length.toLocaleString("ko-KR")+"개 타입";
  rank.textContent="500세대 이상 확인·동일 타입 중개매매 3건 이상 "+eligible.length.toLocaleString("ko-KR")+"개 타입 · 현재 기준 순위 산출 "+ranked.toLocaleString("ko-KR")+"개 타입";
  if(scored&&eligible.length&&!ranked)rank.textContent+=". 선택한 점수의 근거가 부족합니다. 거래 건수·최근 거래일·중앙값 기준으로도 비교할 수 있습니다.";
- if(!S.searchRows.length)box.innerHTML='<div class="empty"><strong>선택한 지역·예산·전용면적에 해당하는 중개매매 신고가 없습니다.</strong><p>현재 수집 자료 기준입니다. 예산이나 면적 범위를 넓혀 다시 검색해 보세요.</p></div>';
+ if(!S.searchRows.length)box.innerHTML='<div class="empty"><strong>최근 수집 기간에는 조건에 맞는 중개매매가 없습니다.</strong>'+
+  ($("history-section").hidden?'':'<p><a href="#history-section">같은 조건의 최근 12개월 보충 후보 보기</a></p>')+'</div>';
+ renderAlternatives(regional,f);
  const months=(S.discovery.periods||[]).filter(month=>typeof month==="string"&&/^\d{6}$/.test(month)).sort();
  const formatMonth=month=>month.slice(0,4)+"."+month.slice(4);
  const collected=S.discovery.underlying_molit_run||S.discovery.generated_at_utc||S.meta.last_pipeline_run;
@@ -295,7 +338,7 @@ function render(){
  $("verified-count").textContent=S.registry.filter(approved).length;
  $("last-verified").textContent=S.meta.last_verified_at||"아직 없음";
  $("status-text").textContent=(S.meta.message||"공공 자료 조회 상태 확인 중")+" · 확정 시세와 1차 신고는 분리";
- renderDiscovery(f);renderLongHistory(f);renderVerified(f);renderPending(f);
+ renderLongHistory(f);renderDiscovery(f);renderVerified(f);renderPending(f);
  $("detail").hidden=true;
  $("trial-detail").hidden=true;
  $("primary-detail").hidden=true;
@@ -403,8 +446,7 @@ function trialDetail(id,area){
 function applyPreset(key){
  const preset={"10-15-84":[10,15,80,90],"15-20-84":[15,20,80,90],"20-30-84":[20,30,80,90],"20-30-large":[20,30,100,135]}[key];
  if(!preset)return;
- [["price",preset[0],preset[1]],["area",preset[2],preset[3]]].forEach(([type,a,b])=>{$(type+"-min").value=a;$(type+"-max").value=b;syncSlider(type);});
- render();
+ applySearchRanges(...preset);
 }
 function reset(){
  $("province-filter").value="all";setDistricts(false);
@@ -434,6 +476,14 @@ function setup(){
    $("detail").scrollIntoView({behavior:"smooth"});
   }
   const preset=e.target.closest("[data-preset]");if(preset)applyPreset(preset.dataset.preset);
+  const alternative=e.target.closest("[data-search-alternative]");
+  if(alternative){
+   const choice=S.alternatives?.[alternative.dataset.searchAlternative];
+   if(choice){
+    applySearchRanges(choice.priceMin,choice.priceMax,choice.areaMin,choice.areaMax);
+    $("discovery-title").focus();
+   }
+  }
   const primary=e.target.closest("[data-primary]");if(primary)primaryDetail(primary.dataset.primary);
   const el=e.target.closest("[data-candidate]");if(el)trialDetail(el.dataset.candidate,el.dataset.unit);
   if(e.target.closest("#trial-close"))$("trial-detail").hidden=true;

@@ -21,7 +21,7 @@ from build_household_catalog import household_key
 from smoke_live import BASE, ROOT, HOUSEHOLD_SOURCE
 
 
-BROAD = (5, 100, 59, 165)
+BROAD = (0.5, 100, 59, 165)
 NARROW = (10, 15, 84, 84)
 
 
@@ -138,7 +138,7 @@ def assert_detail(driver, wait, cases, entries, full, sizes, regions):
         filing = expected[field][0]
         assert cells[:2] == [filing["date"], str(filing["floor"])], f"{address}: incorrect contract or floor"
         assert float(cells[2].removesuffix("㎡")) == filing["area_m2"], f"{address}: incorrect area"
-        assert abs(float(cells[3].removesuffix("억").replace(",", "")) - filing[amount]) <= 0.00501, f"{address}: incorrect amount"
+        assert abs(float(cells[3].removesuffix("억").replace(",", "")) - filing[amount]) <= 0.000051, f"{address}: incorrect amount"
     print(f"Detail OK | {address}", flush=True)
     click(driver, detail.find_element(By.ID, "primary-close"))
 
@@ -205,7 +205,21 @@ def check(driver):
     assert second and set(second) <= expected and not set(first).intersection(second), "Invalid second page"
     click(driver, driver.find_element(By.ID, "discovery-prev"))
     assert visible_ids(driver) == first, "Previous did not restore first page"
-    print(f"Chrome OK | {len(regions)} jurisdictions, two ranges each, combined scope, pagination and two details")
+    code = next(code for code in sorted(regions) if filter_rows(by_region[code], BROAD)
+                and not filter_rows(by_region[code], (100, 100, 165, 165)))
+    select_value(driver, district, code)
+    set_range(driver, (100, 100, 165, 165))
+    assert_results(driver, set(), (regions[code], "empty search"))
+    click(driver, driver.find_element(By.CSS_SELECTOR, "#search-alternatives button"))
+    applied = driver.execute_script("""
+        return ["price-min","price-max","area-min","area-max"].map(id => +document.getElementById(id).value);
+    """)
+    matched = filter_rows(by_region[code], applied)
+    assert matched
+    assert_results(driver, matched, (regions[code], "nearby conditions"))
+    assert districts.first_selected_option.get_attribute("value") == code
+    assert not driver.find_element(By.ID, "search-alternatives").is_displayed()
+    print(f"Chrome OK | {len(regions)} jurisdictions, two ranges each, pagination, two details and nearby conditions")
 
 
 def main():
