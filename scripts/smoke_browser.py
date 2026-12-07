@@ -43,6 +43,32 @@ def filter_rows(rows, interval):
             and min_area <= row["area_m2"] and floor(row["area_m2"]) <= max_area}
 
 
+def center_control(driver, control):
+    driver.execute_script("""
+        arguments[0].scrollIntoView({behavior:"instant", block:"center", inline:"center"});
+    """, control)
+    WebDriverWait(driver, 5, poll_frequency=0.1).until(lambda d: d.execute_script("""
+        const control = arguments[0];
+        const rect = control.getClientRects()[0];
+        if (!rect) return false;
+        const left = Math.max(0, rect.left), right = Math.min(innerWidth, rect.right);
+        const top = Math.max(0, rect.top), bottom = Math.min(innerHeight, rect.bottom);
+        if (left >= right || top >= bottom) return false;
+        const target = document.elementFromPoint(Math.floor((left + right) / 2), Math.floor((top + bottom) / 2));
+        return target && control.contains(target);
+    """, control), "Control center is not reachable by a native click")
+
+
+def click(driver, control):
+    center_control(driver, control)
+    control.click()
+
+
+def select_value(driver, control, value):
+    center_control(driver, control)
+    Select(control).select_by_value(value)
+
+
 def set_range(driver, interval):
     driver.execute_script("""
         const [lo, hi, minArea, maxArea] = arguments[0];
@@ -96,7 +122,7 @@ def assert_detail(driver, wait, cases, entries, full, sizes, regions):
                          full[raw_key(entries[i])]["new_jeonse_sample"])
     row = entries[index]
     expected = full[raw_key(row)]
-    button.click()
+    click(driver, button)
     wait.until(lambda d: len(d.find_elements(By.CSS_SELECTOR, "#primary-transactions table")) == 2)
     detail = driver.find_element(By.ID, "primary-detail")
     assert row["apartment_name"] in detail.find_element(By.ID, "primary-detail-title").text
@@ -114,6 +140,7 @@ def assert_detail(driver, wait, cases, entries, full, sizes, regions):
         assert float(cells[2].removesuffix("㎡")) == filing["area_m2"], f"{address}: incorrect area"
         assert abs(float(cells[3].removesuffix("억").replace(",", "")) - filing[amount]) <= 0.00501, f"{address}: incorrect amount"
     print(f"Detail OK | {address}", flush=True)
+    click(driver, detail.find_element(By.ID, "primary-close"))
 
 
 def check(driver):
@@ -137,18 +164,20 @@ def check(driver):
           item => new URL(item.name).pathname === "/data/discovery/households.json"
         ) && Boolean(document.querySelector("#discovery-results [data-primary]"));
     """))
-    province = Select(driver.find_element(By.ID, "province-filter"))
-    districts = Select(driver.find_element(By.ID, "district-filter"))
-    Select(driver.find_element(By.ID, "sort-filter")).select_by_value("sample")
+    driver.execute_script("document.documentElement.style.setProperty('scroll-behavior', 'auto', 'important')")
+    province = driver.find_element(By.ID, "province-filter")
+    district = driver.find_element(By.ID, "district-filter")
+    districts = Select(district)
+    select_value(driver, driver.find_element(By.ID, "sort-filter"), "sample")
     checked_details = set()
     for scope, prefix in (("seoul", "11"), ("gyeonggi", "41")):
-        province.select_by_value(scope)
+        select_value(driver, province, scope)
         codes = {code for code in regions if code.startswith(prefix)}
         assert {option.get_attribute("value") for option in districts.options} == codes | {"all"}, scope
         for interval in (BROAD, NARROW):
             set_range(driver, interval)
             for code in sorted(codes):
-                districts.select_by_value(code)
+                select_value(driver, district, code)
                 context = (regions[code], interval)
                 candidates = filter_rows(by_region[code], interval)
                 shown = assert_results(driver, candidates, context)
@@ -165,16 +194,16 @@ def check(driver):
                         checked_details.add(scope)
 
     assert checked_details == {"seoul", "gyeonggi"}, "Missing Seoul or Gyeonggi detailed sample"
-    province.select_by_value("all")
+    select_value(driver, province, "all")
     assert {option.get_attribute("value") for option in districts.options} == set(regions) | {"all"}
     assert districts.first_selected_option.get_attribute("value") == "all"
     expected = filter_rows(enumerate(entries), NARROW)
     first = assert_results(driver, expected, "combined scope")
-    driver.find_element(By.ID, "discovery-next").click()
+    click(driver, driver.find_element(By.ID, "discovery-next"))
     second = visible_ids(driver)
     assert len(second) == min(20, len(expected) - len(first))
     assert second and set(second) <= expected and not set(first).intersection(second), "Invalid second page"
-    driver.find_element(By.ID, "discovery-prev").click()
+    click(driver, driver.find_element(By.ID, "discovery-prev"))
     assert visible_ids(driver) == first, "Previous did not restore first page"
     print(f"Chrome OK | {len(regions)} jurisdictions, two ranges each, combined scope, pagination and two details")
 
