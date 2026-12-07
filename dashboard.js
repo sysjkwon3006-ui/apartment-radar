@@ -370,11 +370,12 @@ function locationPanel(c){
  const pin=S.facts[c.id]?.location;
  const located=pin && pin.lot===c.lot_address && Number.isFinite(pin.lat) && Number.isFinite(pin.lng);
  const coords=located ? pin.lat+","+pin.lng : "";
- const kakao=located ? "map/"+encodeURIComponent(c.name)+","+coords : "search/"+encodeURIComponent(address);
+ const naverQuery=[c.neighborhood,c.name].filter(Boolean).join(" ");
+ const naverLink="https://fin.land.naver.com/search?q="+encodeURIComponent(naverQuery);
  const bounds=located ? [pin.lng-0.006,pin.lat-0.003,pin.lng+0.006,pin.lat+0.003].join(",") : "";
  const map=located ? '<iframe title="'+ESC(c.name)+' 위치 지도" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox='+bounds+'&amp;layer=mapnik&amp;marker='+coords+'"></iframe>' : "";
  return '<section class="detail-box location-panel"><div class="location-head"><h3>단지 위치</h3>'+
-  '<a class="text-btn" target="_blank" rel="noopener noreferrer" href="https://map.kakao.com/link/'+ESC(kakao)+'">카카오맵에서 열기 ↗</a></div>'+
+  '<a class="text-btn" target="_blank" rel="noopener noreferrer" href="'+ESC(naverLink)+'">네이버 부동산에서 보기 ↗</a></div>'+
   '<p>'+ESC(address)+'</p>'+map+'</section>';
 }
 function getDiscoveryDetails(){

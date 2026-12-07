@@ -8,7 +8,7 @@ from pathlib import Path
 import re
 from shutil import which
 from time import sleep
-from urllib.parse import unquote
+from urllib.parse import parse_qs, urlsplit
 
 from selenium import webdriver
 from selenium.common.exceptions import WebDriverException
@@ -122,7 +122,7 @@ def assert_results(driver, expected, context):
 
 
 def assert_detail(driver, wait, cases, entries, full, sizes, regions):
-    # Prefer a sourced row with both samples and a normal address-search map link.
+    # Prefer a sourced row with both sale and rental samples.
     button, index = next((button, i) for button, i in cases if
                          full[raw_key(entries[i])]["new_jeonse_sample"])
     row = entries[index]
@@ -133,8 +133,12 @@ def assert_detail(driver, wait, cases, entries, full, sizes, regions):
     assert row["apartment_name"] in detail.find_element(By.ID, "primary-detail-title").text
     district = re.sub(r"\s*\([^)]*\)", "", regions[row["region_code"]]).strip()
     address = f'{district} {row["legal_dong"]} {row["jibun"]}'
-    map_link = detail.find_element(By.CSS_SELECTOR, ".location-panel a").get_attribute("href")
-    assert unquote(map_link) == f"https://map.kakao.com/link/search/{address}", f"Incorrect map for {address}"
+    location = detail.find_element(By.CSS_SELECTOR, ".location-panel")
+    assert address in location.text
+    link = location.find_element(By.LINK_TEXT, "네이버 부동산에서 보기 ↗")
+    destination = urlsplit(link.get_attribute("href"))
+    assert (destination.scheme, destination.netloc, destination.path) == ("https", "fin.land.naver.com", "/search")
+    assert parse_qs(destination.query) == {"q": [f'{row["legal_dong"]} {row["apartment_name"]}']}
     assert detail.find_element(By.CSS_SELECTOR, f'a[href="{HOUSEHOLD_SOURCE}"]').is_displayed()
     assert f"{sizes[size_key(row)]:,}세대" in detail.text
     tables = detail.find_elements(By.CSS_SELECTOR, "#primary-transactions table")

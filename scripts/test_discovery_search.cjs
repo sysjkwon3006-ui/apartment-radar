@@ -228,8 +228,9 @@ async function checkEvidence() {
   assert.equal(byId("primary-detail").hidden, false);
   const detail = byId("primary-detail-body").innerHTML;
   assert.ok(detail.includes(source), "The detail links to the household source");
-  const mapAddress = encodeURIComponent("경기 수원시 영통구 테스트동 10");
-  assert.ok(detail.includes("https://map.kakao.com/link/search/" + mapAddress), "The address excludes display-only regional annotations");
+  const naverQuery = encodeURIComponent("테스트동 규모확인단지");
+  assert.ok(detail.includes("https://fin.land.naver.com/search?q=" + naverQuery), "Naver search uses the neighborhood and complex name");
+  assert.ok(detail.includes("경기 수원시 영통구 테스트동 10"), "The address excludes display-only regional annotations");
   const transactions = byId("primary-transactions").innerHTML;
   assert.match(transactions, /2026-11-24<\/td><td>9<\/td><td>84\.\d+㎡<\/td><td>12억/);
   assert.match(transactions, /2026-11-23<\/td><td>8<\/td><td>84\.\d+㎡<\/td><td>7억/);
