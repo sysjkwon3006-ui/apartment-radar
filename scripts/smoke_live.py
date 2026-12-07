@@ -29,6 +29,8 @@ def get(path):
 def check():
     index = get("/").decode("utf-8")
     assert 'id="price-min"' in index and 'id="price-max"' in index, "price range missing"
+    assert '<form id="search-panel"' in index and 'id="search-submit" type="submit"' in index, "explicit search missing"
+    assert 'id="price-min" type="number"' in index and 'id="price-max" type="number"' in index, "numeric budget inputs missing"
     assert 'id="area-min"' in index and 'id="area-max"' in index, "area range missing"
     assert 'id="province-filter"' in index and 'id="district-filter"' in index, "district filters missing"
     province_options = index.split('id="province-filter"', 1)[1].split("</select>", 1)[0]

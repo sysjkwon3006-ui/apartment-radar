@@ -15,6 +15,7 @@ from selenium.common.exceptions import WebDriverException
 from selenium.webdriver.chrome.options import Options
 from selenium.webdriver.chrome.service import Service
 from selenium.webdriver.common.by import By
+from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support.ui import Select, WebDriverWait
 
 from build_household_catalog import household_key
@@ -85,6 +86,10 @@ def visible_ids(driver):
     return driver.execute_script("""
         return [...document.querySelectorAll("#discovery-results [data-primary]")].map(row => Number(row.dataset.primary));
     """)
+
+
+def submit_search(driver):
+    driver.execute_script('document.getElementById("search-panel").requestSubmit()')
 
 
 def assert_rank_evidence(driver, candidates, entries, sizes, registry_lots, context):
@@ -162,12 +167,27 @@ def check(driver):
     wait.until(lambda d: d.execute_script("""
         return performance.getEntriesByType("resource").some(
           item => new URL(item.name).pathname === "/data/discovery/households.json"
-        ) && Boolean(document.querySelector("#discovery-results [data-primary]"));
+        ) && !document.getElementById("search-panel").inert;
     """))
     driver.execute_script("document.documentElement.style.setProperty('scroll-behavior', 'auto', 'important')")
     province = driver.find_element(By.ID, "province-filter")
     district = driver.find_element(By.ID, "district-filter")
     districts = Select(district)
+    price_min = driver.find_element(By.ID, "price-min")
+    assert price_min.get_attribute("type") == "number"
+    assert not visible_ids(driver), "Editing must start before any search is applied"
+    price_min.clear()
+    price_min.send_keys("12.5")
+    assert not visible_ids(driver), "Typing immediately changed the results"
+    click(driver, driver.find_element(By.ID, "search-submit"))
+    initial = filter_rows(enumerate(entries), (12.5, 100, 59, 165))
+    shown = assert_results(driver, initial, "typed budget")
+    price_min.clear()
+    price_min.send_keys(Keys.ENTER)
+    assert "숫자를 입력" in driver.find_element(By.ID, "search-feedback").text
+    assert visible_ids(driver) == shown, "Invalid input replaced the results"
+    price_min.send_keys("15", Keys.ENTER)
+    assert_results(driver, filter_rows(enumerate(entries), (15, 100, 59, 165)), "Enter to search")
     select_value(driver, driver.find_element(By.ID, "sort-filter"), "sample")
     checked_details = set()
     for scope, prefix in (("seoul", "11"), ("gyeonggi", "41")):
@@ -178,6 +198,7 @@ def check(driver):
             set_range(driver, interval)
             for code in sorted(codes):
                 select_value(driver, district, code)
+                submit_search(driver)
                 context = (regions[code], interval)
                 candidates = filter_rows(by_region[code], interval)
                 shown = assert_results(driver, candidates, context)
@@ -195,6 +216,7 @@ def check(driver):
 
     assert checked_details == {"seoul", "gyeonggi"}, "Missing Seoul or Gyeonggi detailed sample"
     select_value(driver, province, "all")
+    submit_search(driver)
     assert {option.get_attribute("value") for option in districts.options} == set(regions) | {"all"}
     assert districts.first_selected_option.get_attribute("value") == "all"
     expected = filter_rows(enumerate(entries), NARROW)
@@ -209,17 +231,20 @@ def check(driver):
                 and not filter_rows(by_region[code], (100, 100, 165, 165)))
     select_value(driver, district, code)
     set_range(driver, (100, 100, 165, 165))
+    submit_search(driver)
     assert_results(driver, set(), (regions[code], "empty search"))
     click(driver, driver.find_element(By.CSS_SELECTOR, "#search-alternatives button"))
+    assert_results(driver, set(), "nearby conditions awaiting search")
     applied = driver.execute_script("""
         return ["price-min","price-max","area-min","area-max"].map(id => +document.getElementById(id).value);
     """)
     matched = filter_rows(by_region[code], applied)
     assert matched
+    submit_search(driver)
     assert_results(driver, matched, (regions[code], "nearby conditions"))
     assert districts.first_selected_option.get_attribute("value") == code
     assert not driver.find_element(By.ID, "search-alternatives").is_displayed()
-    print(f"Chrome OK | {len(regions)} jurisdictions, two ranges each, pagination, two details and nearby conditions")
+    print(f"Chrome OK | {len(regions)} jurisdictions, two ranges each, numeric budget, explicit search, pagination and details")
 
 
 def main():

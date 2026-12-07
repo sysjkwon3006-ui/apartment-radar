@@ -25,6 +25,14 @@
 .filter-field{display:flex;flex-direction:column;gap:7px;min-width:0}
 .filter-field label{font-size:12px;font-weight:800;color:#52647d}
 .filter-field select{min-height:48px;padding:11px 13px;border:1px solid #d6e0ec;border-radius:9px;background:#fff;width:100%;color:#172943}
+.budget-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.budget-fields input{min-height:48px;width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #d6e0ec;border-radius:9px;background:#fff;color:#172943;font:inherit;font-size:16px}
+.range-card .subtext{margin:10px 0 0}
+.search-button{min-height:48px;padding:10px 24px;border:0;border-radius:9px;background:#155eae;color:#fff;font:inherit;font-weight:800;cursor:pointer}
+.search-button:hover{background:#104b8d}
+.search-feedback{margin:8px 0 0;color:#52647d;font-size:13px}
+.search-feedback:empty{display:none}
+.search-error{color:#a22020;font-weight:700}
 .range-card{min-width:0;margin:0;border:1px solid #dfe6f0;border-radius:12px;padding:16px 18px 14px;background:#fbfcfe}
 .range-card legend{font-size:13px;font-weight:800;color:#344b68;padding:0 5px}
 .range-card legend span{font-weight:500;color:#64748b}

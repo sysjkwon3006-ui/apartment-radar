@@ -25,8 +25,8 @@
       <div class="metric"><span>현재 조건의 거래 타입</span><strong id="top-count">—</strong><small><a href="#discovery-section">지역 후보 보기</a></small></div>
       <div class="metric"><span>마지막 검증 완료</span><strong class="metric-date" id="last-verified">—</strong><small>승인 거래 기준</small></div>
     </section>
-    <section id="search-panel" inert class="filter-panel" aria-label="아파트 검색 조건">
-      <div class="section-top"><div><h2>지역·예산·전용면적 선택</h2><p class="subtext">예산은 같은 타입의 최근 중개매매 최대 5건의 중앙값 기준입니다. 84~84㎡를 선택하면 84.0㎡ 이상 85.0㎡ 미만이 포함됩니다.</p></div><button id="reset-btn" class="secondary-button" type="button">조건 초기화</button></div>
+    <form id="search-panel" inert novalidate class="filter-panel" aria-label="아파트 검색 조건">
+      <div class="section-top"><h2>지역·예산·전용면적 선택</h2><button id="reset-btn" class="secondary-button" type="button">조건 초기화</button></div>
       <div class="new-filters">
         <div class="filter-field">
           <label for="province-filter">지역 1 · 시·도</label>
@@ -46,13 +46,17 @@
       <div class="range-grid">
         <fieldset class="range-card">
           <legend>매수 예산 <span>억원</span></legend>
-          <div class="range-heading"><strong id="price-label">0.5 ~ 100억원</strong><span>5천만원부터 100억원까지</span></div>
-          <div class="double-range" id="price-range" aria-label="매수가 범위">
-            <div class="range-track"></div><div class="range-fill" id="price-fill"></div>
-            <input id="price-min" aria-label="최소 매수가 (억원)" type="range" min="0.5" max="100" step="0.1" value="0.5">
-            <input id="price-max" aria-label="최대 매수가 (억원)" type="range" min="0.5" max="100" step="0.1" value="100">
+          <div class="budget-fields">
+            <div class="filter-field">
+              <label for="price-min">최소 예산 (억원)</label>
+              <input id="price-min" type="number" inputmode="decimal" min="0.5" max="100" step="any" value="0.5" required aria-describedby="budget-help search-feedback">
+            </div>
+            <div class="filter-field">
+              <label for="price-max">최대 예산 (억원)</label>
+              <input id="price-max" type="number" inputmode="decimal" min="0.5" max="100" step="any" value="100" required aria-describedby="budget-help search-feedback">
+            </div>
           </div>
-          <div class="range-values"><span>최소 <output id="price-min-output">0.5억</output></span><span>최대 <output id="price-max-output">100억</output></span></div>
+          <p id="budget-help" class="subtext">0.5~100억원 · 12억 5천만원은 12.5를 입력하세요. 같은 타입의 최근 중개매매 최대 5건의 중앙값으로 검색합니다.</p>
         </fieldset>
         <fieldset class="range-card">
           <legend>전용면적 <span>㎡</span></legend>
@@ -63,20 +67,23 @@
             <input id="area-max" aria-label="최대 전용면적 (제곱미터)" type="range" min="59" max="165" step="1" value="165">
           </div>
           <div class="range-values"><span>최소 <output id="area-min-output">59㎡</output></span><span>최대 <output id="area-max-output">165㎡</output></span></div>
+          <p class="subtext">전용 59㎡는 집 안 면적 약 17.8평입니다. 통상 24~25평형은 계단·복도 등을 포함한 공급면적 기준이며 단지·타입마다 다릅니다. 상한을 76㎡로 설정하면 76㎡대 거래까지 포함합니다.</p>
         </fieldset>
       </div>
       <div class="sort-row">
         <div class="filter-field"><label for="sort-filter">후보 정렬 기준</label>
           <select id="sort-filter"><option value="value">가격 매력도 점수순</option><option value="asset">급지·장기 자산가치 점수순</option><option value="living">실거주 편의성 점수순</option><option value="sample">동일 타입 중개거래 표본 많은 순</option><option value="recent">가장 최근 중개거래 순</option><option value="expensive">중개거래 중앙값 높은 순 (1차)</option><option value="cheapest">중개거래 중앙값 낮은 순 (1차)</option></select>
         </div>
-        <p id="filter-summary" class="subtext">지역·매수가·전용면적을 선택하면 아래 비교 결과가 바뀝니다.</p>
+        <button id="search-submit" type="submit" class="search-button">후보 검색</button>
       </div>
-    </section>
+      <p id="search-feedback" class="search-feedback" aria-live="polite"></p>
+    </form>
     <section class="result-section" id="discovery-section" aria-labelledby="discovery-title">
-      <div class="section-top"><div><h2 id="discovery-title" tabindex="-1">지역별 아파트 후보</h2><p class="subtext">국토부 1차 중개매매 신고를 전용 타입별로 보여줍니다. 단지명을 눌러 지도, 거래 이력, 점수 근거를 확인하세요.</p></div><span id="discovery-count" class="pill muted" role="status">데이터 확인 중</span></div>
+      <div class="section-top"><div><h2 id="discovery-title" tabindex="-1">지역별 아파트 후보</h2><p class="subtext">국토부 1차 중개매매 신고를 전용 타입별로 보여줍니다. 단지명을 눌러 지도, 거래 이력, 점수 근거를 확인하세요.</p></div><span id="discovery-count" class="pill muted" role="status">검색 전</span></div>
+      <p id="filter-summary" class="subtext"></p>
       <p id="discovery-status" class="subtext"></p>
       <p id="primary-comparison" class="comparison-summary" aria-live="polite"></p>
-      <div id="discovery-results"><div class="empty">지역별 실거래를 불러오는 중…</div></div>
+      <div id="discovery-results"><div class="empty">조건을 입력하고 ‘후보 검색’을 눌러 주세요.</div></div>
       <div id="search-alternatives" hidden></div>
       <nav id="discovery-pagination" class="discovery-pagination" aria-label="후보 목록 페이지" hidden>
         <button type="button" class="secondary-button" id="discovery-prev">이전</button>
@@ -113,7 +120,7 @@
       <div id="top-results" aria-live="polite"></div>
     </section>
     <section class="result-section">
-      <div class="section-top"><div><div class="eyebrow">RESEARCH QUEUE</div><h2>검증 대기 관심 후보</h2><p class="subtext">이름과 과거 참고정보는 시세가 아닙니다. 정적정보·실거래를 재검증한 뒤 순위를 부여합니다.</p></div><span id="pending-count" class="pill muted">0개</span></div>
+      <div class="section-top"><div><div class="eyebrow">RESEARCH QUEUE</div><h2>검증 대기 관심 후보</h2><p class="subtext">이름과 과거 참고정보는 시세가 아닙니다. 정적정보·실거래를 재검증한 뒤 순위를 부여합니다.</p></div><span id="pending-count" class="pill muted">검색 전</span></div>
       <div id="pending-results" class="cards"></div>
     </section>
     <section id="detail" class="detail" hidden>
