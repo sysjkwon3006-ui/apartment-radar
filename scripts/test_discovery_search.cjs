@@ -56,6 +56,7 @@ async function dashboard(discovery, households, fullDiscovery) {
   };
   const errors = [];
   const events = new Map();
+  const storage = new Map();
   const fixtures = {
     "./data/regions.json": { regions },
     "./data/discovery/summary.json": discovery,
@@ -66,6 +67,10 @@ async function dashboard(discovery, households, fullDiscovery) {
     "./data/family-facts.json": {},
   };
   const context = vm.createContext({
+    localStorage: {
+      getItem: key => storage.get(key) ?? null,
+      setItem: (key, value) => storage.set(key, value),
+    },
     document: {
       getElementById: byId,
       addEventListener(event, handler) { events.set(event, handler); },
@@ -88,7 +93,7 @@ async function dashboard(discovery, households, fullDiscovery) {
     handler({ target: { closest: selector => selector === `[${attribute}]` ? { dataset } : null } });
   };
   const search = () => byId("search-panel").fire("submit");
-  return { byId, set, click, search };
+  return { byId, set, click, search, evaluate: source => vm.runInContext(source, context) };
 }
 
 async function checkSearch() {
@@ -342,7 +347,47 @@ async function checkBudgetForm() {
   assert.equal(byId("filter-summary").textContent, applied);
 }
 
-checkSearch().then(checkEvidence).then(checkAlternatives).then(checkBudgetForm).catch(error => {
+async function checkAskingPrices() {
+  const row = {region_code:"11230", legal_dong:"기록동", jibun:"1", apartment_name:"호가 단지",
+    area_m2:84.75, sale_median:11.5, sale_count_all_in_period:4};
+  const {byId, set, click, search, evaluate} = await dashboard({
+    coverage_district_count:47, entries:[row, {...row, area_m2:84.85}, {...row, jibun:"2"}],
+  });
+  search();
+  click("data-primary", {primary:"0"});
+  assert.match(byId("primary-asking").innerHTML, /비교 이력 부족/);
+  const save = (date, price) => {
+    byId("primary-asking-date").value = date;
+    byId("primary-asking-price").value = String(price);
+    byId("primary-asking-form").fire("submit");
+  };
+  save("2025-05-31", 12.5);
+  assert.match(byId("primary-asking").innerHTML, /12\.5억/);
+  assert.match(byId("primary-asking").innerHTML, /비교 이력 부족/);
+  save("2025-02-20", 8);
+  assert.match(byId("primary-asking").innerHTML, /비교 이력 부족/);
+  save("2025-02-28", 10);
+  assert.match(byId("primary-asking").innerHTML, /\+25\.00%/);
+  assert.match(byId("discovery-results").innerHTML, /기록한 최저 호가[^]*\+25\.00%/);
+  save("2025-05-31", 9);
+  assert.match(byId("primary-asking").innerHTML, /-10\.00%/);
+  assert.match(byId("primary-asking").innerHTML, /2025-02-28 10억 대비/);
+  save("2025-02-31", 10);
+  assert.match(byId("primary-asking-status").textContent, /날짜/);
+  assert.match(evaluate('AskingPrices.save("test","9999-01-01",10000)'), /날짜/);
+  for (const primary of ["1", "2"]) {
+    click("data-primary", {primary});
+    assert.match(byId("primary-asking").innerHTML, /기록 없음/);
+  }
+  set("price-min", 11, "input");
+  set("price-max", 12, "input");
+  search();
+  assert.equal(byId("discovery-count").textContent, "3개 타입", "Asking prices are never used as sale filters");
+  await new Promise(resolve => setImmediate(resolve));
+  console.log("Asking-price records are isolated by parcel and exact type; comparisons use a dated baseline.");
+}
+
+checkSearch().then(checkEvidence).then(checkAlternatives).then(checkBudgetForm).then(checkAskingPrices).catch(error => {
   console.error(error);
   process.exitCode = 1;
 });

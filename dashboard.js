@@ -242,7 +242,9 @@ function renderSearchPage(){
  $("discovery-next").disabled=start+rows.length>=total;
  $("discovery-page").textContent=(start+1).toLocaleString("ko-KR")+"–"+(start+rows.length).toLocaleString("ko-KR")+" / "+total.toLocaleString("ko-KR")+"개 타입";
  if(!rows.length)return;
- $("discovery-results").innerHTML='<div class="discovery-table-wrap" tabindex="0" role="region" aria-label="조건에 맞는 신고 거래"><table class="discovery-table"><thead><tr><th scope="col">순위</th><th scope="col">신고 단지명</th><th scope="col">지역·지번</th><th scope="col" class="numeric">전용면적</th><th scope="col" class="numeric">중개매매 중앙값</th><th scope="col" class="numeric">거래 건수</th><th scope="col">단지 규모</th>'+(scoreLabel?'<th scope="col">'+scoreLabel+'</th>':'')+'</tr></thead><tbody>'+
+ const quotes=rows.map(x=>AskingPrices.summary(AskingPrices.read(askingKey(x))));
+ const showQuotes=quotes.some(quote=>quote.latest);
+ $("discovery-results").innerHTML='<div class="discovery-table-wrap" tabindex="0" role="region" aria-label="조건에 맞는 신고 거래"><table class="discovery-table"><thead><tr><th scope="col">순위</th><th scope="col">신고 단지명</th><th scope="col">지역·지번</th><th scope="col" class="numeric">전용면적</th><th scope="col" class="numeric">중개매매 중앙값</th><th scope="col" class="numeric">거래 건수</th><th scope="col">단지 규모</th>'+(showQuotes?'<th scope="col">기록한 최저 호가 · 3개월 등락</th>':'')+(scoreLabel?'<th scope="col">'+scoreLabel+'</th>':'')+'</tr></thead><tbody>'+
  rows.map((x,i)=>{
   const ranked=canRank(x,sort);
   const reason=comparisonHold(x)||"점수 근거 부족";
@@ -251,7 +253,7 @@ function renderSearchPage(){
    '<th scope="row"><button type="button" class="text-btn" data-primary="'+x.index+'">'+ESC(x.row.apartment_name)+'</button></th>'+
    '<td>'+ESC(x.regionLabel)+'<br>'+ESC(x.complex.lot_address)+'</td><td class="numeric">'+ESC(x.area)+'㎡</td>'+
    '<td class="numeric"><strong>'+won(x.median)+'</strong></td><td class="numeric">'+ESC(x.saleCount)+'건</td>'+
-   '<td>'+ESC(householdLabel(x))+'</td>'+(scoreLabel?'<td>'+(Number.isFinite(points)?points+'점':'산출 보류')+'</td>':'')+'</tr>';
+   '<td>'+ESC(householdLabel(x))+'</td>'+(showQuotes?'<td>'+askingCell(quotes[i])+'</td>':'')+(scoreLabel?'<td>'+(Number.isFinite(points)?points+'점':'산출 보류')+'</td>':'')+'</tr>';
  }).join("")+'</tbody></table></div>';
 }
 function nearestAlternatives(rows,f){
@@ -378,6 +380,51 @@ function locationPanel(c){
   '<a class="text-btn" target="_blank" rel="noopener noreferrer" href="'+ESC(naverLink)+'">네이버 부동산에서 보기 ↗</a></div>'+
   '<p>'+ESC(address)+'</p>'+map+'</section>';
 }
+function askingKey(x){
+ if(x.registered||!x.row)return JSON.stringify(["registry",x.id,x.area]);
+ return unitKey(x.row);
+}
+function askingChange(change){
+ const points=Math.round(change*100)/100||0;
+ return (points>0?"+":"")+points.toLocaleString("ko-KR",{minimumFractionDigits:2,maximumFractionDigits:2})+"%";
+}
+function askingCell({latest,change}){
+ if(!latest)return "기록 없음";
+ return '<strong>'+won(latest.priceManwon/10000)+'</strong> · '+(change===null?"이력 부족":askingChange(change))+
+  '<br><small>'+ESC(latest.date)+'</small>';
+}
+function showAskingPanel(panelId,x,message=""){
+ const panel=$(panelId);
+ const key=askingKey(x);
+ const rows=AskingPrices.read(key);
+ const {latest,baseline,change}=AskingPrices.summary(rows);
+ const date=AskingPrices.today();
+ panel.innerHTML='<h3>매매 호가 기록 · 전용 '+ESC(x.area)+'㎡</h3>'+
+  '<p>네이버 부동산에서 같은 전용면적의 매매 매물을 확인한 뒤 최저 호가를 기록하세요. 이 브라우저에만 저장합니다.</p>'+
+  '<dl><dt>최근 기록 최저 호가</dt><dd>'+(latest?won(latest.priceManwon/10000)+' · '+ESC(latest.date):"기록 없음")+'</dd>'+
+  '<dt>3개월 호가 등락률</dt><dd>'+(baseline?askingChange(change)+' · '+ESC(baseline.date)+' '+won(baseline.priceManwon/10000)+' 대비':"비교 이력 부족")+'</dd></dl>'+
+  '<p>최근 확인일에서 3개월 전과 가장 가까운 기록(±7일)을 비교합니다. 같은 날짜에 저장하면 기존 기록을 수정합니다.</p>'+
+  '<form id="'+panelId+'-form" class="asking-form"><div class="filter-field"><label for="'+panelId+'-date">확인일</label>'+
+  '<input required id="'+panelId+'-date" type="date" value="'+ESC(date)+'" max="'+ESC(date)+'"></div>'+
+  '<div class="filter-field"><label for="'+panelId+'-price">최저 매매 호가 (억원)</label>'+
+  '<input required id="'+panelId+'-price" type="number" min="0.0001" step="0.0001" inputmode="decimal" placeholder="예: 12.5"></div>'+
+  '<button type="submit" class="secondary-button">호가 저장</button></form>'+
+  '<p id="'+panelId+'-status" class="asking-status" role="status" tabindex="-1">'+ESC(message)+'</p>'+
+  (rows.length?'<details><summary>최근 확인 내역</summary><ul>'+rows.slice(0,10).map(row=>
+    '<li>'+ESC(row.date)+' · '+won(row.priceManwon/10000)+'</li>').join("")+'</ul></details>':"");
+ $(panelId+"-form").addEventListener("submit",event=>{
+  event.preventDefault();
+  const value=Number($(panelId+"-price").value);
+  const error=AskingPrices.save(key,$(panelId+"-date").value,Math.round(value*10000));
+  if(error){
+   $(panelId+"-status").textContent=error;
+   return;
+  }
+  showAskingPanel(panelId,x,"호가를 이 브라우저에 저장했습니다.");
+  if(S.searchRows.length)renderSearchPage();
+  $(panelId+"-status").focus();
+ });
+}
 function getDiscoveryDetails(){
  S.discoveryDetails??=fetchJSON("./data/discovery/latest.json",true,"default").then(data=>{
   if(!Array.isArray(data?.entries)||S.discovery.underlying_molit_run&&data.underlying_molit_run!==S.discovery.underlying_molit_run)return new Map();
@@ -399,6 +446,7 @@ async function primaryDetail(index){
   ?'<p class="subtext">24개월 수집 원장에서 월별 중앙값을 표시합니다. 거래가 없는 달은 비워 둡니다.</p>'+chart(saleTrend)
   :'<p class="subtext">이 타입의 24개월 거래 이력이 아직 확보되지 않았습니다.</p>';
  $("primary-detail-body").innerHTML=locationPanel(x.complex)+
+  '<section id="primary-asking" class="detail-box asking-panel"></section>'+
   '<div class="trial-alert">국토부 1차 신고자료 · 독립 서비스의 계약일·층·금액 대조 전입니다.</div>'+
   '<div class="detail-grid"><section class="detail-box"><h3>중개매매 요약</h3><dl>'+
   '<dt>최근 최대 5건 중앙값</dt><dd>'+won(x.median)+'</dd>'+
@@ -407,6 +455,7 @@ async function primaryDetail(index){
   '<section class="detail-box"><h3>세 가지 점수의 근거</h3>'+scoreRows(x,true)+'</section>'+
   '<section class="detail-box detail-wide"><h3>24개월 중개매매 추세</h3>'+historical+'</section></div>'+
   '<div id="primary-transactions" class="detail-grid" aria-live="polite"><p class="subtext">계약별 신고 이력을 불러오는 중…</p></div>';
+ showAskingPanel("primary-asking",x);
  $("primary-detail").hidden=false;
  $("primary-detail").scrollIntoView({behavior:"smooth",block:"start"});
  const detail=(await getDiscoveryDetails()).get(unitKey(x.row));
@@ -430,13 +479,14 @@ function trialDetail(id,area){
  const primary=S.primary.find(unit=>unit.registeredHistory===x);
  const scoring=primary||{...x,scores:FamilyScores.evaluate(x,[],S.history?.months||[],S.facts[id])};
  $("trial-detail-title").textContent=x.complex.name+" · 전용 "+x.area+"㎡";
- $("trial-detail-body").innerHTML=locationPanel(x.complex)+'<div class="trial-alert"><strong>국토부 1차 신고자료 — 독립 2차 검증 전</strong><p>유사 단지와 혼동하지 않도록 지번·면적·신고명을 확인한 후 사용하세요. 거래지연·정정 가능성이 있어요. 동일 날짜·층·면적·금액과 계약조건의 중복 신고는 1개 표본으로 표시합니다.</p></div>'+
+ $("trial-detail-body").innerHTML=locationPanel(x.complex)+'<section id="trial-asking" class="detail-box asking-panel"></section><div class="trial-alert"><strong>국토부 1차 신고자료 — 독립 2차 검증 전</strong><p>유사 단지와 혼동하지 않도록 지번·면적·신고명을 확인한 후 사용하세요. 거래지연·정정 가능성이 있어요. 동일 날짜·층·면적·금액과 계약조건의 중복 신고는 1개 표본으로 표시합니다.</p></div>'+
  '<div class="detail-grid"><div class="detail-box"><h3>등록 단지정보 (2차 확인 대기)</h3><dl><dt>주소</dt><dd>'+ESC(x.complex.address||"—")+'</dd><dt>지번</dt><dd>'+ESC(x.complex.lot_address||"—")+'</dd><dt>세대수</dt><dd>'+ESC(x.complex.households??"—")+'</dd><dt>준공연도</dt><dd>'+ESC(x.complex.built_year??"—")+'</dd></dl></div>'+
  '<div class="detail-box"><h3>최근 실거래 표본</h3><dl><dt>중개 매매 3~5건</dt><dd>'+range(sales.map(y=>y.price_100m))+'</dd><dt>신규 전세</dt><dd>'+range(leases.map(y=>y.deposit_100m))+'</dd><dt>참고 전세가율</dt><dd>'+(ratio===null?"산출 보류":ratio.toFixed(1)+"%")+'</dd><dt>관심·적정·추격가격</dt><dd>2차 교차검증 전 미산정</dd></dl></div>'+
  '<div class="detail-box"><h3>매매 계약일·층·가격</h3>'+table(sales,"price_100m")+'</div>'+
  '<div class="detail-box"><h3>신규 전세 계약일·층·가격</h3>'+table(leases,"deposit_100m")+'</div>'+
  '<div class="detail-box"><h3>24개월 공공 신고 추세</h3>'+chart(hist)+'<p class="subtext">'+(x.history?"24개월 수집 원장 기반, 독립 대조 전.":"최근 3개월 신고만 확보. 24개월 복원 전.")+" 월별 중앙값은 자료가 있는 달만 표시했어.</p></div>"+
  '<div class="detail-box"><h3>세 가지 점수의 근거</h3>'+scoreRows(scoring,true)+'<p><a href="https://rt.molit.go.kr/">국토부 실거래가 공개시스템</a></p>'+(S.facts[id]?'<p><a href="'+ESC(S.facts[id].url)+'">KB부동산 단지 정보</a> · '+ESC(S.facts[id].checked)+' 확인 · '+ESC(S.facts[id].households)+'세대</p>':'')+'</div></div>';
+ showAskingPanel("trial-asking",primary||x);
  $("trial-detail").hidden=false;$("trial-detail").scrollIntoView({behavior:"smooth",block:"start"});
 }
 function applyPreset(key){

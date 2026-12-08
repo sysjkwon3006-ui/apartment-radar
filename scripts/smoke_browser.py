@@ -141,6 +141,16 @@ def assert_detail(driver, wait, cases, entries, full, sizes, regions):
     assert parse_qs(destination.query) == {"q": [f'{row["legal_dong"]} {row["apartment_name"]}']}
     assert detail.find_element(By.CSS_SELECTOR, f'a[href="{HOUSEHOLD_SOURCE}"]').is_displayed()
     assert f"{sizes[size_key(row)]:,}세대" in detail.text
+    asking = detail.find_element(By.ID, "primary-asking")
+    assert "비교 이력 부족" in asking.text
+    for date, price in (("2025-02-28", 10), ("2025-05-31", 12.5)):
+        driver.execute_script("""
+            document.getElementById("primary-asking-date").value = arguments[0];
+            document.getElementById("primary-asking-price").value = arguments[1];
+        """, date, price)
+        click(driver, asking.find_element(By.CSS_SELECTOR, 'button[type="submit"]'))
+    assert "+25.00%" in asking.text and "2025-02-28 10억 대비" in asking.text
+    assert "+25.00%" in driver.find_element(By.ID, "discovery-results").text
     tables = detail.find_elements(By.CSS_SELECTOR, "#primary-transactions table")
     for table, field, amount in zip(tables, ("sale_sample", "new_jeonse_sample"), ("price_100m", "deposit_100m")):
         cells = [td.text for td in table.find_elements(By.CSS_SELECTOR, "tbody tr:first-child td")]
@@ -149,6 +159,10 @@ def assert_detail(driver, wait, cases, entries, full, sizes, regions):
         assert float(cells[2].removesuffix("㎡")) == filing["area_m2"], f"{address}: incorrect area"
         assert abs(float(cells[3].removesuffix("억").replace(",", "")) - filing[amount]) <= 0.000051, f"{address}: incorrect amount"
     print(f"Detail OK | {address}", flush=True)
+    click(driver, detail.find_element(By.ID, "primary-close"))
+    same_row = driver.find_element(By.CSS_SELECTOR, f'[data-primary="{index}"]')
+    click(driver, same_row)
+    assert "+25.00%" in driver.find_element(By.ID, "primary-asking").text
     click(driver, detail.find_element(By.ID, "primary-close"))
 
 

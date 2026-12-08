@@ -46,7 +46,7 @@ def check():
     assert "discovery/latest.json" in js, "transaction details not used"
     assert "S.history" in js, "history graph integration absent"
     assert js.splitlines() == (ROOT / "dashboard.js").read_text(encoding="utf-8").splitlines(), "deployed dashboard differs from checked commit"
-    for filename in ("family-scores.js", "review.js"):
+    for filename in ("family-scores.js", "review.js", "asking-prices.js"):
         assert filename in index
         assert get("/" + filename).decode().splitlines() == (ROOT / filename).read_text(encoding="utf-8").splitlines()
     assert json.loads(get("/data/family-facts.json")) == json.loads((ROOT / "data/family-facts.json").read_text(encoding="utf-8"))
