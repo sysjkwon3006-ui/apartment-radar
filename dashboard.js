@@ -242,7 +242,7 @@ function renderSearchPage(){
  $("discovery-next").disabled=start+rows.length>=total;
  $("discovery-page").textContent=(start+1).toLocaleString("ko-KR")+"–"+(start+rows.length).toLocaleString("ko-KR")+" / "+total.toLocaleString("ko-KR")+"개 타입";
  if(!rows.length)return;
- const quotes=rows.map(x=>AskingPrices.summary(AskingPrices.read(askingKey(x))));
+ const quotes=rows.map(quoteSummary);
  const showQuotes=quotes.some(quote=>quote.latest);
  $("discovery-results").innerHTML='<div class="discovery-table-wrap" tabindex="0" role="region" aria-label="조건에 맞는 신고 거래"><table class="discovery-table"><thead><tr><th scope="col">순위</th><th scope="col">신고 단지명</th><th scope="col">지역·지번</th><th scope="col" class="numeric">전용면적</th><th scope="col" class="numeric">중개매매 중앙값</th><th scope="col" class="numeric">거래 건수</th><th scope="col">단지 규모</th>'+(showQuotes?'<th scope="col">기록한 최저 호가 · 3개월 등락</th>':'')+(scoreLabel?'<th scope="col">'+scoreLabel+'</th>':'')+'</tr></thead><tbody>'+
  rows.map((x,i)=>{
@@ -388,20 +388,29 @@ function askingChange(change){
  const points=Math.round(change*100)/100||0;
  return (points>0?"+":"")+points.toLocaleString("ko-KR",{minimumFractionDigits:2,maximumFractionDigits:2})+"%";
 }
+function quoteSummary(x){
+ const key=askingKey(x);
+ const manual=AskingPrices.summary(AskingPrices.read(key));
+ const imported=AskingPrices.summary(AskingPrices.read("richgo:"+key));
+ return imported.latest && (!manual.latest||imported.latest.date>manual.latest.date)?imported:manual;
+}
+function quoteInfo(q){
+ return q.group?'<br><small>리치고 전용 '+ESC(q.group)+'㎡ · '+ESC(q.count)+'건 · 최고 '+won(q.max/10000)+'</small>':"";
+}
 function askingCell({latest,change}){
  if(!latest)return "기록 없음";
  return '<strong>'+won(latest.priceManwon/10000)+'</strong> · '+(change===null?"이력 부족":askingChange(change))+
-  '<br><small>'+ESC(latest.date)+'</small>';
+  '<br><small>'+ESC(latest.date)+'</small>'+quoteInfo(latest);
 }
 function showAskingPanel(panelId,x,message=""){
  const panel=$(panelId);
  const key=askingKey(x);
  const rows=AskingPrices.read(key);
- const {latest,baseline,change}=AskingPrices.summary(rows);
+ const {latest,baseline,change}=quoteSummary(x);
  const date=AskingPrices.today();
  panel.innerHTML='<h3>매매 호가 기록 · 전용 '+ESC(x.area)+'㎡</h3>'+
   '<p>네이버 부동산에서 같은 전용면적의 매매 매물을 확인한 뒤 최저 호가를 기록하세요. 이 브라우저에만 저장합니다.</p>'+
-  '<dl><dt>최근 기록 최저 호가</dt><dd>'+(latest?won(latest.priceManwon/10000)+' · '+ESC(latest.date):"기록 없음")+'</dd>'+
+  '<dl><dt>최근 기록 최저 호가</dt><dd>'+(latest?won(latest.priceManwon/10000)+' · '+ESC(latest.date)+quoteInfo(latest):"기록 없음")+'</dd>'+
   '<dt>3개월 호가 등락률</dt><dd>'+(baseline?askingChange(change)+' · '+ESC(baseline.date)+' '+won(baseline.priceManwon/10000)+' 대비':"비교 이력 부족")+'</dd></dl>'+
   '<p>최근 확인일에서 3개월 전과 가장 가까운 기록(±7일)을 비교합니다. 같은 날짜에 저장하면 기존 기록을 수정합니다.</p>'+
   '<form id="'+panelId+'-form" class="asking-form"><div class="filter-field"><label for="'+panelId+'-date">확인일</label>'+
@@ -410,7 +419,7 @@ function showAskingPanel(panelId,x,message=""){
   '<input required id="'+panelId+'-price" type="number" min="0.0001" step="0.0001" inputmode="decimal" placeholder="예: 12.5"></div>'+
   '<button type="submit" class="secondary-button">호가 저장</button></form>'+
   '<p id="'+panelId+'-status" class="asking-status" role="status" tabindex="-1">'+ESC(message)+'</p>'+
-  (rows.length?'<details><summary>최근 확인 내역</summary><ul>'+rows.slice(0,10).map(row=>
+  (rows.length?'<details><summary>직접 입력한 내역</summary><ul>'+rows.slice(0,10).map(row=>
     '<li>'+ESC(row.date)+' · '+won(row.priceManwon/10000)+'</li>').join("")+'</ul></details>':"");
  $(panelId+"-form").addEventListener("submit",event=>{
   event.preventDefault();
@@ -543,6 +552,35 @@ function setup(){
  $("reset-btn").addEventListener("click",reset);
  $("close-detail").addEventListener("click",()=>$("detail").hidden=true);
  $("primary-close").addEventListener("click",()=>{S.detailRequest++;$("primary-detail").hidden=true;});
+ const message=$("quote-message");
+ $("quote-copy").addEventListener("click",async()=>{
+  const start=S.searchPage*SEARCH_PAGE_SIZE;
+  const list=S.searchRows.slice(start,start+5).map(x=>[x.regionLabel,x.row.legal_dong,x.row.jibun,x.row.apartment_name,x.area]);
+  if(!list.length){message.textContent="먼저 후보를 검색하세요.";return;}
+  const prompt='리치고 무료 MCP https://m.richgo.ai/api/mcp 의 search_apartments와 get_apartment_overview로 다음 후보의 매매 호가를 확인하고 단지별 중복 없이 JSON 배열 파일로 줘. 각 원소는 {name,address:주소의 jibun 전체 문자열,pyeongs:[{private_area_m2,sale_listings}]} 형태로 모든 평형을 원본대로 포함해 줘. '+JSON.stringify(list);
+  try{await navigator.clipboard.writeText(prompt);message.textContent="복사했습니다. Codex에 붙여넣어 주세요.";}
+  catch{message.textContent=prompt;}
+ });
+ $("quote-file").addEventListener("change",async e=>{
+  const file=e.target.files[0];
+  if(!file)return;
+  e.target.value="";
+  if(!S.primary?.length){message.textContent="후보 자료가 준비된 뒤 다시 열어 주세요.";return;}
+  try{
+   if(file.size>500000)throw Error();
+   const items=JSON.parse(await file.text());
+   if(!Array.isArray(items)||items.length>20)throw Error();
+   let count=0,failed=0;
+   for(const x of S.primary){
+    const q=AskingPrices.match(x,items);
+    if(!q)continue;
+    if(AskingPrices.save("richgo:"+askingKey(x),q.date,q.min,q.extra))failed++;
+    else count++;
+   }
+   message.textContent=count+"개 타입 저장 · 저장 실패 "+failed+"개. 주소·단지명·평형이 불명확하거나 매물이 없는 타입은 제외합니다. 같은 출처와 평형의 이력만 비교합니다.";
+   if(S.searchRows.length)renderSearchPage();
+  }catch{message.textContent="호가 JSON 파일을 확인하세요. 최대 20개 단지, 500KB까지 가능합니다.";}
+ });
  $("discovery-prev").addEventListener("click",()=>{if(S.searchPage>0){S.searchPage--;renderSearchPage();}});
  $("discovery-next").addEventListener("click",()=>{if((S.searchPage+1)*SEARCH_PAGE_SIZE<S.searchRows.length){S.searchPage++;renderSearchPage();}});
  document.addEventListener("click",e=>{

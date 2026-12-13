@@ -391,3 +391,14 @@ checkSearch().then(checkEvidence).then(checkAlternatives).then(checkBudgetForm).
   console.error(error);
   process.exitCode = 1;
 });
+
+{
+ const quotes=vm.runInNewContext(read("asking-prices.js")+";AskingPrices");
+ const x={regionLabel:"서울 송파구",row:{legal_dong:"가락동",apartment_name:"테스트",jibun:"1"},area:84.95};
+ const type={private_area_m2:"84.94~84.98",sale_listings:{as_of:"2025-01-01",count:2,asking_min_manwon:100000,asking_max_manwon:110000}};
+ const apt={name:"테스트",address:"서울시 송파구 가락동 1",pyeongs:[type]};
+ assert.equal(quotes.match(x,[apt]).min,100000);
+ assert.equal(quotes.match(x,[{...apt,address:"서울시 송파구 가락동 2"}]),undefined);
+ assert.equal(quotes.match(x,[{...apt,pyeongs:[type,type]}]),undefined);
+ assert.equal(quotes.summary([{date:"2025-04-01",group:"84.95",priceManwon:100},{date:"2025-01-01",group:"84.94~84.98",priceManwon:90}]).change,null);
+}

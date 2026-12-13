@@ -25,12 +25,12 @@ const AskingPrices = (() => {
     }
   }
 
-  function save(key, date, priceManwon) {
+  function save(key, date, priceManwon, extra={}) {
     if (!validDate(date) || date > today() || !Number.isSafeInteger(priceManwon) || priceManwon <= 0) {
       return "오늘까지의 날짜와 0원보다 큰 매매 호가를 입력해 주세요.";
     }
     const rows = read(key).filter(row => row.date !== date);
-    rows.push({date,priceManwon});
+    rows.push({...extra,date,priceManwon});
     try {
       localStorage.setItem(storageKey(key), JSON.stringify(rows));
       return "";
@@ -51,6 +51,7 @@ const AskingPrices = (() => {
     let baseline;
     let closest = 8 * DAY;
     for (const row of rows.slice(1)) {
+      if(row.group!==latest.group)continue;
       const distance = Math.abs(Date.parse(row.date)-target.getTime());
       if (distance <= 7 * DAY && distance < closest) {
         closest = distance;
@@ -63,5 +64,27 @@ const AskingPrices = (() => {
     };
   }
 
-  return {today,read,save,summary};
+  function match(x,items){
+    const r=x.row;
+    const norm=s=>s.replace(/\s/g,"").toLowerCase();
+    const region=x.regionLabel.split("(")[0].trim().split(/\s+/);
+    const matches=items.filter(a=>{
+      if(typeof a?.name!=="string"||typeof a.address!=="string"||!r.jibun||norm(a.name)!==norm(r.apartment_name))return false;
+      const parts=a.address.trim().split(/\s+/);
+      return parts[0].startsWith(region[0]) && region.slice(1).every(t=>parts.includes(t)) &&
+        parts.slice(-2).join(" ")===r.legal_dong+" "+r.jibun;
+    });
+    if(matches.length!==1||!Array.isArray(matches[0].pyeongs))return;
+    const types=matches[0].pyeongs.filter(p=>{
+      const area=String(p?.private_area_m2);
+      if(!/^\d+(?:\.\d+)?(?:~\d+(?:\.\d+)?)?$/.test(area))return false;
+      const [lo,hi=lo]=area.split("~").map(Number);
+      return lo<=x.area&&x.area<=hi;
+    });
+    if(types.length!==1)return;
+    const {count,asking_min_manwon:min,asking_max_manwon:max,as_of:date}=types[0].sale_listings||{};
+    if(![count,min,max].every(v=>Number.isSafeInteger(v)&&v>0)||max<min||!validDate(date)||date>today())return;
+    return {date,min,extra:{count,max,group:String(types[0].private_area_m2)}};
+  }
+  return {today,read,save,summary,match};
 })();

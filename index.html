@@ -83,6 +83,13 @@
       <p id="filter-summary" class="subtext"></p>
       <p id="discovery-status" class="subtext"></p>
       <p id="primary-comparison" class="comparison-summary" aria-live="polite"></p>
+      <details class="subtext">
+        <summary>가족용 호가 가져오기 · 리치고</summary>
+        <p>검색 후 현재 페이지 첫 5개 타입의 요청을 복사해 Codex에 보내세요. 받은 JSON 파일을 열면 이 브라우저에만 저장됩니다. 평형 묶음의 최저가는 개별 타입과 다를 수 있습니다.</p>
+        <button type="button" class="secondary-button" id="quote-copy">조회 요청 복사</button>
+        <label>호가 파일 열기 <input type="file" id="quote-file" accept=".json"></label>
+        <p id="quote-message" role="status"></p>
+      </details>
       <div id="discovery-results"><div class="empty">조건을 입력하고 ‘후보 검색’을 눌러 주세요.</div></div>
       <div id="search-alternatives" hidden></div>
       <nav id="discovery-pagination" class="discovery-pagination" aria-label="후보 목록 페이지" hidden>
