@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 from datetime import datetime, timezone
 import hashlib
+from http.client import RemoteDisconnected
 import json
 import os
 from pathlib import Path
@@ -150,7 +151,7 @@ def fetch_xml(endpoint: str, params: dict, counter: list[int] | None = None) -> 
         except HTTPError as exc:
             if exc.code not in (429, 500, 502, 503, 504) or attempt == RETRY_COUNT - 1:
                 raise APIError(f"MOLIT HTTP status {exc.code}") from None
-        except (URLError, TimeoutError) as exc:
+        except (URLError, TimeoutError, RemoteDisconnected):
             if attempt == RETRY_COUNT - 1:
                 raise APIError("MOLIT transport/timeout error") from None
         time.sleep(2 ** attempt)
