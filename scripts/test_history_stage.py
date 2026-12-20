@@ -87,3 +87,29 @@ class HistoryStageTests(unittest.TestCase):
         with patch.object(api, "urlopen", side_effect=[page(2), page(2)]) as request, patch("sys.stdout", output):
             self.assertEqual(probe_history.main(), 0)
         self.assertEqual(request.call_count, 2)
+
+    def test_full_window_and_atomic_failure(self):
+        periods = [f"{year}{month:02d}" for year in (2026, 2025) for month in range(12, 0, -1)]
+        target = self.path / "public.json"
+        target.write_text("old")
+        def feed(code, month, kind, key, counter):
+            counter[0] += 1
+            if kind == "rent" and month == "202501":
+                raise api.APIError("Interrupted")
+            return [dict(dealYear=month[:4], dealMonth=month[4:], dealDay="5", aptNm="A",
+                         umdNm="갈현동", jibun="1", excluUseAr="84.91", dealAmount="120000")] if kind == "sale" else []
+        args = ["backfill_history.py", "--months", "24", "--stage", str(self.path)]
+        with patch.object(api, "month_list", return_value=periods), patch.object(history, "OUTPUT", target), \
+             patch("sys.argv", args), patch("sys.stdout", io.StringIO()):
+            with patch.object(stage, "pages", side_effect=feed), self.assertRaises(api.APIError):
+                history.main()
+            self.assertEqual(target.read_text(), "old")
+            args.append("--resume")
+            with patch.object(api, "urlopen", side_effect=[page(0)]) as request:
+                history.main()
+            self.assertEqual(request.call_count, 1)
+            result = json.loads(target.read_text())
+            self.assertEqual(result["months"], periods)
+            self.assertEqual(result["coverage"]["completed_feeds"], 48)
+            self.assertEqual(result["matched_records"], 24)
+            self.assertEqual(result["api_calls"], 49)

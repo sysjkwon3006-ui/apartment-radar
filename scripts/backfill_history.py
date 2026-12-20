@@ -50,6 +50,8 @@ def build_history(months=24, directory=None, resume=False) -> dict:
     periods = molit.month_list(months)
     stage = None
     if directory:
+        if len(index) != len(complexes) or len(set(periods)) != months:
+            raise molit.APIError("Missing or ambiguous history scope")
         required = {f"{c}/{m}/{k}" for c in region_codes for m in periods for k in ("sale", "rent")}
         scope = [os.getenv("GITHUB_RUN_ID"), complexes, periods, molit.ENDPOINTS,
                  [history_stage.digest(Path(src).read_text()) for src in

@@ -17,53 +17,6 @@ concurrency:
   group: apartment-radar-history
   cancel-in-progress: false
 jobs:
-  save-fixture:
-    if: github.ref == 'refs/heads/fix/history-checkpoints'
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - run: |
-          cd scripts
-          python - <<'PYTHON'
-          from history_stage import Stage
-          import os
-          state = Stage(os.environ["RUNNER_TEMP"]+"/history-stage", "fixture", {"sale", "rent"}, False)
-          state.parts["sale"] = []
-          state.counter[0] = 4
-          state.save()
-          PYTHON
-      - uses: actions/cache/save@v4
-        with:
-          path: ${{ runner.temp }}/history-stage
-          key: history-${{ github.run_id }}-${{ github.run_attempt }}
-  restore-fixture:
-    needs: save-fixture
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - uses: actions/cache/restore@v4
-        with:
-          path: ${{ runner.temp }}/history-stage
-          key: history-${{ github.run_id }}-${{ github.run_attempt }}
-          fail-on-cache-miss: true
-      - run: |
-          cd scripts
-          python - <<'PYTHON'
-          from history_stage import Stage
-          import os
-          state = Stage(os.environ["RUNNER_TEMP"]+"/history-stage", "fixture", {"sale", "rent"}, True)
-          assert state.counter == [4] and state.parts == {"sale":[]}
-          state.parts["rent"] = []
-          assert state.finish()["completed_feeds"] == 2
-          PYTHON
   history:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
@@ -105,6 +58,7 @@ jobs:
           path: ${{ runner.temp }}/history-stage
           key: history-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Publish historical FIRST-SOURCE data only
+        if: success() && steps.harvest.outcome == 'success'
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
@@ -115,6 +69,7 @@ jobs:
             git commit -m 'data: refresh 24-month MOLIT history (unverified)'
             for attempt in 1 2 3; do
             git fetch origin main
+            git diff --quiet HEAD origin/main -- data/complexes.json scripts .github/workflows/history.yml || exit 1
             git rebase origin/main || { git rebase --abort || true; exit 1; }
             if git push origin HEAD:main; then exit 0; fi
             sleep 5
