@@ -17,23 +17,53 @@ concurrency:
   group: apartment-radar-history
   cancel-in-progress: false
 jobs:
-  diagnostic:
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/fix/history-checkpoints'
+  save-fixture:
+    if: github.ref == 'refs/heads/fix/history-checkpoints'
     runs-on: ubuntu-latest
     permissions:
       contents: read
-    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - run: |
+          cd scripts
+          python - <<'PYTHON'
+          from history_stage import Stage
+          import os
+          state = Stage(os.environ["RUNNER_TEMP"]+"/history-stage", "fixture", {"sale", "rent"}, False)
+          state.parts["sale"] = []
+          state.counter[0] = 4
+          state.save()
+          PYTHON
+      - uses: actions/cache/save@v4
         with:
-          python-version: '3.12'
-      - run: python -m unittest discover -s scripts -p 'test_*.py'
-      - run: python scripts/probe_history.py
-        env:
-          MOLIT_API_KEY: ${{ secrets.MOLIT_API_KEY }}
+          path: ${{ runner.temp }}/history-stage
+          key: history-${{ github.run_id }}-${{ github.run_attempt }}
+  restore-fixture:
+    needs: save-fixture
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/history-stage
+          key: history-${{ github.run_id }}-${{ github.run_attempt }}
+          fail-on-cache-miss: true
+      - run: |
+          cd scripts
+          python - <<'PYTHON'
+          from history_stage import Stage
+          import os
+          state = Stage(os.environ["RUNNER_TEMP"]+"/history-stage", "fixture", {"sale", "rent"}, True)
+          assert state.counter == [4] and state.parts == {"sale":[]}
+          state.parts["rent"] = []
+          assert state.finish()["completed_feeds"] == 2
+          PYTHON
   history:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
