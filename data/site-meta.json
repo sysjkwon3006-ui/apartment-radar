@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0.0",
-  "last_pipeline_run": "2026-12-19T12:16:26+00:00",
+  "last_pipeline_run": "2026-12-26T02:36:13+00:00",
   "last_verified_at": null,
-  "message": "국토부 1차 수집 완료 · 매매 18,990건 / 전월세 53,044건 (선택 면적) · 2차 검증 대기",
+  "message": "국토부 1차 수집 완료 · 매매 20,213건 / 전월세 58,956건 (선택 면적) · 2차 검증 대기",
   "pipeline_state": "primary_collected_needs_independent_review",
-  "data_version": "molit-2026-12-19",
+  "data_version": "molit-2026-12-26",
   "notes": "GitHub 공개 저장소: 소유자 개인정보, 민감정보 또는 API 키를 저장하지 마세요."
 }
